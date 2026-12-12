@@ -247,8 +247,8 @@ Re-exports `main` from `app` (`__all__ = ["main"]`).
 
 | File | Lines | Used by | Content |
 | --- | --- | --- | --- |
-| `report.html` | 957 | `reporting.generate_html_report` | Rankings page: week selector, rankings table, charts, matrix, games, explanation of Colley, and a Look Ahead report link. |
-| `team_reports.html` | 472 | `reporting.generate_team_reports` | One section per team with the "Current Ranking" stats bar, a closing Looking Ahead bar, actual and future game rows, and charts. |
+| `report.html` | 957 | `reporting.generate_html_report` | Rankings page: week selector, rankings table, charts, matrix, games, explanation of Colley, and links to the Look Ahead and team reports. |
+| `team_reports.html` | 473 | `reporting.generate_team_reports` | Team reports page linking to the rankings and Look Ahead reports, with one section per team and actual/future game rows, stats, and charts. |
 | `looking_ahead.html` | 316 | `reporting.generate_looking_ahead_report` | Look Ahead report: sortable current standings with GP, next-week rating/rank ranges, grouped SOS columns, and three shaded weekly charts. |
 | `index.html` | 86 | `weekly.write_index_page` | Landing page linking the rankings, Look Ahead and team reports (`title`, `latest_date`, `game_count`). |
 | `doc.html` | 298 | `mkdoc.convert_markdown_to_html` | Document page with TOC sidebar and MathJax (`title`, `toc`, `html_content`). |

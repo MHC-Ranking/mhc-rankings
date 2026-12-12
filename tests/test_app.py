@@ -162,9 +162,14 @@ def test_cli_links_games_teams_and_schedule(tmp_path: Path, monkeypatch: pytest.
     main(["--input", str(games), "--output-dir", str(out), "--skip-raw"])
 
     report = (out / "mhc_rankings_report.html").read_text(encoding="utf-8")
+    team_report = (out / "mhc_team_reports.html").read_text(encoding="utf-8")
     assert 'href="https://example.com/schedule"' in report
     assert "https://example.com/games/1" in report
-    assert "https://example.com/team" in (out / "mhc_team_reports.html").read_text(encoding="utf-8")
+    assert 'href="mhc_look_ahead_report.html"' in report
+    assert 'href="mhc_team_reports.html"' in report
+    assert 'href="mhc_rankings_report.html"' in team_report
+    assert 'href="mhc_look_ahead_report.html"' in team_report
+    assert "https://example.com/team" in team_report
 
 
 def test_cli_look_ahead_page_shades_schedule_ranges(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
