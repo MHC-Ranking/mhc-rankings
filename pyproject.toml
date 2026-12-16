@@ -19,6 +19,7 @@ dependencies = [
 [project.scripts]
 mhc-rankings = "mhc_rankings:main"
 mhc-weekly = "mhc_rankings.weekly:main"
+mhc-playoffs = "mhc_rankings.playoffs:main"
 mkdoc = "mhc_rankings.mkdoc:main"
 
 [build-system]

@@ -1,5 +1,6 @@
 """End-to-end test of the rankings command line."""
 
+import base64
 import re
 from pathlib import Path
 
@@ -268,6 +269,29 @@ def test_cli_team_names_link_to_team_reports_and_reports_link_to_gamesheet(tmp_p
     teams_page = (out / "mhc_team_reports.html").read_text(encoding="utf-8")
     assert 'id="team-Team-A"' in teams_page
     assert teams_page.count('href="https://example.com/team"') == 3
+
+
+def test_cli_embeds_team_logos_in_rankings_and_team_reports(tmp_path: Path) -> None:
+    """Configured logos appear beside names in both generated pages."""
+    games = tmp_path / "games.tsv"
+    games.write_text(GAMES, encoding="utf-8")
+    logo = tmp_path / "team.svg"
+    logo.write_text('<svg xmlns="http://www.w3.org/2000/svg"></svg>', encoding="utf-8")
+    teams = TEAMS.replace('colors = ["Red"]', 'colors = ["Red"]\nlogo = "team.svg"')
+    (tmp_path / "teams.toml").write_text(teams, encoding="utf-8")
+    out = tmp_path / "out"
+
+    main(["--input", str(games), "--output-dir", str(out), "--skip-raw"])
+
+    logo_data = base64.b64encode(logo.read_bytes()).decode("ascii")
+    logo_uri = f"data:image/svg+xml;base64,{logo_data}"
+    report = (out / "mhc_rankings_report.html").read_text(encoding="utf-8")
+    teams_page = (out / "mhc_team_reports.html").read_text(encoding="utf-8")
+    assert logo_uri in report
+    assert "teamLogoData[teamData.team]" in report
+    assert teams_page.count(logo_uri) == 6
+    assert 'class="team-logo team-logo--nav"' in teams_page
+    assert 'class="team-logo team-logo--header"' in teams_page
 
 
 

@@ -1,6 +1,7 @@
 # Varsity teams for 2026-27. Colors are #rrggbb shades chosen to tell teams apart; the first color draws the team's plot line.
 
 division = "Varsity"
+games_file = "v-game-results_2027-27.tsv"
 
 schedule_url = "https://gamesheetstats.com/seasons/15412/games?configuration%5Bcompact-view%5D=true&configuration%5Bprimary-colour%5D=C80F2E&configuration%5Bsecondary-colour%5D=041E42&filter%5Bdivision%5D=83124&filter%5Btype%5D=regular_season&filter%5Bstatus%5D=scheduled"
 
@@ -12,36 +13,42 @@ name = "Winston Churchill"
 abbreviation = "Church"
 url = "https://gamesheetstats.com/seasons/15412/teams/531414/preview?configuration%5Bcompact-view%5D=true&configuration%5Bprimary-colour%5D=C80F2E&configuration%5Bsecondary-colour%5D=041E42&filter%5Bdivision%5D=83124&filter%5Btype%5D=regular_season&filter%5Bstatus%5D=scheduled"
 colors = ["#1f5fbf", "#808080"]  # Blue, Grey
+logo = "logos/winston-churchill.png"
 
 [[team]]
 name = "Silver Spring"
 abbreviation = "SS"
 url = "https://gamesheetstats.com/seasons/15412/teams/531416/preview?configuration%5Bcompact-view%5D=true&configuration%5Bprimary-colour%5D=C80F2E&configuration%5Bsecondary-colour%5D=041E42&filter%5Bdivision%5D=83124&filter%5Btype%5D=regular_season&filter%5Bstatus%5D=scheduled"
 colors = ["#7a0f1f", "#111111"]  # Dark Red, Black
+logo = "logos/silver-spring.png"
 
 [[team]]
 name = "Upper Montgomery"
 abbreviation = "UML"
 url = "https://gamesheetstats.com/seasons/15412/teams/531417/preview?configuration%5Bcompact-view%5D=true&configuration%5Bprimary-colour%5D=C80F2E&configuration%5Bsecondary-colour%5D=041E42&filter%5Bdivision%5D=83124&filter%5Btype%5D=regular_season&filter%5Bstatus%5D=scheduled"
 colors = ["#f2c200", "#1b7f3b"]  # Yellow, Green
+logo = "logos/upper-montgomery.jpg"
 
 [[team]]
 name = "Richard Montgomery"
 abbreviation = "RM"
 url = "https://gamesheetstats.com/seasons/15412/teams/531420/preview?configuration%5Bcompact-view%5D=true&configuration%5Bprimary-colour%5D=C80F2E&configuration%5Bsecondary-colour%5D=041E42&filter%5Bdivision%5D=83124&filter%5Btype%5D=regular_season&filter%5Bstatus%5D=scheduled"
 colors = ["#c77700", "#111111"]  # Gold, Black
+logo = "logos/richard-montgomery.png"
 
 [[team]]
 name = "Central MOCO"
 abbreviation = "CenMOCO"
 url = "https://gamesheetstats.com/seasons/15412/teams/531422/preview?configuration%5Bcompact-view%5D=true&configuration%5Bprimary-colour%5D=C80F2E&configuration%5Bsecondary-colour%5D=041E42&filter%5Bdivision%5D=83124&filter%5Btype%5D=regular_season&filter%5Bstatus%5D=scheduled"
 colors = ["#2a52be", "#ffffff"]  # Royal Blue, White
+logo = "logos/central-moco-placeholder.svg"
 
 [[team]]
 name = "DC Stars"
 abbreviation = "DC"
 url = "https://gamesheetstats.com/seasons/15412/teams/531418/preview?configuration%5Bcompact-view%5D=true&configuration%5Bprimary-colour%5D=C80F2E&configuration%5Bsecondary-colour%5D=041E42&filter%5Bdivision%5D=83124&filter%5Btype%5D=regular_season&filter%5Bstatus%5D=scheduled"
 colors = ["#ff6b6b", "#ffffff"]  # Light Red, White
+logo = "logos/dc-stars.jpg"
 aliases = ["DC Stars Varsity"]
 
 [[team]]
@@ -49,27 +56,32 @@ name = "Bethesda-Chevy Chase"
 abbreviation = "BCC"
 url = "https://gamesheetstats.com/seasons/15412/teams/531411/preview?configuration%5Bcompact-view%5D=true&configuration%5Bprimary-colour%5D=C80F2E&configuration%5Bsecondary-colour%5D=041E42&filter%5Bdivision%5D=83124&filter%5Btype%5D=regular_season&filter%5Bstatus%5D=scheduled"
 colors = ["#001f5b", "#f2c200"]  # Navy Blue, Yellow
+logo = "logos/bethesda-chevy-chase.png"
 
 [[team]]
 name = "Walt Whitman"
 abbreviation = "Whit"
 url = "https://gamesheetstats.com/seasons/15412/teams/531412/preview?configuration%5Bcompact-view%5D=true&configuration%5Bprimary-colour%5D=C80F2E&configuration%5Bsecondary-colour%5D=041E42&filter%5Bdivision%5D=83124&filter%5Btype%5D=regular_season&filter%5Bstatus%5D=scheduled"
 colors = ["#02a7e2"]
+logo = "logos/walt-whitman.png"
 
 [[team]]
 name = "Sherwood"
 abbreviation = "Sher"
 url = "https://gamesheetstats.com/seasons/15412/teams/531421/preview?configuration%5Bcompact-view%5D=true&configuration%5Bprimary-colour%5D=C80F2E&configuration%5Bsecondary-colour%5D=041E42&filter%5Bdivision%5D=83124&filter%5Btype%5D=regular_season&filter%5Bstatus%5D=scheduled"
 colors = ["#5b4fcf", "#ffffff"]  # Indigo, White
+logo = "logos/sherwood.png"
 
 [[team]]
 name = "Walter Johnson"
 abbreviation = "WJ"
 url = "https://gamesheetstats.com/seasons/15412/teams/531413/preview?configuration%5Bcompact-view%5D=true&configuration%5Bprimary-colour%5D=C80F2E&configuration%5Bsecondary-colour%5D=041E42&filter%5Bdivision%5D=83124&filter%5Btype%5D=regular_season&filter%5Bstatus%5D=scheduled"
 colors = ["#111111", "#ffffff"]  # Black, White
+logo = "logos/walter-johnson.png"
 
 [[team]]
 name = "Rockville-Magruder"
 abbreviation = "RAM"
 url = "https://gamesheetstats.com/seasons/15412/teams/531419/preview?configuration%5Bcompact-view%5D=true&configuration%5Bprimary-colour%5D=C80F2E&configuration%5Bsecondary-colour%5D=041E42&filter%5Bdivision%5D=83124&filter%5Btype%5D=regular_season&filter%5Bstatus%5D=scheduled"
 colors = ["#c80f2e", "#f2c200", "#111111"]  # Red, Yellow, Black
+logo = "logos/rockville-magruder.jpg"

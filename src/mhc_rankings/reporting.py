@@ -10,6 +10,7 @@ import pandas as pd
 from jinja2 import Environment, FileSystemLoader
 from plotly.offline import get_plotlyjs_version
 
+from .images import image_data_uri
 from .looking_ahead import TeamLookingAhead
 from .models import TeamRecord
 from .plotting import (
@@ -55,6 +56,17 @@ def team_anchor(name: str) -> str:
 def team_cell_html(name: str) -> str:
     """Return the table cell for a team: its name, linked (same tab) to its section of the team reports."""
     return f'<a href="{TEAM_REPORTS_FILE}#{escape(quote(team_anchor(name)))}">{escape(name)}</a>'
+
+
+def _team_logo_data(names: list[str], roster: Roster | None) -> Dict[str, str]:
+    """Return configured team logos as data URIs, keyed by canonical team name."""
+    if roster is None:
+        return {}
+    return {
+        name: image_data_uri(team.logo_path)
+        for name in names
+        if (team := roster.find(name)) is not None and team.logo_path is not None
+    }
 
 
 def plot_line_colors(teams: List[str], roster: Roster | None) -> Dict[str, str]:
@@ -106,6 +118,7 @@ def generate_html_report(
     all_weeks_data = {
         week: [_with_html_cells(r) for r in records] for week, records in table_weeks.items()
     }
+    logo_data_by_team = _team_logo_data(teams, roster)
     sorted_weeks = sorted(all_weeks_data.keys())
     week_options = [
         {"key": week, "label": week_option_label(week, week_end)}
@@ -148,6 +161,7 @@ def generate_html_report(
         rank_plot_data=rank_plot_data,
         sos_plot_data=sos_plot_data,
         all_weeks_data=all_weeks_data,
+        team_logo_data=logo_data_by_team,
         sorted_weeks=sorted_weeks,
         week_options=week_options,
         title_method=title_method,
@@ -172,6 +186,7 @@ def generate_team_reports(
     template = env.get_template("team_reports.html")
 
     team_names = sorted(team_logs.keys())
+    logo_data_by_team = _team_logo_data(team_names, roster)
 
     teams_data = []
     for tname in team_names:
@@ -186,6 +201,7 @@ def generate_team_reports(
 
         team_dict = {
             "name": tname,
+            "logo_data": logo_data_by_team.get(tname, ""),
             "anchor": team_anchor(tname),
             "gamesheet_url": safe_http_url(team.url) if team else "",
             "rank": record.rank if record else "-",

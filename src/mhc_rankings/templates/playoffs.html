@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f204b">
+    <title>MHC {% if division %}{{ division }} {% endif %}Playoff Bracket{% if season %} | {{ season }}{% endif %}</title>
+    <style>
+        :root {
+            --primary-color: #0f204b;
+            --secondary-color: #a3aaaf;
+            --accent-color: #d11241;
+            --bg-color: #f4f6f8;
+            --text-color: #333;
+            --white: #ffffff;
+            --muted-color: #687386;
+            --line-color: #e2e7ee;
+            --shadow: 0 4px 14px rgba(15, 32, 75, 0.09);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.5;
+        }
+
+        header {
+            padding: 2rem 0;
+            border-bottom: 5px solid var(--accent-color);
+            background: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .site-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.4rem 0.8rem;
+            margin-top: 0.55rem;
+            font-size: 0.85rem;
+        }
+
+        .site-nav a {
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .site-nav a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .container {
+            width: min(100% - 40px, 1440px);
+            margin: 2rem auto;
+        }
+
+        .intro,
+        .standings {
+            border-radius: 12px;
+            background: var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        .intro {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 1.25rem;
+            padding: 1.5rem 1.75rem;
+        }
+
+        .eyebrow {
+            margin: 0 0 0.35rem;
+            color: var(--accent-color);
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        h2,
+        h3,
+        p {
+            margin-top: 0;
+        }
+
+        .intro h2 {
+            margin-bottom: 0.25rem;
+            color: var(--primary-color);
+            font-size: clamp(1.5rem, 3vw, 2.15rem);
+            line-height: 1.2;
+        }
+
+        .intro-copy {
+            max-width: 720px;
+            margin-bottom: 0;
+            color: var(--muted-color);
+        }
+
+        .format-badge {
+            flex: 0 0 auto;
+            padding: 0.6rem 0.85rem;
+            border: 1px solid #f1c7d1;
+            border-radius: 999px;
+            background: #fff5f7;
+            color: #9e1234;
+            font-size: 0.82rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .rules-panel {
+            margin-bottom: 1rem;
+            border: 1px solid var(--line-color);
+            border-radius: 12px;
+            background: var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        .rules-panel summary {
+            padding: 0.95rem 1.2rem;
+            color: var(--primary-color);
+            cursor: pointer;
+            font-weight: 800;
+            list-style: none;
+        }
+
+        .rules-panel summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .rules-panel summary::after {
+            float: right;
+            color: var(--accent-color);
+            content: "+";
+            font-size: 1.2rem;
+            line-height: 1;
+        }
+
+        .rules-panel[open] summary {
+            border-bottom: 1px solid var(--line-color);
+        }
+
+        .rules-panel[open] summary::after {
+            content: "−";
+        }
+
+        .rules-content {
+            padding: 1.15rem 1.2rem 1.25rem;
+        }
+
+        .rules-dates {
+            margin-bottom: 1rem;
+            color: var(--muted-color);
+            font-size: 0.85rem;
+        }
+
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .rules-block {
+            padding: 1rem;
+            border: 1px solid #edf0f4;
+            border-radius: 9px;
+            background: #f9fafc;
+        }
+
+        .rules-block h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+            font-size: 0.9rem;
+        }
+
+        .rules-block ul,
+        .rules-block ol {
+            margin: 0;
+            padding-left: 1.2rem;
+        }
+
+        .rules-block li,
+        .rules-block p {
+            margin-bottom: 0.35rem;
+            font-size: 0.82rem;
+        }
+
+        .rules-block li:last-child,
+        .rules-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        .rules-block a,
+        .rules-source a {
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .rules-schedule {
+            margin-top: 1rem;
+        }
+
+        .rules-schedule h3 {
+            margin-bottom: 0.4rem;
+            color: var(--primary-color);
+            font-size: 0.9rem;
+        }
+
+        .schedule-table {
+            font-size: 0.78rem;
+        }
+
+        .schedule-table tbody tr:nth-child(-n+5) {
+            background: var(--white);
+        }
+
+        .important-note {
+            margin: 1rem 0 0;
+            padding: 0.85rem 1rem;
+            border-left: 4px solid var(--accent-color);
+            border-radius: 5px;
+            background: #fff3f6;
+            color: #7e1730;
+            font-size: 0.82rem;
+            font-weight: 650;
+        }
+
+        .rules-source {
+            margin: 0.8rem 0 0;
+            color: var(--muted-color);
+            font-size: 0.73rem;
+        }
+
+        .reseed-banner {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            margin: 0 0 1rem;
+            padding: 0.95rem 1.15rem;
+            border: 1px solid #edb4c2;
+            border-left: 5px solid var(--accent-color);
+            border-radius: 10px;
+            background: #fff5f7;
+            color: #7e1730;
+        }
+
+        .reseed-icon {
+            flex: 0 0 auto;
+            color: var(--accent-color);
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .reseed-banner strong {
+            display: block;
+            margin-bottom: 0.1rem;
+            font-size: 0.96rem;
+        }
+
+        .reseed-banner p {
+            margin: 0;
+            font-size: 0.8rem;
+        }
+
+        .bracket-wrap {
+            --match-card-width: min(260px, calc((100vw - 88px) / 4));
+            padding: 0 0 0.75rem;
+        }
+
+        .bracket {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 22px;
+            padding: 0.25rem 0.15rem 0.5rem;
+        }
+
+        .round {
+            min-width: 0;
+        }
+
+        .round+.round {
+            position: relative;
+            padding-top: 1.1rem;
+            border-top: 1px solid var(--line-color);
+        }
+
+        .round+.round::before {
+            position: absolute;
+            top: -1px;
+            left: 50%;
+            width: 3rem;
+            height: 2px;
+            border-radius: 999px;
+            background: var(--accent-color);
+            content: "";
+            transform: translateX(-50%);
+        }
+
+        .round-heading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 52px;
+            margin-bottom: 0.5rem;
+            padding: 0 0.2rem;
+            text-align: center;
+        }
+
+        .round-heading-copy {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.15rem 0.45rem;
+            min-width: 0;
+        }
+
+        .round-heading h3 {
+            margin: 0;
+            color: var(--primary-color);
+            font-size: 0.92rem;
+            letter-spacing: 0.035em;
+            text-transform: uppercase;
+        }
+
+        .round-date {
+            display: inline-block;
+            color: var(--muted-color);
+            font-size: 0.78rem;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .round-separator {
+            margin-right: 0.4rem;
+            color: var(--secondary-color);
+        }
+
+        .round-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, var(--match-card-width)));
+            grid-auto-rows: auto;
+            gap: 16px;
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            justify-content: center;
+        }
+
+        .opening-round .round-grid {
+            grid-template-columns: repeat(3, minmax(0, var(--match-card-width)));
+        }
+
+        .semifinal-top {
+            grid-column: 2;
+        }
+
+        .semifinal-bottom {
+            grid-column: 3;
+        }
+
+        .championship-round .final-slot,
+        .championship-round .champion-card {
+            grid-column: 2 / span 2;
+            justify-self: center;
+            width: var(--match-card-width);
+        }
+
+        .champion-card {
+            grid-row: 2;
+        }
+
+        .match {
+            align-self: center;
+            overflow: hidden;
+            border: 1px solid var(--line-color);
+            border-radius: 10px;
+            background: var(--white);
+            box-shadow: 0 2px 8px rgba(15, 32, 75, 0.055);
+        }
+
+        .match-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 31px;
+            padding: 0.35rem 0.65rem;
+            background: #f7f8fb;
+            color: var(--muted-color);
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+        }
+
+        .bye-tag {
+            color: #8c4c0b;
+        }
+
+        .team-row {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            min-height: 52px;
+            padding: 0.35rem 0.65rem;
+            color: var(--primary-color);
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .team-row+.team-row {
+            border-top: 1px solid #edf0f4;
+        }
+
+        .team-row a {
+            display: flex;
+            flex: 0 0 auto;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #f5f7fa;
+        }
+
+        .team-row img {
+            display: block;
+            width: 38px;
+            height: 38px;
+            object-fit: contain;
+        }
+
+        .seed {
+            display: inline-flex;
+            flex: 0 0 auto;
+            align-items: center;
+            justify-content: center;
+            width: 21px;
+            height: 21px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: var(--white);
+            font-size: 0.67rem;
+            font-weight: 800;
+        }
+
+        .team-name {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .team-name a {
+            display: inline;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .team-name a:hover {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+
+        .winner-slot {
+            color: #6b7482;
+            font-size: 0.76rem;
+            font-weight: 650;
+        }
+
+        .winner-slot .seed {
+            background: #e9edf3;
+            color: var(--primary-color);
+        }
+
+        .match-footer {
+            padding: 0.25rem 0.65rem 0.45rem;
+            color: #788396;
+            font-size: 0.67rem;
+            text-align: right;
+        }
+
+        .placeholder-team {
+            color: #677386;
+            font-size: 0.77rem;
+            font-weight: 650;
+        }
+
+        .champion-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 184px;
+            padding: 1.1rem;
+            border: 1px solid #f0c5d0;
+            border-radius: 12px;
+            background: linear-gradient(145deg, #fff 15%, #fff3f6 100%);
+            box-shadow: var(--shadow);
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        .trophy {
+            margin-bottom: 0.3rem;
+            color: var(--accent-color);
+            font-size: 1.65rem;
+            line-height: 1;
+        }
+
+        .champion-card strong {
+            font-size: 0.88rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .champion-card span {
+            margin-top: 0.25rem;
+            color: var(--muted-color);
+            font-size: 0.76rem;
+        }
+
+        .standings {
+            margin-top: 1rem;
+            padding: 1.4rem 1.5rem 1rem;
+        }
+
+        .standings-heading {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 0.7rem;
+        }
+
+        .standings-heading h2 {
+            margin: 0;
+            color: var(--primary-color);
+            font-size: 1.15rem;
+        }
+
+        .standings-heading p {
+            margin: 0;
+            color: var(--muted-color);
+            font-size: 0.78rem;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.84rem;
+        }
+
+        th,
+        td {
+            padding: 0.55rem 0.65rem;
+            border-bottom: 1px solid #edf0f4;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        th {
+            color: var(--muted-color);
+            font-size: 0.68rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        tbody tr:nth-child(-n+5) {
+            background: #fffaf0;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .standing-team {
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .standing-seed {
+            color: var(--primary-color);
+            font-weight: 800;
+        }
+
+        .bye-note {
+            margin-left: 0.4rem;
+            color: #8c4c0b;
+            font-size: 0.67rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .rating {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .source-note {
+            margin: 0.8rem 0 0;
+            color: var(--muted-color);
+            font-size: 0.72rem;
+        }
+
+        @media (max-width: 1050px) {
+            .bracket-wrap {
+                --match-card-width: min(352px, calc((100vw - 88px) / 2));
+            }
+
+            .round-grid {
+                grid-template-columns: repeat(2, minmax(0, var(--match-card-width)));
+                max-width: 720px;
+            }
+
+            .opening-round .round-grid {
+                grid-template-columns: repeat(2, minmax(0, var(--match-card-width)));
+            }
+
+            .semifinal-round .round-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .semifinal-top {
+                grid-column: 1;
+            }
+
+            .semifinal-bottom {
+                grid-column: 2;
+            }
+
+            .championship-round .round-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .championship-round .final-slot,
+            .championship-round .champion-card {
+                grid-column: 1 / span 2;
+                width: var(--match-card-width);
+            }
+        }
+
+        @media (max-width: 700px) {
+            header {
+                padding: 1.25rem 0.75rem;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+                letter-spacing: 1px;
+            }
+
+            .container {
+                width: min(100% - 20px, 1440px);
+                margin: 1rem auto;
+            }
+
+            .intro {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 0.9rem;
+                padding: 1.1rem;
+            }
+
+            .rules-content {
+                padding: 0.9rem;
+            }
+
+            .rules-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .rules-schedule {
+                margin-top: 0.8rem;
+            }
+
+            .schedule-table {
+                font-size: 0.72rem;
+            }
+
+            .format-badge {
+                white-space: normal;
+            }
+
+            .bracket {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 1rem;
+            }
+
+            .round-grid {
+                display: flex;
+                flex-direction: column;
+                gap: 0.65rem;
+            }
+
+            .round-grid>* {
+                align-self: stretch;
+                grid-column: auto;
+                grid-row: auto;
+                width: 100%;
+            }
+
+            .championship-round .final-slot,
+            .championship-round .champion-card {
+                width: 100%;
+            }
+
+            .standings {
+                padding: 1rem 0.8rem 0.8rem;
+            }
+
+            .standings-heading {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 0.25rem;
+            }
+
+            table {
+                font-size: 0.76rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+
+            .match,
+            .team-row a {
+                transition: box-shadow 150ms ease, transform 150ms ease;
+            }
+
+            .match:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 7px 18px rgba(15, 32, 75, 0.12);
+            }
+
+            .team-row a:hover {
+                box-shadow: 0 0 0 2px #dce3ed;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    {% macro team_row(team) %}
+    <div class="team-row">
+        <span class="seed">{{ team.rank }}</span>
+        {% if team.url %}<a href="{{ team.url }}" target="_blank" rel="noopener noreferrer"
+            aria-label="{{ team.name }} on GameSheet">{% endif %}
+            <img src="{{ team.logo_data }}" alt="{{ team.name }} logo" width="38" height="38" loading="lazy">
+            {% if team.url %}</a>{% endif %}
+        <span class="team-name">{{ team.name }}</span>
+    </div>
+    {% endmacro %}
+
+    <header>
+        <h1>MHC Rankings</h1>
+        <p class="eyebrow">{% if division %}{{ division }}{% if season %} · {% endif %}{% endif %}{% if season %}{{ season }} {% endif %}season</p>
+        <nav class="site-nav" aria-label="MHC pages">
+            <a href="mhc_rankings_report.html">Rankings</a>
+            <a href="mhc_look_ahead_report.html">Look Ahead</a>
+            <a href="mhc_team_reports.html">Team reports</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- <section class="intro" aria-labelledby="page-title">
+            <div>
+                <p class="eyebrow">Varsity · 2026–27 season</p>
+                <h2 id="page-title">Playoff Bracket</h2>
+                <p class="intro-copy">Eleven teams, one championship. The top five seeds receive a first-round bye;
+                    rounds progress from top to bottom.</p>
+            </div>
+            <div class="format-badge">Single elimination · 11 teams · 5 byes</div>
+        </section> -->
+
+        <details class="rules-panel">
+            <summary>Official playoff rules &amp; schedule</summary>
+            <div class="rules-content">
+                <p class="rules-dates">The MHC playoffs run January 29–February 12, 2027.</p>
+                <div class="rules-grid">
+                    <section class="rules-block" aria-labelledby="format-rules">
+                        <h3 id="format-rules">Format &amp; qualification</h3>
+                        <ul>
+                            <li>Seeded, single-elimination 11-team tournament. The top five seeds receive first-round
+                                byes; initial seeds are determined by the Colley Rating system. See <a
+                                    href="mhc_rankings_report.html">MHC Regular Season Rankings</a>.</li>
+                            <li>Teams are re-seeded after each round.</li>
+                            <li>The four winners of the quarterfinals will represent MHC at the MSHL State
+                                playoffs.</li>
+                        </ul>
+
+                        <h3 id="advancement-rules">Rosters</h3>
+                        <p>Every playoff team must submit a playoff roster. Failure to submit one is grounds for
+                            disqualification. <a
+                                href="https://drive.google.com/drive/folders/1d9zMSYxABLOOhfELEOJhiU-2lnVc9RSR"
+                                target="_blank" rel="noopener noreferrer">Roster instructions</a>.</p>
+                    </section>
+                    <section class="rules-block" aria-labelledby="state-seed-rules">
+
+                        <h3 id="state-seed-rules">State seeds</h3>
+                        <ol>
+                            <li>State seed 1: MHC playoff champion</li>
+                            <li>State seed 2: MHC playoff runner-up</li>
+                            <li>State seed 3: higher initial seed of the losing semifinalists</li>
+                            <li>State seed 4: lower initial seed of the losing semifinalists</li>
+                        </ol>
+                    </section>
+                </div>
+                <div class="rules-schedule">
+                    <h3>Scheduled games</h3>
+                    <div class="table-wrap">
+                        <table class="schedule-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Date</th>
+                                    <th scope="col">Round</th>
+                                    <th scope="col">Time</th>
+                                    <th scope="col">Venue</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Fri, Jan 29</td>
+                                    <td>Opening round</td>
+                                    <td>8:15–9:50 PM</td>
+                                    <td>Cabin John · NHL rink</td>
+                                </tr>
+                                <tr>
+                                    <td>Fri, Jan 29</td>
+                                    <td>Opening round</td>
+                                    <td>9:00–10:50 PM</td>
+                                    <td>Rockville · Rink 1</td>
+                                </tr>
+                                <tr>
+                                    <td>Fri, Jan 29</td>
+                                    <td>Opening round</td>
+                                    <td>9:20–11:10 PM</td>
+                                    <td>Rockville · Rink 2</td>
+                                </tr>
+                                <tr>
+                                    <td>Fri, Feb 5</td>
+                                    <td>Quarterfinals</td>
+                                    <td>8:15–9:50 PM</td>
+                                    <td>Cabin John · NHL rink</td>
+                                </tr>
+                                <tr>
+                                    <td>Fri, Feb 5</td>
+                                    <td>Quarterfinals</td>
+                                    <td>8:45–10:35 PM</td>
+                                    <td>Rockville · Rink 3</td>
+                                </tr>
+                                <tr>
+                                    <td>Fri, Feb 5</td>
+                                    <td>Quarterfinals</td>
+                                    <td>9:00–10:50 PM</td>
+                                    <td>Rockville · Rink 1</td>
+                                </tr>
+                                <tr>
+                                    <td>Fri, Feb 5</td>
+                                    <td>Quarterfinals</td>
+                                    <td>9:20–11:10 PM</td>
+                                    <td>Rockville · Rink 2</td>
+                                </tr>
+                                <tr>
+                                    <td>Wed, Feb 10</td>
+                                    <td>Semifinals</td>
+                                    <td>7:35–9:30 PM</td>
+                                    <td>Rockville · Rink 2</td>
+                                </tr>
+                                <tr>
+                                    <td>Thu, Feb 11</td>
+                                    <td>Semifinals</td>
+                                    <td>6:30–8:30 PM</td>
+                                    <td>Rockville · Rink 2</td>
+                                </tr>
+                                <tr>
+                                    <td>Fri, Feb 12</td>
+                                    <td>Championship</td>
+                                    <td>5:00–7:00 PM</td>
+                                    <td>Rockville · Rink 1</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <p class="important-note">The February 12 championship game will not be moved for any reason. It falls
+                    on the Friday before Presidents’ Day, when many travel teams attend tournaments.</p>
+                <p class="rules-source">Source: <a
+                        href="https://cdn2.sportngin.com/attachments/document/8503-3506801/VarsityMHCPlayoffDetails_2027.pdf"
+                        target="_blank" rel="noopener noreferrer">MHC Varsity Playoff Details 2027 (PDF)</a>.</p>
+            </div>
+        </details>
+
+        <div class="bracket-wrap" aria-label="Playoff bracket">
+            <aside class="reseed-banner" role="note">
+                <span class="reseed-icon" aria-hidden="true">↻</span>
+                <div>
+                    <strong>Teams are re-seeded after every round.</strong>
+                    <p>The five bye teams and three opening-round winners are reseeded together, so no play-in winner
+                        has a fixed quarterfinal opponent.</p>
+                </div>
+            </aside>
+            <div class="bracket">
+                <section class="round opening-round" aria-labelledby="opening-round">
+                    <div class="round-heading">
+                        <div class="round-heading-copy">
+                            <h3 id="opening-round">Opening round</h3>
+                            <span class="round-date"><span class="round-separator" aria-hidden="true">—</span>
+                                <time datetime="2027-01-29">January 29, 2027</time></span>
+                        </div>
+                    </div>
+                    <div class="round-grid">
+                        {% for game in opening_games %}
+                        <article class="match" aria-label="Opening game {{ game.number }}: seed {{ game.team_a.rank }} versus seed {{ game.team_b.rank }}">
+                            <div class="match-label"><span>Game {{ game.number }}</span><span>Play-in</span></div>
+                            {{ team_row(game.team_a) }}
+                            {{ team_row(game.team_b) }}
+                            <div class="match-footer">Winner advances to reseeded quarterfinals</div>
+                        </article>
+                        {% endfor %}
+                    </div>
+                </section>
+
+                <section class="round quarterfinal-round" aria-labelledby="quarterfinals">
+                    <div class="round-heading">
+                        <div class="round-heading-copy">
+                            <h3 id="quarterfinals">Quarterfinals</h3>
+                            <span class="round-date"><span class="round-separator" aria-hidden="true">—</span>
+                                <time datetime="2027-02-05">February 5, 2027</time></span>
+                        </div>
+                    </div>
+                    <div class="round-grid">
+                        {% for game in quarterfinals %}
+                        <article class="match"
+                            aria-label="Quarterfinal {{ game.number }} after reseeding: seed {{ game.team_a.rank }} versus {% if game.team_b %}seed {{ game.team_b.rank }}{% else %}{{ game.opponent }}{% endif %}">
+                            <div class="match-label"><span>Quarterfinal {{ game.number }}</span><span
+                                    class="bye-tag">Re-seeded</span></div>
+                            {{ team_row(game.team_a) }}
+                            {% if game.team_b %}
+                            {{ team_row(game.team_b) }}
+                            {% else %}
+                            <div class="team-row winner-slot"><span class="seed">TBD</span><span>{{ game.opponent }}</span></div>
+                            {% endif %}
+                        </article>
+                        {% endfor %}
+                    </div>
+                </section>
+
+                <section class="round semifinal-round" aria-labelledby="semifinals">
+                    <div class="round-heading">
+                        <div class="round-heading-copy">
+                            <h3 id="semifinals">Semifinals</h3>
+                            <span class="round-date"><span class="round-separator" aria-hidden="true">—</span>
+                                February 10 &amp; 11, 2027</span>
+                        </div>
+                    </div>
+                    <div class="round-grid">
+                        <article class="match semifinal-top"
+                            aria-label="Semifinal 1 after reseeding: highest versus lowest remaining seed">
+                            <div class="match-label"><span>Semifinal 1</span><span>Final four</span></div>
+                            <div class="team-row winner-slot"><span class="seed">1st</span><span>Highest-ranked QF
+                                    winner</span></div>
+                            <div class="team-row winner-slot"><span class="seed">4th</span><span>Lowest-ranked QF
+                                    winner</span></div>
+                        </article>
+                        <article class="match semifinal-bottom"
+                            aria-label="Semifinal 2 after reseeding: second-highest versus second-lowest remaining seed">
+                            <div class="match-label"><span>Semifinal 2</span><span>Final four</span></div>
+                            <div class="team-row winner-slot"><span class="seed">2nd</span><span>2nd-highest-ranked QF
+                                    winner</span></div>
+                            <div class="team-row winner-slot"><span class="seed">3rd</span><span>2nd-lowest-ranked QF
+                                    winner</span></div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="round championship-round" aria-labelledby="championship">
+                    <div class="round-heading">
+                        <div class="round-heading-copy">
+                            <h3 id="championship">Championship</h3>
+                            <span class="round-date"><span class="round-separator" aria-hidden="true">—</span>
+                                <time datetime="2027-02-12">February 12, 2027</time></span>
+                        </div>
+                    </div>
+                    <div class="round-grid">
+                        <article class="match final-slot" aria-label="Championship game between semifinal winners">
+                            <div class="match-label"><span>Championship game</span><span>Final</span></div>
+                            <div class="team-row placeholder-team"><span class="seed">SF1</span><span>Winner of
+                                    Semifinal 1</span></div>
+                            <div class="team-row placeholder-team"><span class="seed">SF2</span><span>Winner of
+                                    Semifinal 2</span></div>
+                            <div class="match-footer">Winner is the {% if season %}{{ season }} {% endif %}MHC{% if division %} {{ division }}{% endif %} champion</div>
+                        </article>
+                        <div class="champion-card slot-4" aria-label="Champion will be determined">
+                            <span class="trophy" aria-hidden="true">🏆</span>
+                            <strong>{% if season %}{{ season }} {% endif %}Champion</strong>
+                            <span>To be determined</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <section class="standings" aria-labelledby="standings-title">
+            <div class="standings-heading">
+                <h2 id="standings-title">Current seeds</h2>
+
+            </div>
+            <div>
+                <p class="source-note">Top five seeds have a first-round bye. Rankings as of {{ latest_date }}.</p>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Seed</th>
+                            <th scope="col">Team</th>
+                            <th scope="col">GP</th>
+                            <th scope="col">W-OTW-T-OTL-L</th>
+                            <th scope="col">Rating</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for team in teams %}
+                        <tr>
+                            <td class="standing-seed">{{ team.rank }}</td>
+                            <td class="standing-team">{{ team.name }}{% if team.rank <= 5 %} <span
+                                    class="bye-note">Bye</span>{% endif %}</td>
+                            <td>{{ team.gp }}</td>
+                            <td>{{ team.record }}</td>
+                            <td class="rating">{{ team.rating }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+    </main>
+</body>
+
+</html>

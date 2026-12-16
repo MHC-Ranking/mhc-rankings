@@ -13,7 +13,8 @@ command at the bottom. Maintenance rules are in [.github/copilot-instructions.md
 | Command | Target | Purpose |
 | --- | --- | --- |
 | `mhc-rankings` | `mhc_rankings:main` -> `app.main` | Rank a games TSV and write reports |
-| `mhc-weekly` | `mhc_rankings.weekly:main` | Scrape, validate, back up, rank, write index page |
+| `mhc-weekly` | `mhc_rankings.weekly:main` | Read a `teams.toml`, scrape its configured games file, rank and write the index page |
+| `mhc-playoffs` | `mhc_rankings.playoffs:main` | Read current rankings and generate a self-contained playoff page |
 | `mkdoc` | `mhc_rankings.mkdoc:main` | Convert a Markdown file to a styled HTML page with TOC |
 | (module) | `python -m mhc_rankings.scraper SOURCE OUTPUT` | Scrape only, write a games TSV |
 
@@ -22,7 +23,7 @@ command at the bottom. Maintenance rules are in [.github/copilot-instructions.md
 ```
 GameSheet URL / saved HTML
    -> scraper.load_games -> scraper.canonicalize (uses teams.Roster) -> weekly.check_games -> scraper.write_tsv
-games TSV (+ teams.toml beside it)
+games TSV + teams.toml configuration
    -> io.load_games_data -> DataFrame
    -> rankings_math.compute_final_rankings   (engines.ColleyEngine + stats.StatsTracker -> list[TeamRecord])
    -> rankings_math.compute_weekly_ratings   (same, snapshot per game week -> dict[week label, list[TeamRecord]])
@@ -33,10 +34,15 @@ games TSV (+ teams.toml beside it)
    -> reporting.generate_team_reports        (plotting.get_team_*_plot_html + templates/team_reports.html)
    -> console.print_rankings_table
    -> weekly.write_index_page                (templates/index.html)  [weekly only]
+
+teams.toml + rankings/rankings_output.tsv
+   -> playoffs.main -> templates/playoffs.html
+   -> rankings/mhc_playoffs.html (team logos embedded as data URIs)
 ```
 
 Module dependency summary (arrow = imports): `app` -> `io`, `console`, `rankings_math`, `reporting`, `teams`;
-`app` -> `looking_ahead`, `scraper`; `looking_ahead` -> `rankings_math`, `scraper`, `stats`, `models`;
+`app` -> `looking_ahead`, `scraper`; `playoffs` -> `io`, `reporting`, `teams`, `templates/playoffs.html`;
+`looking_ahead` -> `rankings_math`, `scraper`, `stats`, `models`;
 `weekly` -> `app`, `io`, `scraper`, `teams`; `reporting` -> `plotting`, `rankings_math`, `models`, `teams`, `looking_ahead`;
 `rankings_math` -> `stats`, `engines`, `models`; `stats`/`io`/`console`/`plotting` -> `models`;
 `scraper` -> `teams`; `mkdoc` is standalone.
@@ -51,32 +57,46 @@ Conventions worth knowing:
 - When `teams.toml` exists, every roster team is ranked even with no games (rating 0.5, SOS 0.5); game team names are
   resolved to canonical roster names and an unknown name is an error.
 - Weeks run Monday-Sunday and are labelled `"Week 01"`...; `"Week 00"` (`WEEK_ZERO`) is the 0.5 starting point.
-- `teams.toml` (beside the games TSV) lists `[[team]]` entries (`name`, `abbreviation`, `colors`, optional `url`, `aliases`)
-  and top-level `division`, `schedule_url`, `games_url`. It is optional for `app.main`, required for `weekly.main`.
+- `teams.toml` lists `[[team]]` entries (`name`, `abbreviation`, `colors`, optional `url`, `aliases`, and `logo`)
+  and top-level `division`, `schedule_url`, `games_url`, and `games_file`. Paths in `games_file` and `logo` are resolved
+  relative to the TOML file. It is optional for `app.main`, required for `weekly.main`; the playoffs app requires local
+  logos and 11 current rankings.
 - `TeamRecord.rank_change` = previous rank - current rank (positive = moved up).
 
 ## `__init__.py` (3 lines)
 
 Re-exports `main` from `app` (`__all__ = ["main"]`).
 
-## `app.py` (171 lines) - ranking CLI
+## `app.py` (176 lines) - ranking CLI
 
 | Line | Item | Description |
 | --- | --- | --- |
-| 31 | `main(argv=None) -> None` | CLI `--input` (games TSV, required), `--output-dir` (default `.`), `--skip-raw`. Loads data and roster; canonicalizes game team names and ranks all roster teams. Loads/canonicalizes scheduled games when `schedule_url` exists; schedule errors warn and do not block report generation. Computes current and projected values, writes raw TSVs unless skipped, all three HTML reports, and prints the table. |
+| 31 | `main(argv=None) -> None` | CLI `--input` (games TSV, required), optional `--teams` override (defaults beside input), `--output-dir` (default `.`), `--skip-raw`. Canonicalizes games and ranks every roster team; writes raw TSVs unless skipped, all three HTML reports, and prints the table. |
 
-## `weekly.py` (162 lines) - one-command weekly update
+## `weekly.py` (164 lines) - one-command weekly update
 
 | Line | Item | Description |
 | --- | --- | --- |
-| 23 | `TEMPLATE_DIR` | Path to `templates/`. |
-| 24 | `BACKUP_PREFIX` | `"~backup-"`, prefix for the games-file backup. |
-| 34 | `load_recorded_games(games_file)` | Existing games keyed by Game ID; `{}` if the file is missing. |
-| 42 | `_changed_games(games, recorded)` | Finds scraped games whose date, teams, score, location or overtime differs from the recorded row. |
-| 54 | `check_games(games, games_file, allow_changed=False)` | Validates a scrape (no duplicate IDs, invalid scores or self-play, or missing recorded games); changed results raise `ValueError` unless explicitly allowed. Returns count of new games. |
-| 86 | `back_up_games_file(games_file)` | Copies the file to `~backup-<name>`; returns path or `None`. |
-| 98 | `write_index_page(output_dir, title, latest_date, game_count)` | Renders `templates/index.html` to `index.html`; returns path. |
-| 107 | `main(argv=None) -> int` | CLI `games` TSV, `--source`, `--output-dir`, `--title`. Reads `teams.toml`, scrapes and validates; shows recorded/scraped details and asks before updating changed results. On acceptance backs up, writes TSV, calls `app.main`, and writes index. Returns 0 on success or 1 on error/decline. |
+| 29 | `TEMPLATE_DIR` | Path to `templates/`. |
+| 30 | `BACKUP_PREFIX` | `"~backup-"`, prefix for the games-file backup. |
+| 33 | `load_recorded_games(games_file)` | Existing games keyed by Game ID; `{}` if the file is missing. |
+| 41 | `_changed_games(games, recorded)` | Finds scraped games whose date, teams, score, location or overtime differs from the recorded row. |
+| 53 | `check_games(games, games_file, allow_changed=False)` | Validates a scrape (no duplicate IDs, invalid scores or self-play, or missing recorded games); changed results raise `ValueError` unless explicitly allowed. Returns count of new games. |
+| 85 | `back_up_games_file(games_file)` | Copies the file to `~backup-<name>`; returns path or `None`. |
+| 97 | `write_index_page(output_dir, title, latest_date, game_count)` | Renders `templates/index.html` to `index.html`; returns path. |
+| 106 | `main(argv=None) -> int` | CLI `teams.toml`, `--source`, `--output-dir`, `--title`. Reads its configured `games_file` and `games_url`, scrapes and validates; prompts before updating changed results. On acceptance backs up and writes the TSV, calls `app.main` with the explicit teams file, then writes the index. Returns 0 on success or 1 on error/decline. |
+
+## `playoffs.py` (178 lines) - playoff page generation
+
+| Line | Item | Description |
+| --- | --- | --- |
+| 18-21 | Constants | Template directory, current rankings filename, output filename, and 11-team bracket size. |
+| 25 | `RankedTeam` | Current seed with the display fields needed by the bracket and standings table. |
+| 41 | `RankedTeam.record` | Compact W-OTW-T-OTL-L record used in the seeds table. |
+| 46 | `_read_rankings(path, roster)` | Validates the current rankings TSV against the 11-team roster and embeds each configured team logo. |
+| 112 | `_season_label(teams_file)` | Reads the `YYYY-YY` season suffix from the division directory. |
+| 118 | `_render_bracket(teams_file, roster, ranked)` | Builds reseeded-round placeholders and renders `templates/playoffs.html`. |
+| 151 | `main(argv=None) -> int` | CLI `teams.toml`; reads `rankings/rankings_output.tsv` and writes `rankings/mhc_playoffs.html`. |
 
 ## `scraper.py` (270 lines) - GameSheet scraping
 
@@ -105,21 +125,21 @@ Re-exports `main` from `app` (`__all__ = ["main"]`).
 | 239 | `write_tsv(games, output)` | Write games TSV with `TSV_HEADER`. |
 | 248 | `main(argv=None) -> int` | CLI `source output [--teams] [--season-id]`. |
 
-## `teams.py` (124 lines) - roster
+## `teams.py` (150 lines) - roster
 
 | Line | Item | Description |
 | --- | --- | --- |
 | 8 | `COLOR_HEX` | Color-name -> `#rrggbb` map. |
 | 22 | `class UnknownTeamError(ValueError)` | Name not in the roster. |
-| 27 | `class Team` (frozen dataclass) | `name`, `abbreviation`, `url`, `colors` (hex tuple), `aliases`. |
-| 37 | `class Roster` | Teams in a division, lookup by name or alias. Attributes: `teams`, `schedule_url`, `games_url`, `division`. |
-| 40 | `Roster.__init__(teams, schedule_url, games_url, division)` | Indexes names and aliases; raises `ValueError` on duplicates. |
-| 60 | `Roster.__len__()` | Number of teams. |
-| 64 | `Roster.find(name)` | `Team` or `None`. |
-| 68 | `Roster.resolve(name)` | `Team` or raises `UnknownTeamError` listing known names. |
-| 81 | `Roster.abbreviations` (property) | name/alias -> abbreviation. |
-| 86 | `_color_to_hex(color, team)` | Hex or named color -> `#rrggbb`; raises `ValueError`. |
-| 96 | `load_roster(path)` | Parse `teams.toml` into a `Roster`; raises `ValueError` for missing name/abbreviation/colors. |
+| 27 | `class Team` (frozen dataclass) | `name`, `abbreviation`, `url`, `colors` (hex tuple), `aliases`, and optional resolved `logo_path`. |
+| 38 | `class Roster` | Teams in a division, lookup by name or alias. Attributes: `teams`, `schedule_url`, `games_url`, `division`, and optional resolved `games_file`. |
+| 41 | `Roster.__init__(teams, schedule_url, games_url, division, games_file)` | Indexes names and aliases; raises `ValueError` on duplicates. |
+| 67 | `Roster.__len__()` | Number of teams. |
+| 71 | `Roster.find(name)` | `Team` or `None`. |
+| 75 | `Roster.resolve(name)` | `Team` or raises `UnknownTeamError` listing known names. |
+| 88 | `Roster.abbreviations` (property) | name/alias -> abbreviation. |
+| 93 | `_color_to_hex(color, team)` | Hex or named color -> `#rrggbb`; raises `ValueError`. |
+| 103 | `load_roster(path)` | Parse `teams.toml` into a `Roster`; resolves configured games/logo paths relative to it and raises `ValueError` for invalid fields. |
 
 ## `models.py` (27 lines)
 
@@ -188,25 +208,32 @@ Re-exports `main` from `app` (`__all__ = ["main"]`).
 | 71 | `compute_looking_ahead(df, scheduled_games, current_rankings, extra_teams=())` | Computes future-opponent SOSF, season SOSP, and exact outcome-enumerated rating/SOS/rank ranges using the shared ranking engine and tie-break key. |
 | 150 | `build_future_game_logs(df, scheduled_games, teams)` | Builds per-team scheduled log rows with known date/opponent/home-away and placeholders for unknown results. |
 
-## `reporting.py` (285 lines) - HTML report generation
+## `images.py` (14 lines) - shared image helpers
 
 | Line | Item | Description |
 | --- | --- | --- |
-| 25 | `TEMPLATE_DIR` | Path to `templates/`. |
-| 26 | `TEAM_REPORTS_FILE` | `"mhc_team_reports.html"`. |
-| 27 | `LOOKING_AHEAD_FILE` | `"mhc_look_ahead_report.html"`. |
-| 31 | `safe_http_url(url)` | URL if http(s), else `""`. |
-| 36 | `link_html(text, url)` | Escaped text, as a new-tab link when the URL is safe. |
-| 45 | `league_name(roster)` | `"MHC <division>"` or `"MHC"`. |
-| 50 | `team_anchor(name)` | `"team-<Name-With-Dashes>"` section id. |
-| 55 | `team_cell_html(name)` | Link cell to the team's section in the team reports. |
-| 60 | `plot_line_colors(teams, roster)` | Team -> first hex color for chart lines. |
-| 72 | `_with_html_cells(record)` | Record dict plus `team_html` and `last_game_html`. |
-| 80 | `week_option_label(week, week_end)` | `"Week 03 - Oct 25, 2026"`. |
-| 85 | `generate_html_report(date_str, details, teams, weekly_records, output_path, df, roster=None)` | Renders `report.html` (week selector table, three charts, Colley matrix, games list); before any game the table shows Week 00 labelled "Start of season". Template vars: `date`, `league`, `details`, `teams`, `matrix_labels`, `plot_data`, `rank_plot_data`, `sos_plot_data`, `all_weeks_data`, `sorted_weeks`, `week_options`, `title_method`, `games_data`, `schedule_url`. |
-| 161 | `generate_team_reports(date_str, rankings, team_logs, output_path, roster=None, looking_ahead=None, future_logs=None)` | Renders current standings, actual and future game rows, a Looking Ahead bar (titled above, placed after the game log) with optional next-opponent title, and goal-differential/rating-SOS charts. |
-| 226 | `generate_looking_ahead_report(date_str, rankings, weekly_records, teams, looking_ahead, output_path, roster=None)` | Renders current standings and schedule-derived next-week ranges before the three weekly rating, rank, and SOS charts with shaded outlook bands. |
-| 281 | `_format_range(bounds, precision=4)` | Formats optional numeric range bounds or returns `-`. |
+| 8 | `image_data_uri(path)` | Encodes a supported PNG, JPEG or SVG as a self-contained data URI for generated pages. |
+
+## `reporting.py` (301 lines) - HTML report generation
+
+| Line | Item | Description |
+| --- | --- | --- |
+| 26 | `TEMPLATE_DIR` | Path to `templates/`. |
+| 27 | `TEAM_REPORTS_FILE` | `"mhc_team_reports.html"`. |
+| 28 | `LOOKING_AHEAD_FILE` | `"mhc_look_ahead_report.html"`. |
+| 32 | `safe_http_url(url)` | URL if http(s), else `""`. |
+| 37 | `link_html(text, url)` | Escaped text, as a new-tab link when the URL is safe. |
+| 46 | `league_name(roster)` | `"MHC <division>"` or `"MHC"`. |
+| 51 | `team_anchor(name)` | `"team-<Name-With-Dashes>"` section id. |
+| 56 | `team_cell_html(name)` | Link cell to the team's section in the team reports. |
+| 61 | `_team_logo_data(names, roster)` | Configured team logos as data URIs keyed by canonical name. |
+| 72 | `plot_line_colors(teams, roster)` | Team -> first hex color for chart line colors. |
+| 84 | `_with_html_cells(record)` | Record dict plus `team_html` and `last_game_html`. |
+| 92 | `week_option_label(week, week_end)` | `"Week 03 - Oct 25, 2026"`. |
+| 97 | `generate_html_report(date_str, details, teams, weekly_records, output_path, df, roster=None)` | Renders the rankings report and supplies configured logos for the rankings table. |
+| 175 | `generate_team_reports(date_str, rankings, team_logs, output_path, roster=None, looking_ahead=None, future_logs=None)` | Renders team navigation and headings with configured logos, actual and future game rows, stats, and charts. |
+| 242 | `generate_looking_ahead_report(date_str, rankings, weekly_records, teams, looking_ahead, output_path, roster=None)` | Renders current standings and schedule-derived next-week ranges before the three weekly rating, rank, and SOS charts with shaded outlook bands. |
+| 297 | `_format_range(bounds, precision=4)` | Formats optional numeric range bounds or returns `-`. |
 
 ## `plotting.py` (300 lines) - Plotly charts (return HTML div strings)
 
@@ -247,17 +274,18 @@ Re-exports `main` from `app` (`__all__ = ["main"]`).
 
 | File | Lines | Used by | Content |
 | --- | --- | --- | --- |
-| `report.html` | 957 | `reporting.generate_html_report` | Rankings page: week selector, rankings table, charts, matrix, games, explanation of Colley, and links to the Look Ahead and team reports. |
-| `team_reports.html` | 473 | `reporting.generate_team_reports` | Team reports page linking to the rankings and Look Ahead reports, with one section per team and actual/future game rows, stats, and charts. |
+| `report.html` | 983 | `reporting.generate_html_report` | Rankings page: week selector, rankings table with team logos, charts, matrix, games, explanation of Colley, and links to the Look Ahead and team reports. |
+| `team_reports.html` | 634 | `reporting.generate_team_reports` | Team reports page linking to the rankings and Look Ahead reports, with team logos in navigation and section headings, game rows, stats, and charts. |
 | `looking_ahead.html` | 316 | `reporting.generate_looking_ahead_report` | Look Ahead report: sortable current standings with GP, next-week rating/rank ranges, grouped SOS columns, and three shaded weekly charts. |
 | `index.html` | 86 | `weekly.write_index_page` | Landing page linking the rankings, Look Ahead and team reports (`title`, `latest_date`, `game_count`). |
+| `playoffs.html` | 1059 | `playoffs.main` | Top-down 11-team bracket based on current rankings, with the 2027 schedule/rules, seed table, links to ranking pages, and embedded logos. |
 | `doc.html` | 298 | `mkdoc.convert_markdown_to_html` | Document page with TOC sidebar and MathJax (`title`, `toc`, `html_content`). |
 
 ## Outside `src/`
 
 | Path | Description |
 | --- | --- |
-| `tests/test_<module>.py` | One pytest file per module (`app`, `engines`, `io`, `looking_ahead`, `mkdoc`, `plotting`, `rankings_math`, `reporting`, `scraper`, `stats`, `teams`, `weekly`); `tests/fixtures/games_page.html` is a saved GameSheet page. |
+| `tests/test_<module>.py` | One pytest file per module (`app`, `engines`, `io`, `looking_ahead`, `mkdoc`, `playoffs`, `plotting`, `rankings_math`, `reporting`, `scraper`, `stats`, `teams`, `weekly`); `tests/fixtures/games_page.html` is a saved GameSheet page. |
 | `generate_all.sh` | Reruns `mhc-rankings` (via `uv run`) for each division's games TSV. |
 | `colley_matrix.py` | Legacy standalone script (uses matplotlib, not a project dependency); not part of the package. |
 | `docs/algorithms.md` -> `docs/algorithms.html` | Algorithm write-up, built with `mkdoc`. |

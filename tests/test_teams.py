@@ -138,3 +138,24 @@ def test_division_name_comes_from_teams_toml() -> None:
     assert load_roster(VARSITY_2025).division == "Varsity"
     assert load_roster(JV).division == "JV"
     assert Roster([]).division == ""
+
+
+def test_configured_file_paths_resolve_relative_to_teams_toml(tmp_path: Path) -> None:
+    """Games and logo paths in teams.toml are resolved relative to its directory."""
+    path = _write(
+        tmp_path,
+        'games_file = "results.tsv"\n\n'
+        '[[team]]\nname = "A"\nabbreviation = "A"\ncolors = ["Red"]\nlogo = "logos/a.svg"\n',
+    )
+    roster = load_roster(path)
+    assert roster.games_file == (tmp_path / "results.tsv").resolve()
+    assert roster.resolve("A").logo_path == (tmp_path / "logos/a.svg").resolve()
+
+
+def test_varsity_logos_are_configured_and_exist() -> None:
+    """The Varsity 2026-27 roster has local marks for every team, including Central MOCO."""
+    teams = load_roster(VARSITY).teams
+    assert all(team.logo_path and team.logo_path.is_file() for team in teams)
+    central_logo = load_roster(VARSITY).resolve("Central MOCO").logo_path
+    assert central_logo is not None
+    assert central_logo.name == "central-moco-placeholder.svg"

@@ -57,6 +57,27 @@
             color: var(--accent-color);
         }
 
+        .team-links a {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .team-logo {
+            object-fit: contain;
+            flex: 0 0 auto;
+        }
+
+        .team-logo--nav {
+            width: 24px;
+            height: 24px;
+        }
+
+        .team-logo--header {
+            width: 40px;
+            height: 40px;
+        }
+
         .main-content {
             /* Same 1200px content width as the rankings report, centered when there is room beside the sidebar. */
             flex: 1;
@@ -99,6 +120,9 @@
             color: var(--primary-color);
             margin: 0;
             font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
         }
 
         .back-to-top {
@@ -416,7 +440,11 @@
         <h2 id="teamToggle" role="button" tabindex="0" aria-expanded="false" aria-controls="teamLinks">Teams</h2>
         <div class="team-links" id="teamLinks">
             {% for team_data in teams_data %}
-            <a href="#{{ team_data.anchor|e }}">{{ team_data.name }}</a>
+            <a href="#{{ team_data.anchor|e }}">
+                {% if team_data.logo_data %}<img src="{{ team_data.logo_data|e }}" class="team-logo team-logo--nav"
+                    alt="" aria-hidden="true">{% endif %}
+                <span>{{ team_data.name|e }}</span>
+            </a>
             {% endfor %}
         </div>
     </div>
@@ -430,7 +458,11 @@
         {% for team_data in teams_data %}
         <div id="{{ team_data.anchor|e }}" class="team-section">
             <div class="team-header">
-                <h2>{{ team_data.name }}</h2>
+                <h2>
+                    {% if team_data.logo_data %}<img src="{{ team_data.logo_data|e }}"
+                        class="team-logo team-logo--header" alt="" aria-hidden="true">{% endif %}
+                    <span>{{ team_data.name|e }}</span>
+                </h2>
                 {% if team_data.gamesheet_url %}
                 <a href="{{ team_data.gamesheet_url|e }}" class="gamesheet-link" target="_blank"
                     rel="noopener noreferrer">Team page on GameSheet</a>

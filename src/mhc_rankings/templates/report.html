@@ -98,7 +98,7 @@
 
         .rankings-table th,
         .rankings-table td {
-            padding: 6px 10px;
+            padding: 4px 10px;
             white-space: nowrap;
         }
 
@@ -129,6 +129,19 @@
 
         .rankings-table td:nth-child(3) {
             font-weight: bold;
+        }
+
+        .team-name-cell {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .team-logo {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+            flex: 0 0 auto;
         }
 
         tbody tr:hover {
@@ -757,6 +770,7 @@
     <script>
         // Embed the python dictionary as a JSON string
         const weeklyData = {{ all_weeks_data | tojson | safe }};
+        const teamLogoData = {{ team_logo_data | tojson | safe }};
 
         // Weeks in order; the last one is the final ranking
         const weeks = {{ sorted_weeks | tojson | safe }};
@@ -870,6 +884,17 @@
                 <td>${teamData.gd}</td>
                 <td>${teamData.last_game_html}</td>
             `;
+                const teamLink = tr.cells[2].querySelector('a');
+                const logoData = teamLogoData[teamData.team];
+                if (teamLink && logoData) {
+                    const logo = document.createElement('img');
+                    logo.className = 'team-logo';
+                    logo.src = logoData;
+                    logo.alt = '';
+                    logo.setAttribute('aria-hidden', 'true');
+                    teamLink.classList.add('team-name-cell');
+                    teamLink.prepend(logo);
+                }
                 rankingsBody.appendChild(tr);
             });
         }

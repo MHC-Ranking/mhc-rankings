@@ -1,4 +1,4 @@
-"""Team roster for a division, loaded from the `teams.toml` beside its games file."""
+"""Team roster and configured file paths loaded from a division's `teams.toml`."""
 
 import re
 import tomllib
@@ -25,31 +25,38 @@ class UnknownTeamError(ValueError):
 
 @dataclass(frozen=True)
 class Team:
-    """One team: display name, short name, GameSheet page (blank if none), colors (as `#rrggbb`), and other known names."""
+    """One team: display/short names, optional GameSheet page and logo, colors, and other known names."""
 
     name: str
     abbreviation: str
     url: str
     colors: tuple[str, ...]
     aliases: tuple[str, ...] = ()
+    logo_path: Path | None = None
 
 
 class Roster:
     """The teams in one division, with lookup by name or alias."""
 
     def __init__(
-        self, teams: list[Team], schedule_url: str = "", games_url: str = "", division: str = ""
+        self,
+        teams: list[Team],
+        schedule_url: str = "",
+        games_url: str = "",
+        division: str = "",
+        games_file: Path | None = None,
     ) -> None:
         """Index `teams` by name and alias, rejecting duplicate names.
 
         `schedule_url` is the upcoming-games page and `games_url` the completed-games page the weekly
         update reads (each blank if none). `division` is the name shown in report titles, such as
-        "Varsity" or "JV" (blank if none).
+        "Varsity" or "JV" (blank if none). `games_file` is the optional completed-games TSV path.
         """
         self.teams: tuple[Team, ...] = tuple(teams)
         self.schedule_url: str = schedule_url
         self.games_url: str = games_url
         self.division: str = division
+        self.games_file: Path | None = games_file
         self._by_name: dict[str, Team] = {}
         for team in self.teams:
             for name in (team.name, *team.aliases):
@@ -94,12 +101,13 @@ def _color_to_hex(color: str, team: str) -> str:
 
 
 def load_roster(path: str | Path) -> Roster:
-    """Read a `teams.toml` file into a `Roster`.
+    """Read a `teams.toml` file into a `Roster`, resolving its file paths relative to the TOML file.
 
     Raises:
         ValueError: If a team is missing a name, abbreviation or color, or uses an unknown color.
     """
-    with Path(path).open("rb") as f:
+    config_path = Path(path).resolve()
+    with config_path.open("rb") as f:
         data = tomllib.load(f)
 
     teams: list[Team] = []
@@ -108,6 +116,14 @@ def load_roster(path: str | Path) -> Roster:
         missing = [k for k in ("name", "abbreviation", "colors") if not entry.get(k)]
         if missing:
             raise ValueError(f"Team {name!r} in {path} is missing: {', '.join(missing)}")
+        logo_value = entry.get("logo", "")
+        if logo_value and not isinstance(logo_value, str):
+            raise ValueError(f"Team {name!r} in {path} has a non-string logo path.")
+        logo_path = Path(logo_value) if logo_value else None
+        if logo_path and not logo_path.is_absolute():
+            logo_path = config_path.parent / logo_path
+        if logo_path:
+            logo_path = logo_path.resolve()
         teams.append(
             Team(
                 name=name,
@@ -115,11 +131,21 @@ def load_roster(path: str | Path) -> Roster:
                 url=entry.get("url", ""),
                 colors=tuple(_color_to_hex(c, name) for c in entry["colors"]),
                 aliases=tuple(entry.get("aliases", ())),
+                logo_path=logo_path,
             )
         )
+    games_file_value = data.get("games_file", "")
+    if games_file_value and not isinstance(games_file_value, str):
+        raise ValueError(f"{path} has a non-string games_file path.")
+    games_file = Path(games_file_value) if games_file_value else None
+    if games_file and not games_file.is_absolute():
+        games_file = config_path.parent / games_file
+    if games_file:
+        games_file = games_file.resolve()
     return Roster(
         teams,
         schedule_url=data.get("schedule_url", ""),
         games_url=data.get("games_url", ""),
         division=data.get("division", ""),
+        games_file=games_file,
     )

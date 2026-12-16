@@ -43,10 +43,20 @@ The command reads `teams.toml` from the same folder as the games file (team shor
 Each division's `teams.toml` has a top-level `games_url` (the GameSheet completed-games page). To refresh a division in one step:
 
 ```bash
-uv run mhc-weekly mhc-results/jv2026-27/jv-game-results_2026-27.tsv --title "MHC JV Rankings"
+uv run mhc-weekly mhc-results/jv2026-27/teams.toml --title "MHC JV Rankings"
 ```
 
-This scrapes the results, rewrites the games file, builds the rankings and team reports in a `rankings` folder beside it, and writes an `index.html` linking them. If GameSheet blocks the request, a team is unknown, or the site returns fewer games than the file already holds, the command stops with an explanation and changes nothing. Use `--source` to point at a different URL or a saved HTML page, and `--output-dir` to choose where the reports go.
+The `teams.toml` file defines `games_file` (relative to the TOML file) and `games_url`. The command scrapes the results, rewrites the games file, builds rankings and team reports in a `rankings` folder beside it, and writes an `index.html` linking them. If GameSheet blocks the request, a team is unknown, or the site returns fewer games than the file already holds, the command stops with an explanation and changes nothing. Use `--source` to point at a different URL or a saved HTML page, and `--output-dir` to choose where the reports go.
+
+### Playoff Bracket
+
+After generating the current rankings, create the playoff bracket from the same division configuration:
+
+```bash
+uv run mhc-playoffs mhc-results/varsity2026-27/teams.toml
+```
+
+The app reads `rankings/rankings_output.tsv` and writes `rankings/mhc_playoffs.html`. Logo paths in `teams.toml` are resolved relative to that file and embedded in the generated page.
 
 ### Command Line Arguments
 

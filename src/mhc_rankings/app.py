@@ -35,7 +35,12 @@ def main(argv: list[str] | None = None) -> None:
         "--input",
         type=str,
         required=True,
-        help="Path to the games TSV file; teams.toml is read from the same folder when present."
+        help="Path to the games TSV file; teams.toml is read beside it unless --teams is given."
+    )
+    parser.add_argument(
+        "--teams",
+        type=Path,
+        help="Path to teams.toml; defaults to the same folder as --input."
     )
     parser.add_argument(
         "--output-dir",
@@ -62,7 +67,7 @@ def main(argv: list[str] | None = None) -> None:
     print(f"Loading data from {input_path}...")
     df = load_games_data(input_path)
 
-    teams_file = input_path.parent / "teams.toml"
+    teams_file = args.teams or input_path.parent / "teams.toml"
     roster = load_roster(teams_file) if teams_file.exists() else None
     abbreviations = roster.abbreviations if roster else None
     roster_teams = [team.name for team in roster.teams] if roster else []

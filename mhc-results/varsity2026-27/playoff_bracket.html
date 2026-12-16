@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f204b">
+    <title>MHC Varsity Playoff Bracket 2026-27</title>
+    <style>
+        :root {
+            --primary-color: #0f204b;
+            --secondary-color: #a3aaaf;
+            --accent-color: #d11241;
+            --bg-color: #f4f6f8;
+            --text-color: #333;
+            --white: #ffffff;
+            --muted-color: #687386;
+            --line-color: #e2e7ee;
+            --shadow: 0 4px 14px rgba(15, 32, 75, 0.09);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.5;
+        }
+
+        header {
+            padding: 2rem 0;
+            border-bottom: 5px solid var(--accent-color);
+            background: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .container {
+            width: min(100% - 40px, 1440px);
+            margin: 2rem auto;
+        }
+
+        .intro,
+        .standings {
+            border-radius: 12px;
+            background: var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        .intro {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 1.25rem;
+            padding: 1.5rem 1.75rem;
+        }
+
+        .eyebrow {
+            margin: 0 0 0.35rem;
+            color: var(--accent-color);
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        h2,
+        h3,
+        p {
+            margin-top: 0;
+        }
+
+        .intro h2 {
+            margin-bottom: 0.25rem;
+            color: var(--primary-color);
+            font-size: clamp(1.5rem, 3vw, 2.15rem);
+            line-height: 1.2;
+        }
+
+        .intro-copy {
+            max-width: 720px;
+            margin-bottom: 0;
+            color: var(--muted-color);
+        }
+
+        .format-badge {
+            flex: 0 0 auto;
+            padding: 0.6rem 0.85rem;
+            border: 1px solid #f1c7d1;
+            border-radius: 999px;
+            background: #fff5f7;
+            color: #9e1234;
+            font-size: 0.82rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .bracket-wrap {
+            padding: 0 0 0.75rem;
+        }
+
+        .bracket {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+            padding: 0.25rem 0.15rem 0.5rem;
+        }
+
+        .round {
+            min-width: 0;
+        }
+
+        .round-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 50px;
+            margin-bottom: 0.7rem;
+            padding: 0 0.2rem;
+        }
+
+        .round-heading h3 {
+            margin: 0;
+            color: var(--primary-color);
+            font-size: 0.92rem;
+            letter-spacing: 0.035em;
+            text-transform: uppercase;
+        }
+
+        .round-heading span {
+            color: var(--accent-color);
+            font-size: 1.35rem;
+            font-weight: 800;
+        }
+
+        .round-grid {
+            display: grid;
+            grid-template-rows: repeat(4, 138px);
+            gap: 16px;
+        }
+
+        .match {
+            align-self: center;
+            overflow: hidden;
+            border: 1px solid var(--line-color);
+            border-radius: 10px;
+            background: var(--white);
+            box-shadow: 0 2px 8px rgba(15, 32, 75, 0.055);
+        }
+
+        .match-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 31px;
+            padding: 0.35rem 0.65rem;
+            background: #f7f8fb;
+            color: var(--muted-color);
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+        }
+
+        .bye-tag {
+            color: #8c4c0b;
+        }
+
+        .team-row {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            min-height: 38px;
+            padding: 0.35rem 0.65rem;
+            color: var(--primary-color);
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .team-row + .team-row {
+            border-top: 1px solid #edf0f4;
+        }
+
+        .team-row a {
+            display: flex;
+            flex: 0 0 auto;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #f5f7fa;
+        }
+
+        .team-row img {
+            display: block;
+            width: 25px;
+            height: 25px;
+            object-fit: contain;
+        }
+
+        .seed {
+            display: inline-flex;
+            flex: 0 0 auto;
+            align-items: center;
+            justify-content: center;
+            width: 21px;
+            height: 21px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: var(--white);
+            font-size: 0.67rem;
+            font-weight: 800;
+        }
+
+        .team-name {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .team-name a {
+            display: inline;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .team-name a:hover {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+
+        .winner-slot {
+            color: #6b7482;
+            font-size: 0.76rem;
+            font-weight: 650;
+        }
+
+        .winner-slot .seed {
+            background: #e9edf3;
+            color: var(--primary-color);
+        }
+
+        .match-footer {
+            padding: 0.25rem 0.65rem 0.45rem;
+            color: #788396;
+            font-size: 0.67rem;
+            text-align: right;
+        }
+
+        .slot-1 { grid-row: 1; }
+        .slot-2 { grid-row: 2; }
+        .slot-3 { grid-row: 3; }
+        .slot-4 { grid-row: 4; }
+
+        .semifinal-top {
+            grid-row: 1 / span 2;
+        }
+
+        .semifinal-bottom {
+            grid-row: 3 / span 2;
+        }
+
+        .final-slot {
+            grid-row: 2 / span 2;
+        }
+
+        .placeholder-team {
+            color: #677386;
+            font-size: 0.77rem;
+            font-weight: 650;
+        }
+
+        .champion-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 184px;
+            padding: 1.1rem;
+            border: 1px solid #f0c5d0;
+            border-radius: 12px;
+            background: linear-gradient(145deg, #fff 15%, #fff3f6 100%);
+            box-shadow: var(--shadow);
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        .trophy {
+            margin-bottom: 0.3rem;
+            color: var(--accent-color);
+            font-size: 1.65rem;
+            line-height: 1;
+        }
+
+        .champion-card strong {
+            font-size: 0.88rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .champion-card span {
+            margin-top: 0.25rem;
+            color: var(--muted-color);
+            font-size: 0.76rem;
+        }
+
+        .standings {
+            margin-top: 1rem;
+            padding: 1.4rem 1.5rem 1rem;
+        }
+
+        .standings-heading {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 0.7rem;
+        }
+
+        .standings-heading h2 {
+            margin: 0;
+            color: var(--primary-color);
+            font-size: 1.15rem;
+        }
+
+        .standings-heading p {
+            margin: 0;
+            color: var(--muted-color);
+            font-size: 0.78rem;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.84rem;
+        }
+
+        th,
+        td {
+            padding: 0.55rem 0.65rem;
+            border-bottom: 1px solid #edf0f4;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        th {
+            color: var(--muted-color);
+            font-size: 0.68rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        tbody tr:nth-child(-n+5) {
+            background: #fffaf0;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .standing-team {
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .standing-seed {
+            color: var(--primary-color);
+            font-weight: 800;
+        }
+
+        .bye-note {
+            margin-left: 0.4rem;
+            color: #8c4c0b;
+            font-size: 0.67rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .rating {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .source-note {
+            margin: 0.8rem 0 0;
+            color: var(--muted-color);
+            font-size: 0.72rem;
+        }
+
+        @media (max-width: 1050px) {
+            .bracket {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 700px) {
+            header {
+                padding: 1.25rem 0.75rem;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+                letter-spacing: 1px;
+            }
+
+            .container {
+                width: min(100% - 20px, 1440px);
+                margin: 1rem auto;
+            }
+
+            .intro {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 0.9rem;
+                padding: 1.1rem;
+            }
+
+            .format-badge {
+                white-space: normal;
+            }
+
+            .bracket {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 1rem;
+            }
+
+            .round-heading span {
+                transform: rotate(90deg);
+            }
+
+            .round-grid {
+                display: flex;
+                flex-direction: column;
+                gap: 0.65rem;
+            }
+
+            .round-grid > * {
+                align-self: stretch;
+                grid-row: auto;
+            }
+
+            .standings {
+                padding: 1rem 0.8rem 0.8rem;
+            }
+
+            .standings-heading {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 0.25rem;
+            }
+
+            table {
+                font-size: 0.76rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .match,
+            .team-row a {
+                transition: box-shadow 150ms ease, transform 150ms ease;
+            }
+
+            .match:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 7px 18px rgba(15, 32, 75, 0.12);
+            }
+
+            .team-row a:hover {
+                box-shadow: 0 0 0 2px #dce3ed;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>MHC Rankings</h1>
+    </header>
+
+    <main class="container">
+        <section class="intro" aria-labelledby="page-title">
+            <div>
+                <p class="eyebrow">Varsity · 2026–27 season</p>
+                <h2 id="page-title">Playoff Bracket</h2>
+                <p class="intro-copy">Eleven teams, one championship. The top five seeds receive a first-round bye; winners advance from left to right.</p>
+            </div>
+            <div class="format-badge">Single elimination · 11 teams · 5 byes</div>
+        </section>
+
+        <div class="bracket-wrap" aria-label="Playoff bracket">
+            <div class="bracket">
+                <section class="round" aria-labelledby="opening-round">
+                    <div class="round-heading">
+                        <h3 id="opening-round">Opening round</h3>
+                        <span aria-hidden="true">→</span>
+                    </div>
+                    <div class="round-grid">
+                        <article class="match slot-1" aria-label="Opening game 1: seed 8 versus seed 9">
+                            <div class="match-label"><span>Game 1</span><span>Play-in</span></div>
+                            <div class="team-row">
+                                <span class="seed">8</span>
+                                <a href="https://gamesheetstats.com/seasons/15412/teams/531421/preview" target="_blank" rel="noopener noreferrer" aria-label="Sherwood on GameSheet">
+                                    <img src="https://imagedelivery.net/ErrQpIaCOWR-Tz51PhN1zA/29fe7000-d096-4b57-05ec-b2b03a0e1000/256" alt="Sherwood logo" width="25" height="25" loading="lazy">
+                                </a>
+                                <span class="team-name">Sherwood</span>
+                            </div>
+                            <div class="team-row">
+                                <span class="seed">9</span>
+                                <a href="https://gamesheetstats.com/seasons/15412/teams/531419/preview" target="_blank" rel="noopener noreferrer" aria-label="Rockville-Magruder on GameSheet">
+                                    <img src="https://imagedelivery.net/ErrQpIaCOWR-Tz51PhN1zA/976c6e88-8607-431b-ff9a-ef265bf0ce00/256" alt="Rockville-Magruder logo" width="25" height="25" loading="lazy">
+                                </a>
+                                <span class="team-name">Rockville-Magruder</span>
+                            </div>
+                            <div class="match-footer">Winner faces seed 1</div>
+                        </article>
+
+                        <article class="match slot-3" aria-label="Opening game 2: seed 6 versus seed 11">
+                            <div class="match-label"><span>Game 2</span><span>Play-in</span></div>
+                            <div class="team-row">
+                                <span class="seed">6</span>
+                                <a href="https://gamesheetstats.com/seasons/15412/teams/531411/preview" target="_blank" rel="noopener noreferrer" aria-label="Bethesda-Chevy Chase on GameSheet">
+                                    <img src="https://imagedelivery.net/ErrQpIaCOWR-Tz51PhN1zA/4ca1ee4c-3260-4e9b-2d2c-c34180143600/256" alt="Bethesda-Chevy Chase logo" width="25" height="25" loading="lazy">
+                                </a>
+                                <span class="team-name">Bethesda-Chevy Chase</span>
+                            </div>
+                            <div class="team-row">
+                                <span class="seed">11</span>
+                                <a href="https://gamesheetstats.com/seasons/15412/teams/531420/preview" target="_blank" rel="noopener noreferrer" aria-label="Richard Montgomery on GameSheet">
+                                    <img src="https://imagedelivery.net/ErrQpIaCOWR-Tz51PhN1zA/885f4912-5f2e-4886-925d-47bb6aa34c00/256" alt="Richard Montgomery logo" width="25" height="25" loading="lazy">
+                                </a>
+                                <span class="team-name">Richard Montgomery</span>
+                            </div>
+                            <div class="match-footer">Winner faces seed 3</div>
+                        </article>
+
+                        <article class="match slot-4" aria-label="Opening game 3: seed 7 versus seed 10">
+                            <div class="match-label"><span>Game 3</span><span>Play-in</span></div>
+                            <div class="team-row">
+                                <span class="seed">7</span>
+                                <a href="https://gamesheetstats.com/seasons/15412/teams/531418/preview" target="_blank" rel="noopener noreferrer" aria-label="DC Stars on GameSheet">
+                                    <img src="https://imagedelivery.net/ErrQpIaCOWR-Tz51PhN1zA/b5465d3e-4463-4a23-09ef-9ccebec3ce00/256" alt="DC Stars logo" width="25" height="25" loading="lazy">
+                                </a>
+                                <span class="team-name">DC Stars</span>
+                            </div>
+                            <div class="team-row">
+                                <span class="seed">10</span>
+                                <a href="https://gamesheetstats.com/seasons/15412/teams/531417/preview" target="_blank" rel="noopener noreferrer" aria-label="Upper Montgomery on GameSheet">
+                                    <img src="https://imagedelivery.net/ErrQpIaCOWR-Tz51PhN1zA/76a30724-cb1b-47ff-ca61-73f4d8102d00/256" alt="Upper Montgomery logo" width="25" height="25" loading="lazy">
+                                </a>
+                                <span class="team-name">Upper Montgomery</span>
+                            </div>
+                            <div class="match-footer">Winner faces seed 2</div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="round" aria-labelledby="quarterfinals">
+                    <div class="round-heading">
+                        <h3 id="quarterfinals">Quarterfinals</h3>
+                        <span aria-hidden="true">→</span>
+                    </div>
+                    <div class="round-grid">
+                        <article class="match slot-1" aria-label="Quarterfinal 1: seed 1 versus winner of seeds 8 and 9">
+                            <div class="match-label"><span>Quarterfinal 1</span><span class="bye-tag">#1 bye</span></div>
+                            <div class="team-row">
+                                <span class="seed">1</span>
+                                <a href="https://gamesheetstats.com/seasons/15412/teams/531414/preview" target="_blank" rel="noopener noreferrer" aria-label="Winston Churchill on GameSheet">
+                                    <img src="https://imagedelivery.net/ErrQpIaCOWR-Tz51PhN1zA/36c58944-1a13-4587-8164-48a01c73c900/256" alt="Winston Churchill logo" width="25" height="25" loading="lazy">
+                                </a>
+                                <span class="team-name">Winston Churchill</span>
+                            </div>
+                            <div class="team-row winner-slot"><span class="seed">8/9</span><span>Winner of Game 1</span></div>
+                        </article>
+
+                        <article class="match slot-2" aria-label="Quarterfinal 2: seed 4 versus seed 5">
+                            <div class="match-label"><span>Quarterfinal 2</span><span class="bye-tag">#4 &amp; #5 byes</span></div>
+                            <div class="team-row">
+                                <span class="seed">4</span>
+                                <a href="https://gamesheetstats.com/seasons/15412/teams/531416/preview" target="_blank" rel="noopener noreferrer" aria-label="Silver Spring on GameSheet">
+                                    <img src="https://imagedelivery.net/ErrQpIaCOWR-Tz51PhN1zA/b2c3c851-e9e8-4c49-c339-2995635b5600/256" alt="Silver Spring logo" width="25" height="25" loading="lazy">
+                                </a>
+                                <span class="team-name">Silver Spring</span>
+                            </div>
+                            <div class="team-row">
+                                <span class="seed">5</span>
+                                <a href="https://gamesheetstats.com/seasons/15412/teams/531412/preview" target="_blank" rel="noopener noreferrer" aria-label="Walt Whitman on GameSheet">
+                                    <img src="https://imagedelivery.net/ErrQpIaCOWR-Tz51PhN1zA/8807df99-2dce-4488-5126-d2be7274d000/256" alt="Walt Whitman logo" width="25" height="25" loading="lazy">
+                                </a>
+                                <span class="team-name">Walt Whitman</span>
+                            </div>
+                        </article>
+
+                        <article class="match slot-3" aria-label="Quarterfinal 3: seed 3 versus winner of seeds 6 and 11">
+                            <div class="match-label"><span>Quarterfinal 3</span><span class="bye-tag">#3 bye</span></div>
+                            <div class="team-row">
+                                <span class="seed">3</span>
+                                <a href="https://gamesheetstats.com/seasons/15412/teams/531422/preview" target="_blank" rel="noopener noreferrer" aria-label="Central MOCO on GameSheet">
+                                    <img src="https://gamesheetstats.com/placeholders/team-logo.svg" alt="Central MOCO logo placeholder from GameSheet" width="25" height="25" loading="lazy">
+                                </a>
+                                <span class="team-name">Central MOCO</span>
+                            </div>
+                            <div class="team-row winner-slot"><span class="seed">6/11</span><span>Winner of Game 2</span></div>
+                        </article>
+
+                        <article class="match slot-4" aria-label="Quarterfinal 4: seed 2 versus winner of seeds 7 and 10">
+                            <div class="match-label"><span>Quarterfinal 4</span><span class="bye-tag">#2 bye</span></div>
+                            <div class="team-row">
+                                <span class="seed">2</span>
+                                <a href="https://gamesheetstats.com/seasons/15412/teams/531413/preview" target="_blank" rel="noopener noreferrer" aria-label="Walter Johnson on GameSheet">
+                                    <img src="https://imagedelivery.net/ErrQpIaCOWR-Tz51PhN1zA/23b0e35b-c3cf-48bb-fedb-d6eb1a8f7f00/256" alt="Walter Johnson logo" width="25" height="25" loading="lazy">
+                                </a>
+                                <span class="team-name">Walter Johnson</span>
+                            </div>
+                            <div class="team-row winner-slot"><span class="seed">7/10</span><span>Winner of Game 3</span></div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="round" aria-labelledby="semifinals">
+                    <div class="round-heading">
+                        <h3 id="semifinals">Semifinals</h3>
+                        <span aria-hidden="true">→</span>
+                    </div>
+                    <div class="round-grid">
+                        <article class="match semifinal-top" aria-label="Semifinal 1: winners of quarterfinals 1 and 2">
+                            <div class="match-label"><span>Semifinal 1</span><span>Final four</span></div>
+                            <div class="team-row placeholder-team"><span class="seed">QF1</span><span>Winner of Quarterfinal 1</span></div>
+                            <div class="team-row placeholder-team"><span class="seed">QF2</span><span>Winner of Quarterfinal 2</span></div>
+                        </article>
+                        <article class="match semifinal-bottom" aria-label="Semifinal 2: winners of quarterfinals 3 and 4">
+                            <div class="match-label"><span>Semifinal 2</span><span>Final four</span></div>
+                            <div class="team-row placeholder-team"><span class="seed">QF3</span><span>Winner of Quarterfinal 3</span></div>
+                            <div class="team-row placeholder-team"><span class="seed">QF4</span><span>Winner of Quarterfinal 4</span></div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="round" aria-labelledby="championship">
+                    <div class="round-heading">
+                        <h3 id="championship">Championship</h3>
+                    </div>
+                    <div class="round-grid">
+                        <article class="match final-slot" aria-label="Championship game between semifinal winners">
+                            <div class="match-label"><span>Championship game</span><span>Final</span></div>
+                            <div class="team-row placeholder-team"><span class="seed">SF1</span><span>Winner of Semifinal 1</span></div>
+                            <div class="team-row placeholder-team"><span class="seed">SF2</span><span>Winner of Semifinal 2</span></div>
+                            <div class="match-footer">Winner is the 2026–27 MHC Varsity champion</div>
+                        </article>
+                        <div class="champion-card slot-4" aria-label="Champion will be determined">
+                            <span class="trophy" aria-hidden="true">🏆</span>
+                            <strong>2026–27 Champion</strong>
+                            <span>To be determined</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <section class="standings" aria-labelledby="standings-title">
+            <div class="standings-heading">
+                <h2 id="standings-title">Current seeds</h2>
+                <p>Top five seeds have a first-round bye.</p>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Seed</th>
+                            <th scope="col">Team</th>
+                            <th scope="col">GP</th>
+                            <th scope="col">W-OTW-T-OTL-L</th>
+                            <th scope="col">Rating</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="standing-seed">1</td><td class="standing-team">Winston Churchill <span class="bye-note">Bye</span></td><td>7</td><td>6-1-0-0-0</td><td class="rating">0.7788</td></tr>
+                        <tr><td class="standing-seed">2</td><td class="standing-team">Walter Johnson <span class="bye-note">Bye</span></td><td>7</td><td>5-0-0-1-1</td><td class="rating">0.7695</td></tr>
+                        <tr><td class="standing-seed">3</td><td class="standing-team">Central MOCO <span class="bye-note">Bye</span></td><td>7</td><td>5-1-0-0-1</td><td class="rating">0.7428</td></tr>
+                        <tr><td class="standing-seed">4</td><td class="standing-team">Silver Spring <span class="bye-note">Bye</span></td><td>7</td><td>4-0-0-0-3</td><td class="rating">0.5980</td></tr>
+                        <tr><td class="standing-seed">5</td><td class="standing-team">Walt Whitman <span class="bye-note">Bye</span></td><td>6</td><td>4-0-0-0-2</td><td class="rating">0.5715</td></tr>
+                        <tr><td class="standing-seed">6</td><td class="standing-team">Bethesda-Chevy Chase</td><td>7</td><td>4-0-1-0-2</td><td class="rating">0.5243</td></tr>
+                        <tr><td class="standing-seed">7</td><td class="standing-team">DC Stars</td><td>8</td><td>4-0-0-0-4</td><td class="rating">0.4662</td></tr>
+                        <tr><td class="standing-seed">8</td><td class="standing-team">Sherwood</td><td>7</td><td>1-0-0-1-5</td><td class="rating">0.3168</td></tr>
+                        <tr><td class="standing-seed">9</td><td class="standing-team">Rockville-Magruder</td><td>7</td><td>1-0-0-0-6</td><td class="rating">0.3153</td></tr>
+                        <tr><td class="standing-seed">10</td><td class="standing-team">Upper Montgomery</td><td>7</td><td>1-0-0-0-6</td><td class="rating">0.2102</td></tr>
+                        <tr><td class="standing-seed">11</td><td class="standing-team">Richard Montgomery</td><td>8</td><td>1-0-1-0-6</td><td class="rating">0.2066</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="source-note">Seedings use the current MHC varsity rankings: 39 completed games through December 11, 2026. Team marks link to GameSheet; Central MOCO currently uses GameSheet’s team-logo placeholder.</p>
+        </section>
+    </main>
+</body>
+</html>

@@ -10,7 +10,6 @@ import argparse
 import csv
 import shutil
 import sys
-import urllib.error
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader
@@ -107,23 +106,26 @@ def write_index_page(output_dir: Path, title: str, latest_date: str, game_count:
 def main(argv: list[str] | None = None) -> int:
     """Scrape, rank and write the index page for one division; return 0 on success, 1 if nothing was published."""
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("games", type=Path, help="Games TSV to update; teams.toml (with games_url) must be beside it")
+    ap.add_argument("teams", type=Path, help="Path to teams.toml; it must define games_file and games_url")
     ap.add_argument("--source", help="Completed-games page URL or saved HTML file; defaults to games_url in teams.toml")
-    ap.add_argument("--output-dir", type=Path, help="Where to write the reports; defaults to 'rankings' beside the games file")
+    ap.add_argument("--output-dir", type=Path, help="Where to write the reports; defaults to 'rankings' beside teams.toml")
     ap.add_argument("--title", default="MHC Rankings", help="Heading for the index page")
     args = ap.parse_args(argv)
 
-    teams_file = args.games.parent / "teams.toml"
+    teams_file = args.teams
     try:
-        if not teams_file.exists():
+        if not teams_file.is_file():
             raise ValueError(f"{teams_file} not found.")
         roster = load_roster(teams_file)
+        games_file = roster.games_file
+        if not games_file:
+            raise ValueError(f"No games_file configured in {teams_file}.")
         source = args.source or roster.games_url
         if not source:
             raise ValueError(f"No source given and {teams_file} has no games_url.")
         games = canonicalize(load_games(source, season_id_from_url(source)), roster)
-        new_count = check_games(games, args.games, allow_changed=True)
-        changed = _changed_games(games, load_recorded_games(args.games))
+        new_count = check_games(games, games_file, allow_changed=True)
+        changed = _changed_games(games, load_recorded_games(games_file))
         if changed:
             print("The scrape has different details for these recorded games:")
             for game, previous in changed:
@@ -141,19 +143,19 @@ def main(argv: list[str] | None = None) -> int:
             if answer not in {"y", "yes"}:
                 print("Update declined. Nothing was changed.", file=sys.stderr)
                 return 1
-    except (ScrapeBlockedError, UnknownTeamError, ValueError, urllib.error.URLError) as exc:
+    except (OSError, ScrapeBlockedError, UnknownTeamError, ValueError) as exc:
         print(f"error: {exc}\nNothing was changed.", file=sys.stderr)
         return 1
 
-    backup = back_up_games_file(args.games)
+    backup = back_up_games_file(games_file)
     if backup:
         print(f"Backed up the games file to {backup}")
-    write_tsv(games, args.games)
-    print(f"Wrote {len(games)} games to {args.games} ({new_count} new)")
+    write_tsv(games, games_file)
+    print(f"Wrote {len(games)} games to {games_file} ({new_count} new)")
 
-    output_dir = args.output_dir or args.games.parent / "rankings"
-    app.main(["--input", str(args.games), "--output-dir", str(output_dir)])
-    index = write_index_page(output_dir, args.title, get_latest_game_date(load_games_data(args.games)), len(games))
+    output_dir = args.output_dir or teams_file.parent / "rankings"
+    app.main(["--input", str(games_file), "--teams", str(teams_file), "--output-dir", str(output_dir)])
+    index = write_index_page(output_dir, args.title, get_latest_game_date(load_games_data(games_file)), len(games))
     print(f"Index page saved to {index}")
     return 0
 

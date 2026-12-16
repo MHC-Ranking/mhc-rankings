@@ -18,19 +18,23 @@ def _teams(names: str) -> str:
     )
 
 
-TEAMS = _teams("ABC")
+TEAMS = 'games_file = "games.tsv"\n\n' + _teams("ABC")
+
+
+def _teams_file(games_file: Path) -> Path:
+    return games_file.parent / "teams.toml"
 
 
 @pytest.fixture
 def division(tmp_path: Path) -> Path:
     """A division folder with a teams.toml and the path of its (not yet written) games file."""
-    (tmp_path / "teams.toml").write_text(TEAMS, encoding="utf-8")
+    _teams_file(tmp_path / "games.tsv").write_text(TEAMS, encoding="utf-8")
     return tmp_path / "games.tsv"
 
 
 def test_weekly_scrapes_ranks_and_writes_index(division: Path) -> None:
     """A saved page gives a games file, both reports and an index page linking them."""
-    assert main([str(division), "--source", str(PAGE), "--title", "Test Rankings"]) == 0
+    assert main([str(_teams_file(division)), "--source", str(PAGE), "--title", "Test Rankings"]) == 0
 
     rows = division.read_text(encoding="utf-8").splitlines()
     assert len(rows) == 4  # header plus the three completed games; the scheduled one is skipped
@@ -50,8 +54,23 @@ def test_weekly_scrapes_ranks_and_writes_index(division: Path) -> None:
 def test_weekly_uses_games_url_from_teams_toml(division: Path) -> None:
     """Without --source the games_url in teams.toml is what gets scraped."""
     (division.parent / "teams.toml").write_text(f'games_url = "{PAGE}"\n\n{TEAMS}', encoding="utf-8")
-    assert main([str(division)]) == 0
+    assert main([str(_teams_file(division))]) == 0
     assert len(division.read_text(encoding="utf-8").splitlines()) == 4
+
+
+def test_weekly_resolves_games_file_relative_to_teams_toml(division: Path) -> None:
+    """The configured games file can be in a subdirectory of teams.toml."""
+    teams_file = _teams_file(division)
+    teams_file.write_text(
+        f'games_file = "data/{division.name}"\ngames_url = "{PAGE}"\n\n{_teams("ABC")}',
+        encoding="utf-8",
+    )
+    games_file = division.parent / "data" / division.name
+
+    assert main([str(teams_file)]) == 0
+
+    assert games_file.is_file()
+    assert (division.parent / "rankings" / "mhc_rankings_report.html").is_file()
 
 
 def test_blocked_scrape_changes_nothing(division: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
@@ -63,7 +82,7 @@ def test_blocked_scrape_changes_nothing(division: Path, monkeypatch: pytest.Monk
         raise ScrapeBlockedError("bot challenge")
 
     monkeypatch.setattr(weekly, "load_games", blocked)
-    assert main([str(division), "--source", "https://gamesheetstats.com/seasons/1/games"]) == 1
+    assert main([str(_teams_file(division)), "--source", "https://gamesheetstats.com/seasons/1/games"]) == 1
 
     assert division.read_text(encoding="utf-8") == before
     assert not (division.parent / "rankings").exists()
@@ -79,7 +98,7 @@ def test_scrape_that_drops_recorded_games_is_refused(division: Path, capsys: pyt
     )
     before = division.read_text(encoding="utf-8")
 
-    assert main([str(division), "--source", str(PAGE)]) == 1
+    assert main([str(_teams_file(division)), "--source", str(PAGE)]) == 1
 
     assert division.read_text(encoding="utf-8") == before
     assert "MHC - 99" in capsys.readouterr().err
@@ -87,21 +106,28 @@ def test_scrape_that_drops_recorded_games_is_refused(division: Path, capsys: pyt
 
 def test_unknown_team_in_scrape_is_refused(division: Path, capsys: pytest.CaptureFixture[str]) -> None:
     """A team missing from teams.toml stops the update before anything is written."""
-    (division.parent / "teams.toml").write_text(_teams("AB"), encoding="utf-8")
-    assert main([str(division), "--source", str(PAGE)]) == 1
+    _teams_file(division).write_text('games_file = "games.tsv"\n\n' + _teams("AB"), encoding="utf-8")
+    assert main([str(_teams_file(division)), "--source", str(PAGE)]) == 1
     assert not division.exists()
     assert "Unknown team" in capsys.readouterr().err
 
 
 def test_missing_source_is_an_error(division: Path, capsys: pytest.CaptureFixture[str]) -> None:
     """With no --source and no games_url the command explains what is missing."""
-    assert main([str(division)]) == 1
+    assert main([str(_teams_file(division))]) == 1
     assert "games_url" in capsys.readouterr().err
+
+
+def test_missing_games_file_configuration_is_an_error(division: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """The teams.toml input must identify which games TSV mhc-weekly updates."""
+    _teams_file(division).write_text(_teams("ABC"), encoding="utf-8")
+    assert main([str(_teams_file(division)), "--source", str(PAGE)]) == 1
+    assert "No games_file configured" in capsys.readouterr().err
 
 
 def test_first_run_has_nothing_to_back_up(division: Path, capsys: pytest.CaptureFixture[str]) -> None:
     """With no games file yet there is no backup, and every scraped game counts as new."""
-    assert main([str(division), "--source", str(PAGE)]) == 0
+    assert main([str(_teams_file(division)), "--source", str(PAGE)]) == 0
 
     assert not (division.parent / "~backup-games.tsv").exists()
     assert "(3 new)" in capsys.readouterr().out
@@ -109,11 +135,11 @@ def test_first_run_has_nothing_to_back_up(division: Path, capsys: pytest.Capture
 
 def test_rerun_backs_up_previous_file_beside_it(division: Path, capsys: pytest.CaptureFixture[str]) -> None:
     """A second run keeps the previous games file as ~backup-<name> and reports no new games."""
-    assert main([str(division), "--source", str(PAGE)]) == 0
+    assert main([str(_teams_file(division)), "--source", str(PAGE)]) == 0
     first = division.read_text(encoding="utf-8")
     capsys.readouterr()
 
-    assert main([str(division), "--source", str(PAGE)]) == 0
+    assert main([str(_teams_file(division)), "--source", str(PAGE)]) == 0
 
     assert (division.parent / "~backup-games.tsv").read_text(encoding="utf-8") == first
     out = capsys.readouterr().out
@@ -124,12 +150,12 @@ def test_changed_recorded_game_can_be_declined(
     division: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """Declining a changed recorded result leaves the games file and backup untouched."""
-    assert main([str(division), "--source", str(PAGE)]) == 0
+    assert main([str(_teams_file(division)), "--source", str(PAGE)]) == 0
     edited = division.read_text(encoding="utf-8").replace("\t3-1\t", "\t9-1\t")
     division.write_text(edited, encoding="utf-8")
     monkeypatch.setattr("builtins.input", lambda _: "n")
 
-    assert main([str(division), "--source", str(PAGE)]) == 1
+    assert main([str(_teams_file(division)), "--source", str(PAGE)]) == 1
 
     assert division.read_text(encoding="utf-8") == edited
     assert not (division.parent / "~backup-games.tsv").exists()
@@ -143,14 +169,14 @@ def test_changed_recorded_game_can_be_accepted(
     division: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """Accepting a changed recorded result backs up the old file and writes the scrape."""
-    assert main([str(division), "--source", str(PAGE)]) == 0
+    assert main([str(_teams_file(division)), "--source", str(PAGE)]) == 0
     original = division.read_text(encoding="utf-8")
     division.write_text(original.replace("\t3-1\t", "\t9-1\t"), encoding="utf-8")
     edited = division.read_text(encoding="utf-8")
     prompts = []
     monkeypatch.setattr("builtins.input", lambda prompt: prompts.append(prompt) or "yes")
 
-    assert main([str(division), "--source", str(PAGE)]) == 0
+    assert main([str(_teams_file(division)), "--source", str(PAGE)]) == 0
 
     assert (division.parent / "~backup-games.tsv").read_text(encoding="utf-8") == edited
     assert division.read_text(encoding="utf-8") == original
