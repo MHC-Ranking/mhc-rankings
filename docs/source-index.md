@@ -91,9 +91,9 @@ Re-exports `main` from `app` (`__all__ = ["main"]`).
 | Line | Item | Description |
 | --- | --- | --- |
 | 18-21 | Constants | Template directory, current rankings filename, output filename, and 11-team bracket size. |
-| 25 | `RankedTeam` | Current seed with the display fields needed by the bracket and standings table. |
+| 25 | `RankedTeam` | Current seed with the display fields needed by the bracket and standings table, including its team-report URL. |
 | 41 | `RankedTeam.record` | Compact W-OTW-T-OTL-L record used in the seeds table. |
-| 46 | `_read_rankings(path, roster)` | Validates the current rankings TSV against the 11-team roster and embeds each configured team logo. |
+| 46 | `_read_rankings(path, roster)` | Validates current rankings against the 11-team roster, creates each team's report-anchor URL, and embeds its logo. |
 | 112 | `_season_label(teams_file)` | Reads the `YYYY-YY` season suffix from the division directory. |
 | 118 | `_render_bracket(teams_file, roster, ranked)` | Builds reseeded-round placeholders and renders `templates/playoffs.html`. |
 | 151 | `main(argv=None) -> int` | CLI `teams.toml`; reads `rankings/rankings_output.tsv` and writes `rankings/mhc_playoffs.html`. |
@@ -278,7 +278,7 @@ Re-exports `main` from `app` (`__all__ = ["main"]`).
 | `team_reports.html` | 634 | `reporting.generate_team_reports` | Team reports page linking to the rankings and Look Ahead reports, with team logos in navigation and section headings, game rows, stats, and charts. |
 | `looking_ahead.html` | 316 | `reporting.generate_looking_ahead_report` | Look Ahead report: sortable current standings with GP, next-week rating/rank ranges, grouped SOS columns, and three shaded weekly charts. |
 | `index.html` | 86 | `weekly.write_index_page` | Landing page linking the rankings, Look Ahead and team reports (`title`, `latest_date`, `game_count`). |
-| `playoffs.html` | 1059 | `playoffs.main` | Top-down 11-team bracket based on current rankings, with the 2027 schedule/rules, seed table, links to ranking pages, and embedded logos. |
+| `playoffs.html` | 1058 | `playoffs.main` | Top-down 11-team bracket based on current rankings, with the 2027 schedule/rules, seed table, links to ranking pages and team-report sections, and embedded logos. |
 | `doc.html` | 298 | `mkdoc.convert_markdown_to_html` | Document page with TOC sidebar and MathJax (`title`, `toc`, `html_content`). |
 
 ## Outside `src/`

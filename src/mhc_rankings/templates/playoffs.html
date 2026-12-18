@@ -762,10 +762,9 @@
     {% macro team_row(team) %}
     <div class="team-row">
         <span class="seed">{{ team.rank }}</span>
-        {% if team.url %}<a href="{{ team.url }}" target="_blank" rel="noopener noreferrer"
-            aria-label="{{ team.name }} on GameSheet">{% endif %}
+        <a href="{{ team.report_url }}" aria-label="{{ team.name }} team report">
             <img src="{{ team.logo_data }}" alt="{{ team.name }} logo" width="38" height="38" loading="lazy">
-            {% if team.url %}</a>{% endif %}
+        </a>
         <span class="team-name">{{ team.name }}</span>
     </div>
     {% endmacro %}

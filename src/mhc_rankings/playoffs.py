@@ -12,7 +12,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from .images import image_data_uri
 from .io import get_latest_game_date, load_games_data
-from .reporting import safe_http_url
+from .reporting import TEAM_REPORTS_FILE, team_anchor
 from .teams import Roster, load_roster
 
 TEMPLATE_DIR = Path(__file__).parent / "templates"
@@ -27,7 +27,7 @@ class RankedTeam:
 
     rank: int
     name: str
-    url: str
+    report_url: str
     logo_data: str
     rating: str
     gp: int
@@ -88,7 +88,7 @@ def _read_rankings(path: Path, roster: Roster) -> list[RankedTeam]:
             RankedTeam(
                 rank=rank,
                 name=team.name,
-                url=safe_http_url(team.url),
+                report_url=f"{TEAM_REPORTS_FILE}#{team_anchor(team.name)}",
                 logo_data=image_data_uri(team.logo_path),
                 rating=f"{rating:.4f}",
                 gp=gp,

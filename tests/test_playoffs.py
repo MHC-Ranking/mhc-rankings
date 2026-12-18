@@ -46,7 +46,7 @@ def _playoff_inputs(tmp_path: Path) -> tuple[Path, Path]:
 
 
 def test_playoffs_renders_current_seeds_and_embeds_logos(tmp_path: Path) -> None:
-    """The generated page uses current ranks, self-contained logos, and links back to rankings pages."""
+    """The page embeds logos and links each one to its team report section."""
     teams_file, rankings_file = _playoff_inputs(tmp_path)
 
     assert main([str(teams_file)]) == 0
@@ -59,9 +59,11 @@ def test_playoffs_renders_current_seeds_and_embeds_logos(tmp_path: Path) -> None
     assert "Team F" in page and "Team K" in page
     assert "data:image/svg+xml;base64," in page
     assert page.count("data:image/svg+xml;base64,") == 11
+    assert page.count('href="mhc_team_reports.html#team-') == 11
+    assert 'href="mhc_team_reports.html#team-Team-A"' in page
+    assert "example.com/team/" not in page
     assert 'href="mhc_rankings_report.html"' in page
     assert 'href="mhc_look_ahead_report.html"' in page
-    assert 'href="mhc_team_reports.html"' in page
 
 
 def test_playoffs_rejects_incomplete_current_rankings(tmp_path: Path, capsys) -> None:
