@@ -155,6 +155,29 @@
             color: #555;
         }
 
+        .upcoming-games-table {
+            min-width: 640px;
+        }
+
+        .upcoming-games-table td.team-col {
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .team-logo {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+            vertical-align: middle;
+            margin-right: 0.4rem;
+        }
+
+        .game-meta {
+            display: block;
+            font-size: 0.8rem;
+            color: #555;
+        }
+
         @media (max-width: 700px) {
             header {
                 padding: 1.25rem 0.75rem;
@@ -234,6 +257,46 @@
             <p class="note">Look-ahead ranges show the minimum and maximum across regulation win/loss outcomes for
                 next week's scheduled games. They are possibilities, not probabilities; current goal differential and
                 goals against remain fixed when projecting rank.</p>
+        </section>
+
+        <section class="section">
+            <h2>Upcoming Games - Next Game Week</h2>
+            {% if upcoming_games %}
+            <div class="table-scroll">
+                <table class="upcoming-games-table" aria-label="Upcoming games">
+                    <thead>
+                        <tr>
+                            <th scope="col">Date</th>
+                            <th scope="col">Visitor</th>
+                            <th scope="col">Home</th>
+                            <th scope="col">Location</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for game in upcoming_games %}
+                        <tr>
+                            <td>{{ game.date }}</td>
+                            <td class="team-col">
+                                {% if game.visitor_logo %}<img class="team-logo" src="{{ game.visitor_logo }}"
+                                    alt="" aria-hidden="true">{% endif %}{{ game.visitor }}
+                            </td>
+                            <td class="team-col">
+                                {% if game.home_logo %}<img class="team-logo" src="{{ game.home_logo }}" alt=""
+                                    aria-hidden="true">{% endif %}{{ game.home }}
+                            </td>
+                            <td>
+                                {{ game.location }}
+                                {% if game.game_url %}<span class="game-meta"><a href="{{ game.game_url }}"
+                                    target="_blank" rel="noopener noreferrer">GameSheet</a></span>{% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="note">No scheduled games are available for the next game week.</p>
+            {% endif %}
         </section>
 
         <section class="section">

@@ -3,7 +3,7 @@ from dataclasses import asdict
 from datetime import date
 from html import escape
 from pathlib import Path
-from typing import Any, Dict, List, Mapping, Tuple
+from typing import Any, Dict, List, Mapping, Sequence, Tuple
 from urllib.parse import quote
 
 import pandas as pd
@@ -11,7 +11,11 @@ from jinja2 import Environment, FileSystemLoader
 from plotly.offline import get_plotlyjs_version
 
 from .images import image_data_uri
-from .looking_ahead import TeamLookingAhead
+from .looking_ahead import (
+    MAX_EXACT_PROJECTION_SCENARIOS,
+    EndOfSeasonProjectionWeek,
+    TeamLookingAhead,
+)
 from .models import TeamRecord
 from .plotting import (
     get_plotly_html,
@@ -19,6 +23,7 @@ from .plotting import (
     get_team_rating_sos_plot_html,
 )
 from .rankings_math import WEEK_ZERO, game_week_ends
+from .scraper import ScheduledGame
 from .teams import Roster
 
 # Assuming this file is at src/mhc_rankings/reporting.py
@@ -26,6 +31,7 @@ from .teams import Roster
 TEMPLATE_DIR = Path(__file__).parent / "templates"
 TEAM_REPORTS_FILE = "mhc_team_reports.html"
 LOOKING_AHEAD_FILE = "mhc_look_ahead_report.html"
+END_OF_SEASON_LOOK_AHEAD_FILE = "mhc_end_of_season_look_ahead_report.html"
 _HEX_RE = re.compile(r"#[0-9a-fA-F]{6}")
 
 
@@ -89,6 +95,72 @@ def _with_html_cells(record: TeamRecord) -> Dict[str, Any]:
     return data
 
 
+def _scheduled_game_rows(games: Sequence[ScheduledGame], roster: Roster | None) -> list[dict[str, str]]:
+    abbreviations = roster.abbreviations if roster else {}
+    team_names = sorted({team for game in games for team in (game.away, game.home)})
+    logos = _team_logo_data(team_names, roster)
+    return [
+        {
+            "date": game.date,
+            "visitor": abbreviations.get(game.away, game.away),
+            "visitor_logo": logos.get(game.away, ""),
+            "home": abbreviations.get(game.home, game.home),
+            "home_logo": logos.get(game.home, ""),
+            "location": game.location or "TBD",
+            "game_url": safe_http_url(game.game_url),
+        }
+        for game in games
+    ]
+
+
+def _end_of_season_matrix(
+    details: Any,
+    teams: Sequence[str],
+    rankings: Sequence[TeamRecord],
+    upcoming_games: Sequence[ScheduledGame],
+    roster: Roster | None,
+) -> tuple[list[dict[str, str]], list[dict[str, Any]]]:
+    matrix_teams = [record.team for record in rankings]
+    source_indices = {team: index for index, team in enumerate(teams)}
+    matrix_indices = [source_indices[team] for team in matrix_teams]
+    upcoming_counts = [[0] * len(matrix_teams) for _ in matrix_teams]
+    ranked_indices = {team: index for index, team in enumerate(matrix_teams)}
+    for game in upcoming_games:
+        away = ranked_indices[game.away]
+        home = ranked_indices[game.home]
+        upcoming_counts[away][home] += 1
+        upcoming_counts[home][away] += 1
+
+    abbreviations = roster.abbreviations if roster else {}
+    matrix_labels = [
+        {"team": team, "label": abbreviations.get(team, team)}
+        for team in matrix_teams
+    ]
+    matrix_rows = []
+    for row_index, team in enumerate(matrix_teams):
+        cells = []
+        for column_index, opponent in enumerate(matrix_teams):
+            if row_index == column_index:
+                cells.append({"self": True})
+                continue
+            played = int(round(-float(details[matrix_indices[row_index]][matrix_indices[column_index]])))
+            future = upcoming_counts[row_index][column_index]
+            total = played + future
+            cells.append({
+                "self": False,
+                "games": str(total) if total else "",
+                "level": min(total, 3),
+                "upcoming": future > 0,
+                "title": f"{team} vs {opponent}: {played} played, {future} upcoming",
+            })
+        matrix_rows.append({
+            "team": team,
+            "label": matrix_labels[row_index]["label"],
+            "cells": cells,
+        })
+    return matrix_labels, matrix_rows
+
+
 def week_option_label(week: str, week_end: date) -> str:
     """Return the week selector text, such as "Week 03 - Oct 25, 2026" (the Sunday that ends the week)."""
     return f"{week} - {week_end:%b} {week_end.day}, {week_end.year}"
@@ -149,13 +221,20 @@ def generate_html_report(
     display_df = display_df.fillna("")
     games_data = display_df.to_dict(orient="records")
 
-    matrix_labels = [abbreviations.get(team, team) for team in teams]
+    matrix_rank_by_team = {record.team: record.rank for record in table_weeks[sorted_weeks[-1]]}
+    matrix_teams = sorted(teams, key=matrix_rank_by_team.__getitem__)
+    team_indices = {team: index for index, team in enumerate(teams)}
+    matrix_indices = [team_indices[team] for team in matrix_teams]
+    matrix_details = [[details[i][j] for j in matrix_indices] for i in matrix_indices]
+    matrix_labels = [abbreviations.get(team, team) for team in matrix_teams]
 
     html_content = template.render(
         date=date_str,
         league=league_name(roster),
         details=details,
         teams=teams,
+        matrix_details=matrix_details,
+        matrix_teams=matrix_teams,
         matrix_labels=matrix_labels,
         plot_data=plot_data,
         rank_plot_data=rank_plot_data,
@@ -247,6 +326,7 @@ def generate_looking_ahead_report(
     looking_ahead: Mapping[str, TeamLookingAhead],
     output_path: str | Path,
     roster: Roster | None = None,
+    upcoming_games: Sequence[ScheduledGame] = (),
 ) -> None:
     """Write a standings and weekly-chart report with next-week projection ranges."""
     env = Environment(loader=FileSystemLoader(TEMPLATE_DIR), autoescape=True)
@@ -289,6 +369,116 @@ def generate_looking_ahead_report(
         league=league_name(roster),
         date=date_str,
         rows=rows,
+        upcoming_games=_scheduled_game_rows(upcoming_games, roster),
+        **charts,
+    )
+    Path(output_path).write_text(html, encoding="utf-8")
+
+
+def generate_end_of_season_look_ahead_report(
+    date_str: str,
+    rankings: list[TeamRecord],
+    weekly_records: Dict[str, List[TeamRecord]],
+    teams: List[str],
+    details: Any,
+    projection_weeks: list[EndOfSeasonProjectionWeek],
+    upcoming_games: Sequence[ScheduledGame],
+    output_path: str | Path,
+    roster: Roster | None = None,
+) -> None:
+    """Write the final projection, projection charts, game logs and future-game matrix."""
+    env = Environment(loader=FileSystemLoader(TEMPLATE_DIR), autoescape=True)
+    template = env.get_template("end_of_season_look_ahead.html")
+    line_colors = plot_line_colors(teams, roster)
+    abbreviations = roster.abbreviations if roster else {}
+    available_weeks = [week for week in projection_weeks if week.team_ranges is not None]
+    projection_labels = [f"{week.label} ({week.projection_date})" for week in available_weeks]
+
+    def chart_ranges(attribute: str) -> dict[str, dict[str, tuple[float, float]]]:
+        return {
+            team: {
+                label: getattr(week.team_ranges[team], attribute)
+                for label, week in zip(projection_labels, available_weeks)
+                if week.team_ranges is not None and team in week.team_ranges
+            }
+            for team in teams
+        }
+
+    charts = {
+        "rating_plot_data": get_plotly_html(
+            weekly_records,
+            teams,
+            "Ratings with End of Season Projections",
+            "Rating",
+            "rating",
+            line_colors,
+            abbreviations=abbreviations,
+            weekly_outlooks=chart_ranges("rating_range"),
+            weekly_projection_labels=projection_labels,
+        ),
+        "rank_plot_data": get_plotly_html(
+            weekly_records,
+            teams,
+            "Rankings Progress with End of Season Projections",
+            "Rank",
+            "rank",
+            line_colors,
+            include_plotlyjs=False,
+            abbreviations=abbreviations,
+            weekly_outlooks=chart_ranges("rank_range"),
+            weekly_projection_labels=projection_labels,
+        ),
+        "sos_plot_data": get_plotly_html(
+            weekly_records,
+            teams,
+            "Strength of Schedule with End of Season Projections",
+            "SOS",
+            "sos",
+            line_colors,
+            include_plotlyjs=False,
+            abbreviations=abbreviations,
+            weekly_outlooks=chart_ranges("sos_range"),
+            weekly_projection_labels=projection_labels,
+        ),
+    }
+
+    final_projection_week = projection_weeks[-1] if projection_weeks else None
+    final_week = {
+        "label": final_projection_week.label,
+        "projection_date": final_projection_week.projection_date,
+        "scenario_count": f"{final_projection_week.scenario_count:,}",
+        "available": final_projection_week.team_ranges is not None,
+    } if final_projection_week else None
+
+    rows = []
+    for record in rankings:
+        final_ranges = (
+            final_projection_week.team_ranges.get(record.team)
+            if final_projection_week and final_projection_week.team_ranges is not None
+            else None
+        )
+        rows.append({
+            "rank": record.rank,
+            "team_html": team_cell_html(record.team),
+            "gp": record.gp,
+            "rating": f"{record.rating:.4f}",
+            "sos": f"{record.sos:.4f}",
+            "projection_available": final_ranges is not None,
+            "rank_range": _format_range(final_ranges.rank_range, 0) if final_ranges else "-",
+            "rating_range": _format_range(final_ranges.rating_range) if final_ranges else "-",
+            "sos_range": _format_range(final_ranges.sos_range) if final_ranges else "-",
+        })
+
+    matrix_teams, matrix_rows = _end_of_season_matrix(details, teams, rankings, upcoming_games, roster)
+    html = template.render(
+        league=league_name(roster),
+        date=date_str,
+        rows=rows,
+        final_week=final_week,
+        scenario_cap=f"{MAX_EXACT_PROJECTION_SCENARIOS:,}",
+        upcoming_games=_scheduled_game_rows(upcoming_games, roster),
+        matrix_teams=matrix_teams,
+        matrix_rows=matrix_rows,
         **charts,
     )
     Path(output_path).write_text(html, encoding="utf-8")

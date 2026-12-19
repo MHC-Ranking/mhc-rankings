@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MHC JV Look Ahead - Dec 18, 2026</title>
+    <style>
+        :root {
+            --primary-color: #0f204b;
+            --secondary-color: #a3aaaf;
+            --accent-color: #d11241;
+            --bg-color: #f4f6f8;
+            --text-color: #333;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 2rem 1rem;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-color);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header a {
+            color: var(--white);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th,
+        td {
+            padding: 0.65rem 0.75rem;
+            text-align: center;
+            white-space: nowrap;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: var(--white);
+            position: sticky;
+            top: 0;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        th:focus-visible {
+            outline: 3px solid #d11241;
+            outline-offset: -3px;
+        }
+
+        th.sort-asc::after {
+            content: " \25B2";
+            font-size: 0.8em;
+        }
+
+        th.sort-desc::after {
+            content: " \25BC";
+            font-size: 0.8em;
+        }
+
+        .look-ahead-table {
+            font-size: 0.9em;
+        }
+
+        .look-ahead-table th,
+        .look-ahead-table td {
+            padding: 6px 10px;
+            white-space: nowrap;
+        }
+
+        .look-ahead-table td:nth-child(2) {
+            text-align: left;
+            font-weight: bold;
+        }
+
+        .look-ahead-table tbody tr:nth-of-type(even) {
+            background-color: #f9f9f9;
+        }
+
+        .look-ahead-table tbody tr:hover td {
+            background-color: #f1f1f1;
+        }
+
+        .look-ahead-table td.look-ahead-value {
+            background-color: #e4f2ee;
+            color: #467c6b;
+            font-weight: 600;
+        }
+
+        .look-ahead-table tbody tr:nth-of-type(even) td.look-ahead-value {
+            background-color: #dceee7;
+        }
+
+        .look-ahead-table tbody tr:hover td.look-ahead-value {
+            background-color: #cfe6dc;
+        }
+
+        td:nth-child(2) {
+            text-align: left;
+        }
+
+        a {
+            color: var(--primary-color);
+        }
+
+        .note {
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        @media (max-width: 700px) {
+            header {
+                padding: 1.25rem 0.75rem;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+                letter-spacing: 1px;
+            }
+
+            .container {
+                margin: 1rem auto;
+                padding: 0 10px;
+            }
+
+            .section {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>MHC JV Look Ahead - Dec 18, 2026</h1>
+        <p><a href="mhc_rankings_report.html">Rankings</a> | <a href="mhc_team_reports.html">Team reports</a></p>
+    </header>
+    <main class="container">
+        <section class="section">
+            <h2>Current Standings and Look Ahead</h2>
+            <div class="table-scroll">
+                <table class="look-ahead-table">
+                    <thead>
+                        <tr>
+                            <th scope="col" tabindex="0" data-sort-type="number" title="Current rank. Click to sort."
+                                aria-sort="none">Rank</th>
+                            <th scope="col" tabindex="0" data-sort-type="text" title="Team name. Click to sort."
+                                aria-sort="none">Team</th>
+                            <th scope="col" tabindex="0" data-sort-type="number"
+                                title="Games played so far this season. Click to sort." aria-sort="none">GP</th>
+                            <th scope="col" tabindex="0" data-sort-type="number"
+                                title="Current Colley rating. Click to sort." aria-sort="none">Rating</th>
+                            <th scope="col" tabindex="0" data-sort-type="range"
+                                title="Minimum to maximum next-week rating across regulation win/loss outcomes; sorting uses the lower bound."
+                                aria-sort="none" class="look-ahead-column">Next Week Rating</th>
+                            <th scope="col" tabindex="0" data-sort-type="range"
+                                title="Minimum to maximum next-week rank across outcomes, with current goal differential and goals against held fixed; sorting uses the best possible rank."
+                                aria-sort="none" class="look-ahead-column">Next Week Rank</th>
+                            <th scope="col" tabindex="0" data-sort-type="number"
+                                title="Current strength of schedule: average current rating of opponents. Click to sort."
+                                aria-sort="none">Current SOS</th>
+                            <th scope="col" tabindex="0" data-sort-type="number"
+                                title="Strength of Schedule, Future: average current rating of opponents in all remaining scheduled games. Click to sort."
+                                aria-sort="none" class="look-ahead-column">SOSF</th>
+                            <th scope="col" tabindex="0" data-sort-type="number"
+                                title="Strength of Schedule, Projected: average current opponent rating across played and remaining scheduled games. Click to sort."
+                                aria-sort="none" class="look-ahead-column">SOSP</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lookAheadBody">
+                        
+                        <tr>
+                            <td>1</td>
+                            <td><a href="mhc_team_reports.html#team-Winston-Churchill-JV">Winston Churchill JV</a></td>
+                            <td>8</td>
+                            <td>0.8764</td>
+                            <td class="look-ahead-value">0.8764 - 0.8764</td>
+                            <td class="look-ahead-value">1 - 1</td>
+                            <td>0.4705</td>
+                            <td class="look-ahead-value">-</td>
+                            <td class="look-ahead-value">0.4705</td>
+                        </tr>
+                        
+                        <tr>
+                            <td>2</td>
+                            <td><a href="mhc_team_reports.html#team-Walter-Johnson-JV">Walter Johnson JV</a></td>
+                            <td>8</td>
+                            <td>0.7701</td>
+                            <td class="look-ahead-value">0.7667 - 0.7750</td>
+                            <td class="look-ahead-value">2 - 2</td>
+                            <td>0.4626</td>
+                            <td class="look-ahead-value">-</td>
+                            <td class="look-ahead-value">0.4626</td>
+                        </tr>
+                        
+                        <tr>
+                            <td>3</td>
+                            <td><a href="mhc_team_reports.html#team-Walt-Whitman-JV">Walt Whitman JV</a></td>
+                            <td>7</td>
+                            <td>0.5963</td>
+                            <td class="look-ahead-value">0.5458 - 0.6375</td>
+                            <td class="look-ahead-value">3 - 5</td>
+                            <td>0.4809</td>
+                            <td class="look-ahead-value">0.5461</td>
+                            <td class="look-ahead-value">0.4891</td>
+                        </tr>
+                        
+                        <tr>
+                            <td>4</td>
+                            <td><a href="mhc_team_reports.html#team-Upper-Montgomery-JV">Upper Montgomery JV</a></td>
+                            <td>7</td>
+                            <td>0.5461</td>
+                            <td class="look-ahead-value">0.5000 - 0.6000</td>
+                            <td class="look-ahead-value">3 - 5</td>
+                            <td>0.4879</td>
+                            <td class="look-ahead-value">0.5963</td>
+                            <td class="look-ahead-value">0.5014</td>
+                        </tr>
+                        
+                        <tr>
+                            <td>5</td>
+                            <td><a href="mhc_team_reports.html#team-DC-Stars-JV">DC Stars JV</a></td>
+                            <td>7</td>
+                            <td>0.5287</td>
+                            <td class="look-ahead-value">0.4750 - 0.5667</td>
+                            <td class="look-ahead-value">4 - 7</td>
+                            <td>0.4655</td>
+                            <td class="look-ahead-value">0.4425</td>
+                            <td class="look-ahead-value">0.4626</td>
+                        </tr>
+                        
+                        <tr>
+                            <td>6</td>
+                            <td><a href="mhc_team_reports.html#team-Rockville-Magruder-JV">Rockville-Magruder JV</a></td>
+                            <td>8</td>
+                            <td>0.4912</td>
+                            <td class="look-ahead-value">0.4875 - 0.4958</td>
+                            <td class="look-ahead-value">5 - 6</td>
+                            <td>0.4891</td>
+                            <td class="look-ahead-value">-</td>
+                            <td class="look-ahead-value">0.4891</td>
+                        </tr>
+                        
+                        <tr>
+                            <td>7</td>
+                            <td><a href="mhc_team_reports.html#team-Silver-Spring-JV">Silver Spring JV</a></td>
+                            <td>7</td>
+                            <td>0.4425</td>
+                            <td class="look-ahead-value">0.4000 - 0.5000</td>
+                            <td class="look-ahead-value">5 - 7</td>
+                            <td>0.4975</td>
+                            <td class="look-ahead-value">0.5287</td>
+                            <td class="look-ahead-value">0.5014</td>
+                        </tr>
+                        
+                        <tr>
+                            <td>8</td>
+                            <td><a href="mhc_team_reports.html#team-Central-MOCO-JV">Central MOCO JV</a></td>
+                            <td>6</td>
+                            <td>0.3594</td>
+                            <td class="look-ahead-value">0.3594 - 0.3594</td>
+                            <td class="look-ahead-value">8 - 8</td>
+                            <td>0.5625</td>
+                            <td class="look-ahead-value">0.1946</td>
+                            <td class="look-ahead-value">0.5099</td>
+                        </tr>
+                        
+                        <tr>
+                            <td>9</td>
+                            <td><a href="mhc_team_reports.html#team-Bethesda-Chevy-Chase-JV">Bethesda-Chevy Chase JV</a></td>
+                            <td>7</td>
+                            <td>0.1946</td>
+                            <td class="look-ahead-value">0.1946 - 0.1946</td>
+                            <td class="look-ahead-value">9 - 9</td>
+                            <td>0.6073</td>
+                            <td class="look-ahead-value">-</td>
+                            <td class="look-ahead-value">0.6073</td>
+                        </tr>
+                        
+                        <tr>
+                            <td>10</td>
+                            <td><a href="mhc_team_reports.html#team-Richard-Montgomery-Sherwood-JV">Richard Montgomery-Sherwood JV</a></td>
+                            <td>7</td>
+                            <td>0.1946</td>
+                            <td class="look-ahead-value">0.1946 - 0.1946</td>
+                            <td class="look-ahead-value">10 - 10</td>
+                            <td>0.6073</td>
+                            <td class="look-ahead-value">0.3594</td>
+                            <td class="look-ahead-value">0.5763</td>
+                        </tr>
+                        
+                    </tbody>
+                </table>
+            </div>
+            <p class="note">Look-ahead ranges show the minimum and maximum across regulation win/loss outcomes for
+                next week's scheduled games. They are possibilities, not probabilities; current goal differential and
+                goals against remain fixed when projecting rank.</p>
+        </section>
+
+        <section class="section">
+            <h2>Ratings</h2>
+            <div><div>                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.5.0.min.js" integrity="sha256-fHbNLP+GlIXN+efbQec78UkemUz3NJp7UmfGxC1tNxs=" crossorigin="anonymous"></script>                <div id="767e37f3-730a-4cc2-9c55-99dbe47e53da" class="plotly-graph-div" style="height:623px; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("767e37f3-730a-4cc2-9c55-99dbe47e53da")) {                    Plotly.newPlot(                        "767e37f3-730a-4cc2-9c55-99dbe47e53da",                        [{"hoverinfo":"skip","legendgroup":"Winston Churchill JV","line":{"color":"#1f5fbf","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.8764204545454547,0.8764204545454547],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(31,95,191,0.22)","hoverinfo":"skip","legendgroup":"Winston Churchill JV","line":{"color":"#1f5fbf","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.8764204545454547,0.8764204545454545],"type":"scatter"},{"hoverinfo":"skip","legendgroup":"Walter Johnson JV","line":{"color":"#111111","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.7701148078725399,0.775],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(17,17,17,0.22)","hoverinfo":"skip","legendgroup":"Walter Johnson JV","line":{"color":"#111111","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.7701148078725399,0.7666666666666667],"type":"scatter"},{"hoverinfo":"skip","legendgroup":"Walt Whitman JV","line":{"color":"#02a7e2","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.5962628865979382,0.6375000000000001],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(2,167,226,0.22)","hoverinfo":"skip","legendgroup":"Walt Whitman JV","line":{"color":"#02a7e2","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.5962628865979382,0.5458333333333334],"type":"scatter"},{"hoverinfo":"skip","legendgroup":"Upper Montgomery JV","line":{"color":"#f2c200","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.546122305529522,0.6000000000000001],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(242,194,0,0.22)","hoverinfo":"skip","legendgroup":"Upper Montgomery JV","line":{"color":"#f2c200","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.546122305529522,0.5000000000000001],"type":"scatter"},{"hoverinfo":"skip","legendgroup":"DC Stars JV","line":{"color":"#ff6b6b","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.5287371134020619,0.5666666666666668],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(255,107,107,0.22)","hoverinfo":"skip","legendgroup":"DC Stars JV","line":{"color":"#ff6b6b","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.5287371134020619,0.47500000000000003],"type":"scatter"},{"hoverinfo":"skip","legendgroup":"Rockville-Magruder JV","line":{"color":"#c80f2e","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.4912488284910965,0.4958333333333335],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(200,15,46,0.22)","hoverinfo":"skip","legendgroup":"Rockville-Magruder JV","line":{"color":"#c80f2e","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.4912488284910965,0.4875000000000001],"type":"scatter"},{"hoverinfo":"skip","legendgroup":"Silver Spring JV","line":{"color":"#7a0f1f","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.44251405810684163,0.5000000000000001],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(122,15,31,0.22)","hoverinfo":"skip","legendgroup":"Silver Spring JV","line":{"color":"#7a0f1f","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.44251405810684163,0.4],"type":"scatter"},{"hoverinfo":"skip","legendgroup":"Central MOCO JV","line":{"color":"#2a52be","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.35937500000000006,0.3593750000000001],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(42,82,190,0.22)","hoverinfo":"skip","legendgroup":"Central MOCO JV","line":{"color":"#2a52be","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.35937500000000006,0.35937500000000006],"type":"scatter"},{"hoverinfo":"skip","legendgroup":"Bethesda-Chevy Chase JV","line":{"color":"#001f5b","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.1946022727272728,0.1946022727272728],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(0,31,91,0.22)","hoverinfo":"skip","legendgroup":"Bethesda-Chevy Chase JV","line":{"color":"#001f5b","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.1946022727272728,0.1946022727272728],"type":"scatter"},{"hoverinfo":"skip","legendgroup":"Richard Montgomery-Sherwood JV","line":{"color":"#c77700","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.19460227272727273,0.19460227272727282],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(199,119,0,0.22)","hoverinfo":"skip","legendgroup":"Richard Montgomery-Sherwood JV","line":{"color":"#c77700","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.19460227272727273,0.1946022727272728],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#1f5fbf","dash":"longdash","width":2},"marker":{"size":7,"symbol":"hexagon"},"meta":"Winston Churchill JV","mode":"lines+markers","name":"Church","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.6250000000000001,0.7667464114832535,0.7281529294935453,0.7726335835240058,0.7677100905399841,0.7645037154858487,0.8220808699052484,0.8536525154018159,0.8765477981108358,0.8765416518847211,0.8764204545454547,0.8764204545454547],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#111111","dash":"dashdot","width":2},"marker":{"size":7,"symbol":"star"},"meta":"Walter Johnson JV","mode":"lines+markers","name":"WJ","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.6250000000000001,0.6997607655502391,0.7478851741513112,0.7416312051682311,0.7391737162914114,0.7958286253161431,0.7223622852006863,0.744708015616526,0.7444076123877751,0.7385112157307363,0.7386627906976745,0.7701148078725399],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#02a7e2","dash":"dash","width":2},"marker":{"size":7,"symbol":"pentagon"},"meta":"Walt Whitman JV","mode":"lines+markers","name":"Whit","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.5,0.5490430622009569,0.6552925815587187,0.655076637228277,0.6428571428571427,0.5636645394813671,0.5527276032459746,0.6025716937207126,0.5738381248906735,0.5796667959894763,0.592732558139535,0.5962628865979382],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#f2c200","dash":"solid","width":2},"marker":{"size":7,"symbol":"triangle-right"},"meta":"Upper Montgomery JV","mode":"lines+markers","name":"UML","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.375,0.48684210526315785,0.5369726727720769,0.5208908023446168,0.534118406469054,0.6043395316145427,0.6144843048403636,0.5786680305606928,0.5819274055926419,0.5825900858387835,0.5811046511627908,0.546122305529522],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#ff6b6b","dash":"dashdot","width":2},"marker":{"size":7,"symbol":"triangle-up"},"meta":"DC Stars JV","mode":"lines+markers","name":"DC","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.375,0.5035885167464115,0.41000956269079414,0.5041888523779994,0.504405613683211,0.43660802028354573,0.4501948655870326,0.4742518132740471,0.47399647052960875,0.5322977568538527,0.5322674418604652,0.5287371134020619],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#c80f2e","dash":"longdashdot","width":2},"marker":{"size":7,"symbol":"triangle-down"},"meta":"Rockville-Magruder JV","mode":"lines+markers","name":"RAM","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.625,0.5633971291866029,0.5026021552833868,0.5070311182073708,0.5547255836431311,0.5656808140006484,0.4793757812561689,0.542317649300524,0.5452165404579717,0.4927575640009567,0.4915697674418605,0.4912488284910965],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#7a0f1f","dash":"dot","width":2},"marker":{"size":7,"symbol":"triangle-left"},"meta":"Silver Spring JV","mode":"lines+markers","name":"SS","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.6250000000000001,0.48684210526315785,0.3860292765456619,0.35194794703465837,0.35379170925558906,0.41621338682748704,0.486954802925181,0.444708015616526,0.444407612387775,0.43851121573073637,0.4386627906976745,0.44251405810684163],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#2a52be","dash":"dash","width":2},"marker":{"size":7,"symbol":"square"},"meta":"Central MOCO JV","mode":"lines+markers","name":"CenMOCO","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.5,0.38397129186602874,0.5156589061752914,0.42201737316425864,0.42252881204416615,0.42013757970115706,0.43406026276642523,0.36090315226112857,0.35797422078080576,0.35804182926806777,0.35937500000000006,0.35937500000000006],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#001f5b","dash":"solid","width":2},"marker":{"size":7,"symbol":"circle"},"meta":"Bethesda-Chevy Chase JV","mode":"lines+markers","name":"BCC","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.375,0.31220095693779903,0.3507944389275075,0.34917696059912706,0.287351288558337,0.22941301158735633,0.20974820592170287,0.1934308592767605,0.19337128492858685,0.1934306984476959,0.19460227272727276,0.1946022727272728],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#c77700","dash":"longdash","width":2},"marker":{"size":7,"symbol":"diamond"},"meta":"Richard Montgomery-Sherwood JV","mode":"lines+markers","name":"RMS","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.375,0.24760765550239233,0.1666023024017066,0.17540552035145493,0.19333763665797302,0.20361077570190408,0.22801101835121604,0.20478825497126651,0.20831292993332604,0.20765118625497334,0.1946022727272728,0.19460227272727273],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"font":{"family":"'Segoe UI', Tahoma, Geneva, Verdana, sans-serif"},"yaxis":{"title":{"text":"Rating"},"range":[0.13110502761625012,0.9120450728962923]},"legend":{"title":{"text":"Teams"},"yanchor":"top","y":0.99,"xanchor":"left","x":1.01,"traceorder":"normal","itemclick":"toggleothers","itemdoubleclick":"toggle"},"xaxis":{"title":{"text":"Week"},"type":"category","categoryorder":"array","categoryarray":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12","Next Week (2026-12-27)"]},"margin":{"r":109,"t":100},"hovermode":"x unified","updatemenus":[{"bgcolor":"#f4f6f8","bordercolor":"#a3aaaf","buttons":[{"args":[{"visible":[true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true]}],"label":"All Teams","method":"update"},{"args":[{"visible":[true,true,true,true,true,true,true,true,true,true,true,true,false,false,false,false,false,false,false,false,true,true,true,true,true,true,false,false,false,false]}],"label":"Top 6 Teams","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,true,true,true,true,false,false,false,false,false,false,true,true,true,true]}],"label":"Bottom 6 Teams","method":"update"},{"args":[{"visible":[true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false]}],"label":"Winston Churchill JV","method":"update"},{"args":[{"visible":[false,false,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false]}],"label":"Walter Johnson JV","method":"update"},{"args":[{"visible":[false,false,false,false,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false]}],"label":"Walt Whitman JV","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false]}],"label":"Upper Montgomery JV","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false]}],"label":"DC Stars JV","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,false,false,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false]}],"label":"Rockville-Magruder JV","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,false,false,false,false,true,true,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false]}],"label":"Silver Spring JV","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,false,false,false,false,false,false,false,false,false,false,false,true,false,false]}],"label":"Central MOCO JV","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,false,false,false,false,false,false,false,false,false,false,true,false]}],"label":"Bethesda-Chevy Chase JV","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,false,false,false,false,false,false,false,false,false,true]}],"label":"Richard Montgomery-Sherwood JV","method":"update"}],"direction":"down","type":"dropdown","x":0.0,"xanchor":"left","y":1.15,"yanchor":"top"}],"height":623},                        {"responsive": true, "toImageButtonOptions": {"format": "png", "filename": "mhc_plot", "height": 800, "width": 1200, "scale": 2}, "displaylogo": false}                    )                };            </script>        </div></div>
+        </section>
+
+        <section class="section">
+            <h2>Rankings Progress</h2>
+            <div><div>                            <div id="2ee5b827-a460-4bc5-ac15-f8843c2e815f" class="plotly-graph-div" style="height:623px; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("2ee5b827-a460-4bc5-ac15-f8843c2e815f")) {                    Plotly.newPlot(                        "2ee5b827-a460-4bc5-ac15-f8843c2e815f",                        [{"hoverinfo":"skip","legendgroup":"Winston Churchill JV","line":{"color":"#1f5fbf","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[1,1],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(31,95,191,0.22)","hoverinfo":"skip","legendgroup":"Winston Churchill JV","line":{"color":"#1f5fbf","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[1,1],"type":"scatter"},{"hoverinfo":"skip","legendgroup":"Walter Johnson JV","line":{"color":"#111111","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[2,2],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(17,17,17,0.22)","hoverinfo":"skip","legendgroup":"Walter Johnson JV","line":{"color":"#111111","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[2,2],"type":"scatter"},{"hoverinfo":"skip","legendgroup":"Walt Whitman JV","line":{"color":"#02a7e2","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[3,5],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(2,167,226,0.22)","hoverinfo":"skip","legendgroup":"Walt Whitman JV","line":{"color":"#02a7e2","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[3,3],"type":"scatter"},{"hoverinfo":"skip","legendgroup":"Upper Montgomery JV","line":{"color":"#f2c200","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[4,5],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(242,194,0,0.22)","hoverinfo":"skip","legendgroup":"Upper Montgomery JV","line":{"color":"#f2c200","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[4,3],"type":"scatter"},{"hoverinfo":"skip","legendgroup":"DC Stars JV","line":{"color":"#ff6b6b","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[5,7],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(255,107,107,0.22)","hoverinfo":"skip","legendgroup":"DC Stars JV","line":{"color":"#ff6b6b","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[5,4],"type":"scatter"},{"hoverinfo":"skip","legendgroup":"Rockville-Magruder JV","line":{"color":"#c80f2e","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[6,6],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(200,15,46,0.22)","hoverinfo":"skip","legendgroup":"Rockville-Magruder JV","line":{"color":"#c80f2e","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[6,5],"type":"scatter"},{"hoverinfo":"skip","legendgroup":"Silver Spring JV","line":{"color":"#7a0f1f","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[7,7],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(122,15,31,0.22)","hoverinfo":"skip","legendgroup":"Silver Spring JV","line":{"color":"#7a0f1f","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[7,5],"type":"scatter"},{"hoverinfo":"skip","legendgroup":"Central MOCO JV","line":{"color":"#2a52be","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[8,8],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(42,82,190,0.22)","hoverinfo":"skip","legendgroup":"Central MOCO JV","line":{"color":"#2a52be","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[8,8],"type":"scatter"},{"hoverinfo":"skip","legendgroup":"Bethesda-Chevy Chase JV","line":{"color":"#001f5b","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[9,9],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(0,31,91,0.22)","hoverinfo":"skip","legendgroup":"Bethesda-Chevy Chase JV","line":{"color":"#001f5b","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[9,9],"type":"scatter"},{"hoverinfo":"skip","legendgroup":"Richard Montgomery-Sherwood JV","line":{"color":"#c77700","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[10,10],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(199,119,0,0.22)","hoverinfo":"skip","legendgroup":"Richard Montgomery-Sherwood JV","line":{"color":"#c77700","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[10,10],"type":"scatter"},{"hovertemplate":"%{meta}: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#1f5fbf","dash":"longdash","width":2},"marker":{"size":7,"symbol":"hexagon"},"meta":"Winston Churchill JV","mode":"lines+markers","name":"Church","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[10,3,1,2,1,1,2,1,1,1,1,1,1],"type":"scatter"},{"hovertemplate":"%{meta}: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#111111","dash":"dashdot","width":2},"marker":{"size":7,"symbol":"star"},"meta":"Walter Johnson JV","mode":"lines+markers","name":"WJ","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[9,2,2,1,2,2,1,2,2,2,2,2,2],"type":"scatter"},{"hovertemplate":"%{meta}: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#02a7e2","dash":"dash","width":2},"marker":{"size":7,"symbol":"pentagon"},"meta":"Walt Whitman JV","mode":"lines+markers","name":"Whit","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[8,6,4,3,3,3,5,4,3,4,4,3,3],"type":"scatter"},{"hovertemplate":"%{meta}: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#f2c200","dash":"solid","width":2},"marker":{"size":7,"symbol":"triangle-right"},"meta":"Upper Montgomery JV","mode":"lines+markers","name":"UML","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[7,7,7,4,4,5,3,3,4,3,3,4,4],"type":"scatter"},{"hovertemplate":"%{meta}: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#ff6b6b","dash":"dashdot","width":2},"marker":{"size":7,"symbol":"triangle-up"},"meta":"DC Stars JV","mode":"lines+markers","name":"DC","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[3,8,5,7,6,6,6,7,6,6,5,5,5],"type":"scatter"},{"hovertemplate":"%{meta}: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#c80f2e","dash":"longdashdot","width":2},"marker":{"size":7,"symbol":"triangle-down"},"meta":"Rockville-Magruder JV","mode":"lines+markers","name":"RAM","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[5,4,3,6,5,4,4,6,5,5,6,6,6],"type":"scatter"},{"hovertemplate":"%{meta}: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#7a0f1f","dash":"dot","width":2},"marker":{"size":7,"symbol":"triangle-left"},"meta":"Silver Spring JV","mode":"lines+markers","name":"SS","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[6,1,6,8,8,8,8,5,7,7,7,7,7],"type":"scatter"},{"hovertemplate":"%{meta}: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#2a52be","dash":"dash","width":2},"marker":{"size":7,"symbol":"square"},"meta":"Central MOCO JV","mode":"lines+markers","name":"CenMOCO","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[2,5,8,5,7,7,7,8,8,8,8,8,8],"type":"scatter"},{"hovertemplate":"%{meta}: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#001f5b","dash":"solid","width":2},"marker":{"size":7,"symbol":"circle"},"meta":"Bethesda-Chevy Chase JV","mode":"lines+markers","name":"BCC","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[1,9,9,9,9,9,9,10,10,10,10,9,9],"type":"scatter"},{"hovertemplate":"%{meta}: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#c77700","dash":"longdash","width":2},"marker":{"size":7,"symbol":"diamond"},"meta":"Richard Montgomery-Sherwood JV","mode":"lines+markers","name":"RMS","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[4,10,10,10,10,10,10,9,9,9,9,10,10],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"font":{"family":"'Segoe UI', Tahoma, Geneva, Verdana, sans-serif"},"yaxis":{"title":{"text":"Rank"},"range":[10.5,0.5],"dtick":1},"legend":{"title":{"text":"Teams"},"yanchor":"top","y":0.99,"xanchor":"left","x":1.01,"traceorder":"normal","itemclick":"toggleothers","itemdoubleclick":"toggle"},"xaxis":{"title":{"text":"Week"},"type":"category","categoryorder":"array","categoryarray":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12","Next Week (2026-12-27)"]},"margin":{"r":109,"t":100},"hovermode":"x unified","updatemenus":[{"bgcolor":"#f4f6f8","bordercolor":"#a3aaaf","buttons":[{"args":[{"visible":[true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true]}],"label":"All Teams","method":"update"},{"args":[{"visible":[true,true,true,true,true,true,true,true,true,true,true,true,false,false,false,false,false,false,false,false,true,true,true,true,true,true,false,false,false,false]}],"label":"Top 6 Teams","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,true,true,true,true,false,false,false,false,false,false,true,true,true,true]}],"label":"Bottom 6 Teams","method":"update"},{"args":[{"visible":[true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false]}],"label":"Winston Churchill JV","method":"update"},{"args":[{"visible":[false,false,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false]}],"label":"Walter Johnson JV","method":"update"},{"args":[{"visible":[false,false,false,false,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false]}],"label":"Walt Whitman JV","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false]}],"label":"Upper Montgomery JV","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false]}],"label":"DC Stars JV","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,false,false,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false]}],"label":"Rockville-Magruder JV","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,false,false,false,false,true,true,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false]}],"label":"Silver Spring JV","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,false,false,false,false,false,false,false,false,false,false,false,true,false,false]}],"label":"Central MOCO JV","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,false,false,false,false,false,false,false,false,false,false,true,false]}],"label":"Bethesda-Chevy Chase JV","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,false,false,false,false,false,false,false,false,false,true]}],"label":"Richard Montgomery-Sherwood JV","method":"update"}],"direction":"down","type":"dropdown","x":0.0,"xanchor":"left","y":1.15,"yanchor":"top"}],"height":623},                        {"responsive": true, "toImageButtonOptions": {"format": "png", "filename": "mhc_plot", "height": 800, "width": 1200, "scale": 2}, "displaylogo": false}                    )                };            </script>        </div></div>
+        </section>
+
+        <section class="section">
+            <h2>Strength of Schedule</h2>
+            <div><div>                            <div id="b1495959-f4f6-408a-ba3b-0939d954bdf4" class="plotly-graph-div" style="height:623px; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("b1495959-f4f6-408a-ba3b-0939d954bdf4")) {                    Plotly.newPlot(                        "b1495959-f4f6-408a-ba3b-0939d954bdf4",                        [{"hoverinfo":"skip","legendgroup":"Winston Churchill JV","line":{"color":"#1f5fbf","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.47052556818181834,0.47052556818181834],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(31,95,191,0.22)","hoverinfo":"skip","legendgroup":"Winston Churchill JV","line":{"color":"#1f5fbf","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.47052556818181834,0.4705255681818181],"type":"scatter"},{"hoverinfo":"skip","legendgroup":"Walter Johnson JV","line":{"color":"#111111","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.4626435098406749,0.46875],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(17,17,17,0.22)","hoverinfo":"skip","legendgroup":"Walter Johnson JV","line":{"color":"#111111","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.4626435098406749,0.45833333333333337],"type":"scatter"},{"hoverinfo":"skip","legendgroup":"Walt Whitman JV","line":{"color":"#02a7e2","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.48090942562592065,0.49479166666666685],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(2,167,226,0.22)","hoverinfo":"skip","legendgroup":"Walt Whitman JV","line":{"color":"#02a7e2","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.48090942562592065,0.4843750000000001],"type":"scatter"},{"hoverinfo":"skip","legendgroup":"Upper Montgomery JV","line":{"color":"#f2c200","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.48787153568081404,0.510416666666667],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(242,194,0,0.22)","hoverinfo":"skip","legendgroup":"Upper Montgomery JV","line":{"color":"#f2c200","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.48787153568081404,0.4895833333333335],"type":"scatter"},{"hoverinfo":"skip","legendgroup":"DC Stars JV","line":{"color":"#ff6b6b","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.4655191458026509,0.46875],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(255,107,107,0.22)","hoverinfo":"skip","legendgroup":"DC Stars JV","line":{"color":"#ff6b6b","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.4655191458026509,0.45833333333333326],"type":"scatter"},{"hoverinfo":"skip","legendgroup":"Rockville-Magruder JV","line":{"color":"#c80f2e","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.4890610356138707,0.49479166666666685],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(200,15,46,0.22)","hoverinfo":"skip","legendgroup":"Rockville-Magruder JV","line":{"color":"#c80f2e","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.4890610356138707,0.4843750000000001],"type":"scatter"},{"hoverinfo":"skip","legendgroup":"Silver Spring JV","line":{"color":"#7a0f1f","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.4975180747087964,0.5104166666666667],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(122,15,31,0.22)","hoverinfo":"skip","legendgroup":"Silver Spring JV","line":{"color":"#7a0f1f","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.4975180747087964,0.48958333333333326],"type":"scatter"},{"hoverinfo":"skip","legendgroup":"Central MOCO JV","line":{"color":"#2a52be","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.5625000000000001,0.5625000000000001],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(42,82,190,0.22)","hoverinfo":"skip","legendgroup":"Central MOCO JV","line":{"color":"#2a52be","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.5625000000000001,0.5625000000000001],"type":"scatter"},{"hoverinfo":"skip","legendgroup":"Bethesda-Chevy Chase JV","line":{"color":"#001f5b","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.6073457792207793,0.6073457792207793],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(0,31,91,0.22)","hoverinfo":"skip","legendgroup":"Bethesda-Chevy Chase JV","line":{"color":"#001f5b","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.6073457792207793,0.6073457792207793],"type":"scatter"},{"hoverinfo":"skip","legendgroup":"Richard Montgomery-Sherwood JV","line":{"color":"#c77700","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.6073457792207793,0.6073457792207793],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(199,119,0,0.22)","hoverinfo":"skip","legendgroup":"Richard Montgomery-Sherwood JV","line":{"color":"#c77700","width":1},"mode":"lines","showlegend":false,"x":["Week 12","Next Week (2026-12-27)"],"y":[0.6073457792207793,0.6073457792207793],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#1f5fbf","dash":"longdash","width":2},"marker":{"size":7,"symbol":"hexagon"},"meta":"Winston Churchill JV","mode":"lines+markers","name":"Church","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.37500000000000044,0.533492822966507,0.45630585898709053,0.45438930587334303,0.4015651358099761,0.3703052016801882,0.42944115987366455,0.4546960912309061,0.47068474763854473,0.47067706485590133,0.47052556818181834,0.47052556818181834],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#111111","dash":"dashdot","width":2},"marker":{"size":7,"symbol":"star"},"meta":"Walter Johnson JV","mode":"lines+markers","name":"WJ","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.37500000000000044,0.3995215311004783,0.41314195691885197,0.40271867528038524,0.39862286048568557,0.4437429379742146,0.4631497136009151,0.45748173436410483,0.4570955016414251,0.4495144202252324,0.44970930232558143,0.4626435098406749],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#02a7e2","dash":"dash","width":2},"marker":{"size":7,"symbol":"pentagon"},"meta":"Walt Whitman JV","mode":"lines+markers","name":"Whit","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.5,0.3480861244019138,0.42548763593119787,0.42512772871379506,0.4047619047619045,0.4704968092220506,0.45409140486896193,0.44360037120899776,0.5151174998542314,0.5228890613193018,0.47637043189368783,0.48090942562592065],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#f2c200","dash":"solid","width":2},"marker":{"size":7,"symbol":"triangle-right"},"meta":"Upper Montgomery JV","mode":"lines+markers","name":"UML","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.625,0.4736842105263157,0.3949544546201282,0.3681513372410281,0.3901973441150899,0.4065092974218141,0.3602780267765091,0.4382240407475904,0.4425698741235225,0.44345344778504464,0.44147286821705434,0.48787153568081404],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#ff6b6b","dash":"dashdot","width":2},"marker":{"size":7,"symbol":"triangle-up"},"meta":"DC Stars JV","mode":"lines+markers","name":"DC","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.625,0.507177033492823,0.5166826044846569,0.5062832785669991,0.5066084205248165,0.511251228396964,0.5302728118218456,0.4656690843653961,0.46532862737281167,0.47009711595495346,0.47005813953488385,0.4655191458026509],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#c80f2e","dash":"longdashdot","width":2},"marker":{"size":7,"symbol":"triangle-down"},"meta":"Rockville-Magruder JV","mode":"lines+markers","name":"RAM","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.375,0.6267942583732058,0.671003592138978,0.6783851970122846,0.5820883754646966,0.5985212210009726,0.5711260937586365,0.4829798348149594,0.4867069805888208,0.4909469550011959,0.48946220930232565,0.4890610356138707],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#7a0f1f","dash":"dot","width":2},"marker":{"size":7,"symbol":"triangle-left"},"meta":"Silver Spring JV","mode":"lines+markers","name":"SS","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.37500000000000044,0.4736842105263157,0.47671546090943645,0.5279219205519876,0.5306875638833836,0.4826987415584819,0.48260640390024134,0.5003388772212477,0.49995264449856786,0.49237156308237534,0.49256644518272436,0.4975180747087964],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#2a52be","dash":"dash","width":2},"marker":{"size":7,"symbol":"square"},"meta":"Central MOCO JV","mode":"lines+markers","name":"CenMOCO","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.5,0.5179425837320575,0.526098176958819,0.5080260597463879,0.5087932180662492,0.5052063695517356,0.5260903941496379,0.5645375363481714,0.5606322943744076,0.5607224390240904,0.5625000000000001,0.5625000000000001],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#001f5b","dash":"solid","width":2},"marker":{"size":7,"symbol":"circle"},"meta":"Bethesda-Chevy Chase JV","mode":"lines+markers","name":"BCC","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.625,0.6244019138755981,0.701588877855015,0.6983539211982541,0.6455854809305617,0.6211782162222989,0.6129976078956038,0.6058396762129777,0.6057630806224689,0.6058394694327518,0.6073457792207793,0.6073457792207793],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#c77700","dash":"longdash","width":2},"marker":{"size":7,"symbol":"diamond"},"meta":"Richard Montgomery-Sherwood JV","mode":"lines+markers","name":"RMS","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.625,0.49521531100478466,0.44433717066951095,0.4590092005857582,0.5400064549869595,0.5554161635528561,0.6192154256917025,0.6063843399616887,0.6110839065777681,0.6102015816732979,0.6073457792207793,0.6073457792207793],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"font":{"family":"'Segoe UI', Tahoma, Geneva, Verdana, sans-serif"},"yaxis":{"title":{"text":"SOS"},"range":[0.3304109867292587,0.71926401552767]},"legend":{"title":{"text":"Teams"},"yanchor":"top","y":0.99,"xanchor":"left","x":1.01,"traceorder":"normal","itemclick":"toggleothers","itemdoubleclick":"toggle"},"xaxis":{"title":{"text":"Week"},"type":"category","categoryorder":"array","categoryarray":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12","Next Week (2026-12-27)"]},"margin":{"r":109,"t":100},"hovermode":"x unified","updatemenus":[{"bgcolor":"#f4f6f8","bordercolor":"#a3aaaf","buttons":[{"args":[{"visible":[true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true]}],"label":"All Teams","method":"update"},{"args":[{"visible":[true,true,true,true,true,true,true,true,true,true,true,true,false,false,false,false,false,false,false,false,true,true,true,true,true,true,false,false,false,false]}],"label":"Top 6 Teams","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,true,true,true,true,false,false,false,false,false,false,true,true,true,true]}],"label":"Bottom 6 Teams","method":"update"},{"args":[{"visible":[true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false]}],"label":"Winston Churchill JV","method":"update"},{"args":[{"visible":[false,false,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false]}],"label":"Walter Johnson JV","method":"update"},{"args":[{"visible":[false,false,false,false,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false]}],"label":"Walt Whitman JV","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false]}],"label":"Upper Montgomery JV","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false]}],"label":"DC Stars JV","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,false,false,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false]}],"label":"Rockville-Magruder JV","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,false,false,false,false,true,true,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false]}],"label":"Silver Spring JV","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,false,false,false,false,false,false,false,false,false,false,false,true,false,false]}],"label":"Central MOCO JV","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,false,false,false,false,false,false,false,false,false,false,true,false]}],"label":"Bethesda-Chevy Chase JV","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,false,false,false,false,false,false,false,false,false,true]}],"label":"Richard Montgomery-Sherwood JV","method":"update"}],"direction":"down","type":"dropdown","x":0.0,"xanchor":"left","y":1.15,"yanchor":"top"}],"height":623},                        {"responsive": true, "toImageButtonOptions": {"format": "png", "filename": "mhc_plot", "height": 800, "width": 1200, "scale": 2}, "displaylogo": false}                    )                };            </script>        </div></div>
+        </section>
+    </main>
+    <script>
+        const lookAheadTable = document.querySelector('.look-ahead-table');
+        const lookAheadBody = document.getElementById('lookAheadBody');
+        let sortColumn = -1;
+        let sortDirection = 1;
+
+        function sortLookAheadTable(columnIndex) {
+            const headers = Array.from(lookAheadTable.tHead.rows[0].cells);
+            const header = headers[columnIndex];
+            const sortType = header.dataset.sortType;
+            const rows = Array.from(lookAheadBody.rows);
+
+            if (sortColumn === columnIndex) {
+                sortDirection *= -1;
+            } else {
+                sortColumn = columnIndex;
+                sortDirection = 1;
+            }
+
+            headers.forEach((item, index) => {
+                item.classList.remove('sort-asc', 'sort-desc');
+                item.setAttribute('aria-sort', 'none');
+                if (index === columnIndex) {
+                    item.classList.add(sortDirection === 1 ? 'sort-asc' : 'sort-desc');
+                    item.setAttribute('aria-sort', sortDirection === 1 ? 'ascending' : 'descending');
+                }
+            });
+
+            const valueFor = row => {
+                const text = row.cells[columnIndex].innerText.trim();
+                if (sortType === 'text') return text;
+                const number = text.match(/-?\d+(?:\.\d+)?/);
+                return number ? Number(number[0]) : null;
+            };
+
+            rows.sort((a, b) => {
+                const valueA = valueFor(a);
+                const valueB = valueFor(b);
+                if (valueA === null) return valueB === null ? 0 : 1;
+                if (valueB === null) return -1;
+                const comparison = sortType === 'text'
+                    ? valueA.localeCompare(valueB)
+                    : valueA - valueB;
+                return comparison * sortDirection;
+            });
+
+            rows.forEach(row => lookAheadBody.appendChild(row));
+        }
+
+        Array.from(lookAheadTable.tHead.rows[0].cells).forEach((header, index) => {
+            const sort = () => sortLookAheadTable(index);
+            header.addEventListener('click', sort);
+            header.addEventListener('keydown', event => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    sort();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

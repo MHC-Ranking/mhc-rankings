@@ -622,20 +622,20 @@
                             <tr>
                                 <th scope="col">Team</th>
                                 {% for label in matrix_labels %}
-                                <th scope="col" title="{{ teams[loop.index0] }}">{{ label }}</th>
+                                <th scope="col" title="{{ matrix_teams[loop.index0] }}">{{ label }}</th>
                                 {% endfor %}
                             </tr>
                         </thead>
                         <tbody>
-                            {% for i in range(teams|length) %}
+                            {% for i in range(matrix_teams|length) %}
                             <tr>
-                                <th scope="row" title="{{ teams[i] }}">{{ matrix_labels[i] }}</th>
-                                {% for j in range(teams|length) %}
+                                <th scope="row" title="{{ matrix_teams[i] }}">{{ matrix_labels[i] }}</th>
+                                {% for j in range(matrix_teams|length) %}
                                 {% if i == j %}
                                 <td class="self">&ndash;</td>
                                 {% else %}
-                                {% set games = (-details[i][j])|int %}
-                                <td class="g{{ [games, 3]|min }}" title="{{ teams[i] }} vs {{ teams[j] }}">{{ games if
+                                {% set games = (-matrix_details[i][j])|int %}
+                                <td class="g{{ [games, 3]|min }}" title="{{ matrix_teams[i] }} vs {{ matrix_teams[j] }}">{{ games if
                                     games else "" }}</td>
                                 {% endif %}
                                 {% endfor %}

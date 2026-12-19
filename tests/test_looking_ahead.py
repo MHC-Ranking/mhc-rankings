@@ -3,7 +3,12 @@
 import pandas as pd
 import pytest
 
-from mhc_rankings.looking_ahead import build_future_game_logs, compute_looking_ahead
+from mhc_rankings.looking_ahead import (
+    build_future_game_logs,
+    compute_end_of_season_projections,
+    compute_looking_ahead,
+    get_upcoming_games,
+)
 from mhc_rankings.models import TeamRecord
 from mhc_rankings.scraper import ScheduledGame
 
@@ -58,6 +63,14 @@ def test_played_game_in_schedule_is_not_counted_as_future() -> None:
     assert result["A"].rating_range is None
 
 
+def test_upcoming_game_selection_matches_the_next_week_projection() -> None:
+    schedule = _schedule() + [ScheduledGame("Oct 16, 2026", "A", "C", "Rink 1", "G4")]
+
+    games = get_upcoming_games(_played_games(), schedule, next_week_only=True)
+
+    assert [game.game_id for game in games] == ["G2", "G3"]
+
+
 def test_projected_rating_ties_use_current_goal_differential() -> None:
     records = [
         TeamRecord(team="A", rating=0.5),
@@ -74,6 +87,32 @@ def test_projected_rating_ties_use_current_goal_differential() -> None:
 
     assert result["B"].rank_range == (2, 2)
     assert result["A"].rank_range == (3, 3)
+
+
+def test_end_of_season_projections_accumulate_outcomes_by_week() -> None:
+    schedule = _schedule() + [ScheduledGame("Oct 16, 2026", "A", "C", "Rink 1", "G4")]
+
+    weeks = compute_end_of_season_projections(_played_games(), schedule, _current_records())
+
+    assert [(week.label, week.projection_date, week.scenario_count) for week in weeks] == [
+        ("Week 02", "2026-10-11", 4),
+        ("Week 03", "2026-10-18", 8),
+    ]
+    assert all(week.team_ranges is not None for week in weeks)
+    assert weeks[0].team_ranges["A"].rating_range != weeks[1].team_ranges["A"].rating_range
+
+
+def test_end_of_season_projections_explain_checkpoints_over_the_scenario_cap(monkeypatch) -> None:
+    from mhc_rankings import looking_ahead
+
+    monkeypatch.setattr(looking_ahead, "MAX_EXACT_PROJECTION_SCENARIOS", 4)
+    schedule = _schedule() + [ScheduledGame("Oct 16, 2026", "A", "C", "Rink 1", "G4")]
+
+    weeks = compute_end_of_season_projections(_played_games(), schedule, _current_records())
+
+    assert weeks[0].team_ranges is not None
+    assert weeks[1].scenario_count == 8
+    assert weeks[1].team_ranges is None
 
 
 def test_future_game_logs_have_placeholders_and_preserve_home_away() -> None:

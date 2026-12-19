@@ -16,10 +16,17 @@ from .rankings_math import (
     compute_team_game_logs,
     compute_weekly_ratings,
 )
-from .looking_ahead import build_future_game_logs, compute_looking_ahead
+from .looking_ahead import (
+    build_future_game_logs,
+    compute_end_of_season_projections,
+    compute_looking_ahead,
+    get_upcoming_games,
+)
 from .reporting import (
+    END_OF_SEASON_LOOK_AHEAD_FILE,
     LOOKING_AHEAD_FILE,
     TEAM_REPORTS_FILE,
+    generate_end_of_season_look_ahead_report,
     generate_html_report,
     generate_looking_ahead_report,
     generate_team_reports,
@@ -142,6 +149,7 @@ def main(argv: list[str] | None = None) -> None:
     print("Computing team game logs...")
     team_logs = compute_team_game_logs(df, extra_teams=roster_teams)
     looking_ahead = compute_looking_ahead(df, scheduled_games, rankings, extra_teams=roster_teams)
+    upcoming_week_games = get_upcoming_games(df, scheduled_games, next_week_only=True)
     future_logs = build_future_game_logs(df, scheduled_games, teams)
     looking_ahead_file = output_dir / LOOKING_AHEAD_FILE
     print("Generating Look Ahead Report...")
@@ -153,8 +161,28 @@ def main(argv: list[str] | None = None) -> None:
         looking_ahead=looking_ahead,
         output_path=looking_ahead_file,
         roster=roster,
+        upcoming_games=upcoming_week_games,
     )
     print(f"Look Ahead Report saved to {looking_ahead_file}")
+
+    end_of_season_projections = compute_end_of_season_projections(
+        df, scheduled_games, rankings, extra_teams=roster_teams
+    )
+    remaining_scheduled_games = get_upcoming_games(df, scheduled_games)
+    end_of_season_look_ahead_file = output_dir / END_OF_SEASON_LOOK_AHEAD_FILE
+    print("Generating End of Season Look Ahead Report...")
+    generate_end_of_season_look_ahead_report(
+        date_str=latest_date,
+        rankings=rankings,
+        weekly_records=weekly_records,
+        teams=teams,
+        details=details,
+        projection_weeks=end_of_season_projections,
+        upcoming_games=remaining_scheduled_games,
+        output_path=end_of_season_look_ahead_file,
+        roster=roster,
+    )
+    print(f"End of Season Look Ahead Report saved to {end_of_season_look_ahead_file}")
 
     team_report_file = output_dir / TEAM_REPORTS_FILE
     print("Generating Team Reports...")

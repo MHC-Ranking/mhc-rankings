@@ -28,9 +28,11 @@ games TSV + teams.toml configuration
    -> rankings_math.compute_final_rankings   (engines.ColleyEngine + stats.StatsTracker -> list[TeamRecord])
    -> rankings_math.compute_weekly_ratings   (same, snapshot per game week -> dict[week label, list[TeamRecord]])
    -> rankings_math.compute_team_game_logs   (per-team game-by-game rating/rank)
-    -> scraper.load_scheduled_games -> looking_ahead.compute_looking_ahead / build_future_game_logs
+    -> scraper.load_scheduled_games -> looking_ahead.compute_looking_ahead / compute_end_of_season_projections / get_upcoming_games / build_future_game_logs
    -> io.save_*_tsv                          (rankings, weekly ratings, Colley matrix)
    -> reporting.generate_html_report         (plotting.get_plotly_html + templates/report.html)
+   -> reporting.generate_looking_ahead_report (templates/looking_ahead.html; next-week schedule and outlook charts)
+   -> reporting.generate_end_of_season_look_ahead_report (templates/end_of_season_look_ahead.html; final projection table, four-column schedule, weekly charts and matrix; standalone, unlinked)
    -> reporting.generate_team_reports        (plotting.get_team_*_plot_html + templates/team_reports.html)
    -> console.print_rankings_table
    -> weekly.write_index_page                (templates/index.html)  [weekly only]
@@ -43,7 +45,7 @@ teams.toml + rankings/rankings_output.tsv
 Module dependency summary (arrow = imports): `app` -> `io`, `console`, `rankings_math`, `reporting`, `teams`;
 `app` -> `looking_ahead`, `scraper`; `playoffs` -> `io`, `reporting`, `teams`, `templates/playoffs.html`;
 `looking_ahead` -> `rankings_math`, `scraper`, `stats`, `models`;
-`weekly` -> `app`, `io`, `scraper`, `teams`; `reporting` -> `plotting`, `rankings_math`, `models`, `teams`, `looking_ahead`;
+`weekly` -> `app`, `io`, `scraper`, `teams`; `reporting` -> `plotting`, `rankings_math`, `models`, `teams`, `looking_ahead`, `scraper`;
 `rankings_math` -> `stats`, `engines`, `models`; `stats`/`io`/`console`/`plotting` -> `models`;
 `scraper` -> `teams`; `mkdoc` is standalone.
 
@@ -67,11 +69,11 @@ Conventions worth knowing:
 
 Re-exports `main` from `app` (`__all__ = ["main"]`).
 
-## `app.py` (176 lines) - ranking CLI
+## `app.py` (204 lines) - ranking CLI
 
 | Line | Item | Description |
 | --- | --- | --- |
-| 31 | `main(argv=None) -> None` | CLI `--input` (games TSV, required), optional `--teams` override (defaults beside input), `--output-dir` (default `.`), `--skip-raw`. Canonicalizes games and ranks every roster team; writes raw TSVs unless skipped, all three HTML reports, and prints the table. |
+| 38 | `main(argv=None) -> None` | CLI `--input` (games TSV, required), optional `--teams` override (defaults beside input), `--output-dir` (default `.`), `--skip-raw`. Canonicalizes games and ranks every roster team; writes raw TSVs unless skipped, all four HTML reports, and prints the table. |
 
 ## `weekly.py` (164 lines) - one-command weekly update
 
@@ -198,15 +200,22 @@ Re-exports `main` from `app` (`__all__ = ["main"]`).
 | 97 | `compute_weekly_ratings(df, abbreviations=None, extra_teams=())` | `({week label: records}, teams)`: Week 00 start plus a snapshot after each game week, with `rank` and `rank_change`. With no completed games, `{}` unless `extra_teams` are given (then Week 00 only). |
 | 156 | `compute_team_game_logs(df, extra_teams=())` | `{team: [dict per game]}` (empty list for unplayed `extra_teams`) with `date`, `opponent`, `is_home`, `team_score`, `opp_score`, `gd`, `ot`, `rating_post`, `sos_post`, `rank_post` (ranked with `ranking_key` using goals to date). |
 
-## `looking_ahead.py` (180 lines) - schedule-derived team metrics and projections
+## `looking_ahead.py` (315 lines) - schedule-derived team metrics and projections
 
 | Line | Item | Description |
 | --- | --- | --- |
-| 18 | `class TeamLookingAhead` (frozen dataclass) | SOSF/SOSP and optional next-week rating, SOS, rank ranges and projection date. |
-| 37 | `_remaining_games(df, scheduled_games)` | Deduplicates future games and removes games already present in the results. |
-| 51 | `_next_week(games, played)` | Selects the next scheduled Monday-Sunday week and its Sunday projection date. |
-| 71 | `compute_looking_ahead(df, scheduled_games, current_rankings, extra_teams=())` | Computes future-opponent SOSF, season SOSP, and exact outcome-enumerated rating/SOS/rank ranges using the shared ranking engine and tie-break key. |
-| 150 | `build_future_game_logs(df, scheduled_games, teams)` | Builds per-team scheduled log rows with known date/opponent/home-away and placeholders for unknown results. |
+| 16 | `MAX_EXACT_PROJECTION_SCENARIOS` | Scenario limit for exact cumulative end-of-season projections. |
+| 20 | `class TeamLookingAhead` (frozen dataclass) | SOSF/SOSP and optional next-week rating, SOS, rank ranges and projection date. |
+| 32 | `class TeamProjectionRanges` (frozen dataclass) | Exact rating, SOS and rank ranges at an upcoming week. |
+| 41 | `class EndOfSeasonProjectionWeek` (frozen dataclass) | Week label/date, exact scenario count and per-team ranges when within the scenario limit. |
+| 50 | `_game_date(game)` | Parses a scheduled game's date. |
+| 54 | `_is_overtime(value)` | Recognizes overtime markers in completed games. |
+| 58 | `_remaining_games(df, scheduled_games)` | Deduplicates future games and removes games already present in the results. |
+| 72 | `_next_week(games, played)` | Selects the next scheduled Monday-Sunday week and its Sunday projection date. |
+| 92 | `get_upcoming_games(df, scheduled_games, next_week_only=False)` | Returns unique unplayed games from the current date onward, optionally limited to the next game week. |
+| 106 | `compute_looking_ahead(df, scheduled_games, current_rankings, extra_teams=())` | Computes future-opponent SOSF, season SOSP, and exact outcome-enumerated rating/SOS/rank ranges using the shared ranking engine and tie-break key. |
+| 185 | `compute_end_of_season_projections(df, scheduled_games, current_rankings, extra_teams=())` | Exhaustively projects cumulative rating, SOS and rank ranges through each scheduled week; marks checkpoints over the exact scenario limit unavailable. |
+| 285 | `build_future_game_logs(df, scheduled_games, teams)` | Builds per-team scheduled log rows with known date/opponent/home-away and placeholders for unknown results. |
 
 ## `images.py` (14 lines) - shared image helpers
 
@@ -214,36 +223,40 @@ Re-exports `main` from `app` (`__all__ = ["main"]`).
 | --- | --- | --- |
 | 8 | `image_data_uri(path)` | Encodes a supported PNG, JPEG or SVG as a self-contained data URI for generated pages. |
 
-## `reporting.py` (301 lines) - HTML report generation
+## `reporting.py` (491 lines) - HTML report generation
 
 | Line | Item | Description |
 | --- | --- | --- |
-| 26 | `TEMPLATE_DIR` | Path to `templates/`. |
-| 27 | `TEAM_REPORTS_FILE` | `"mhc_team_reports.html"`. |
-| 28 | `LOOKING_AHEAD_FILE` | `"mhc_look_ahead_report.html"`. |
-| 32 | `safe_http_url(url)` | URL if http(s), else `""`. |
-| 37 | `link_html(text, url)` | Escaped text, as a new-tab link when the URL is safe. |
-| 46 | `league_name(roster)` | `"MHC <division>"` or `"MHC"`. |
-| 51 | `team_anchor(name)` | `"team-<Name-With-Dashes>"` section id. |
-| 56 | `team_cell_html(name)` | Link cell to the team's section in the team reports. |
-| 61 | `_team_logo_data(names, roster)` | Configured team logos as data URIs keyed by canonical name. |
-| 72 | `plot_line_colors(teams, roster)` | Team -> first hex color for chart line colors. |
-| 84 | `_with_html_cells(record)` | Record dict plus `team_html` and `last_game_html`. |
-| 92 | `week_option_label(week, week_end)` | `"Week 03 - Oct 25, 2026"`. |
-| 97 | `generate_html_report(date_str, details, teams, weekly_records, output_path, df, roster=None)` | Renders the rankings report and supplies configured logos for the rankings table. |
-| 175 | `generate_team_reports(date_str, rankings, team_logs, output_path, roster=None, looking_ahead=None, future_logs=None)` | Renders team navigation and headings with configured logos, actual and future game rows, stats, and charts. |
-| 242 | `generate_looking_ahead_report(date_str, rankings, weekly_records, teams, looking_ahead, output_path, roster=None)` | Renders current standings and schedule-derived next-week ranges before the three weekly rating, rank, and SOS charts with shaded outlook bands. |
-| 297 | `_format_range(bounds, precision=4)` | Formats optional numeric range bounds or returns `-`. |
+| 31 | `TEMPLATE_DIR` | Path to `templates/`. |
+| 32 | `TEAM_REPORTS_FILE` | `"mhc_team_reports.html"`. |
+| 33 | `LOOKING_AHEAD_FILE` | `"mhc_look_ahead_report.html"`. |
+| 34 | `END_OF_SEASON_LOOK_AHEAD_FILE` | `"mhc_end_of_season_look_ahead_report.html"`; not linked from other pages. |
+| 38 | `safe_http_url(url)` | URL if http(s), else `""`. |
+| 43 | `link_html(text, url)` | Escaped text, as a new-tab link when the URL is safe. |
+| 52 | `league_name(roster)` | `"MHC <division>"` or `"MHC"`. |
+| 57 | `team_anchor(name)` | `"team-<Name-With-Dashes>"` section id. |
+| 62 | `team_cell_html(name)` | Link cell to the team's section in the team reports. |
+| 67 | `_team_logo_data(names, roster)` | Configured team logos as data URIs keyed by canonical name. |
+| 78 | `plot_line_colors(teams, roster)` | Team -> first hex color for chart line color. |
+| 90 | `_with_html_cells(record)` | Record dict plus `team_html` and `last_game_html` cells. |
+| 98 | `_scheduled_game_rows(games, roster)` | Formats upcoming games with visitor/home abbreviations, logos, locations and safe GameSheet links. |
+| 116 | `_end_of_season_matrix(details, teams, rankings, upcoming_games, roster)` | Adds remaining schedule counts to the played-game matrix, ordered by current rank. |
+| 164 | `week_option_label(week, week_end)` | `"Week 03 - Oct 25, 2026"`. |
+| 169 | `generate_html_report(date_str, details, teams, weekly_records, output_path, df, roster=None)` | Renders the rankings report and a game matrix ordered by the final displayed week’s ranks. |
+| 254 | `generate_team_reports(date_str, rankings, team_logs, output_path, roster=None, looking_ahead=None, future_logs=None)` | Renders team navigation and headings with configured logos, actual and future game rows, stats, and charts. |
+| 321 | `generate_looking_ahead_report(date_str, rankings, weekly_records, teams, looking_ahead, output_path, roster=None, upcoming_games=())` | Renders current standings, next-week projections and a four-column schedule table. |
+| 378 | `generate_end_of_season_look_ahead_report(date_str, rankings, weekly_records, teams, details, projection_weeks, upcoming_games, output_path, roster=None)` | Writes an unlinked final-projection report with weekly charts, a four-column schedule table, and a future-game matrix. |
+| 487 | `_format_range(bounds, precision=4)` | Formats optional numeric range bounds or returns `-`. |
 
-## `plotting.py` (300 lines) - Plotly charts (return HTML div strings)
+## `plotting.py` (364 lines) - Plotly charts (return HTML div strings)
 
 | Line | Item | Description |
 | --- | --- | --- |
 | 10-14 | Constants | `PLOT_HEIGHT`, `FONT_FAMILY`, `LEGEND_MARGIN_MAX`, `TEAM_CHART_CONFIG`. |
 | 16-22 | `_DASHES`, `_MARKERS`, `_FALLBACK_COLORS` | Style cycles so similar-colored teams stay distinct. |
-| 30 | `get_plotly_html(weekly_records, teams, title, ylabel, metric="rating", colors=None, include_plotlyjs=True, abbreviations=None, outlooks=None)` | Multi-team weekly line chart for `rating`, `rank` (inverted axis) or `sos`; optional per-team look-ahead ranges are shaded between the last actual point and the next-week category. Legend ordered by the final week's ranking (pinned to `traceorder="normal"` so range fills do not reverse it); dropdown filters each team and its range together. |
-| 227 | `get_team_gd_plot_html(team_logs, team_name)` | Per-game goal-differential bar chart (green/red/grey). |
-| 261 | `get_team_rating_sos_plot_html(team_logs, team_name)` | Actual rating/SOS history on a fixed 0-1 scale; no projected ranges. |
+| 30 | `get_plotly_html(weekly_records, teams, title, ylabel, metric="rating", colors=None, include_plotlyjs=True, abbreviations=None, outlooks=None, weekly_outlooks=None, weekly_projection_labels=())` | Multi-team weekly line chart for rating, rank or SOS, with a shaded single- or multi-week projection range; legend is rank-ordered and dropdowns filter each team and its ranges together. |
+| 291 | `get_team_gd_plot_html(team_logs, team_name)` | Per-game goal-differential bar chart (green/red/grey). |
+| 325 | `get_team_rating_sos_plot_html(team_logs, team_name)` | Actual rating/SOS history on a fixed 0-1 scale; no projected ranges. |
 
 ## `io.py` (93 lines) - TSV read/write
 
@@ -274,11 +287,12 @@ Re-exports `main` from `app` (`__all__ = ["main"]`).
 
 | File | Lines | Used by | Content |
 | --- | --- | --- | --- |
+| `end_of_season_look_ahead.html` | 465 | `reporting.generate_end_of_season_look_ahead_report` | Standalone, unlinked report with a final-projection table, four-column upcoming-game table with logos, three projection charts, and a purple-highlighted future-game matrix. |
 | `report.html` | 983 | `reporting.generate_html_report` | Rankings page: week selector, rankings table with team logos, charts, matrix, games, explanation of Colley, and links to the Look Ahead and team reports. |
 | `team_reports.html` | 634 | `reporting.generate_team_reports` | Team reports page linking to the rankings and Look Ahead reports, with team logos in navigation and section headings, game rows, stats, and charts. |
-| `looking_ahead.html` | 316 | `reporting.generate_looking_ahead_report` | Look Ahead report: sortable current standings with GP, next-week rating/rank ranges, grouped SOS columns, and three shaded weekly charts. |
+| `looking_ahead.html` | 379 | `reporting.generate_looking_ahead_report` | Look Ahead report: sortable current standings, next-week ranges, a four-column upcoming-game table with logos, and three shaded weekly charts. |
 | `index.html` | 86 | `weekly.write_index_page` | Landing page linking the rankings, Look Ahead and team reports (`title`, `latest_date`, `game_count`). |
-| `playoffs.html` | 1058 | `playoffs.main` | Top-down 11-team bracket based on current rankings, with the 2027 schedule/rules, seed table, links to ranking pages and team-report sections, and embedded logos. |
+| `playoffs.html` | 1074 | `playoffs.main` | Top-down 11-team bracket based on current rankings, with the 2027 schedule/rules, seed table, links to ranking pages and team-report sections, and embedded logos. |
 | `doc.html` | 298 | `mkdoc.convert_markdown_to_html` | Document page with TOC sidebar and MathJax (`title`, `toc`, `html_content`). |
 
 ## Outside `src/`

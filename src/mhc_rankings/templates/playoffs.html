@@ -5,7 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0f204b">
-    <title>MHC {% if division %}{{ division }} {% endif %}Playoff Bracket{% if season %} | {{ season }}{% endif %}</title>
+    <title>MHC {% if division %}{{ division }} {% endif %}Playoff Bracket{% if season %} | {{ season }}{% endif %}
+    </title>
     <style>
         :root {
             --primary-color: #0f204b;
@@ -60,8 +61,11 @@
         h1 {
             margin: 0;
             font-size: 2rem;
+            /* font-family: 'Roboto', 'Palatino Linotype', Cambria, Georgia, serif; */
             letter-spacing: 2px;
-            text-transform: uppercase;
+            /* text-transform: uppercase; */
+            font-weight: normal;
+            font-style: italic;
         }
 
         .container {
@@ -92,6 +96,15 @@
             font-weight: 800;
             letter-spacing: 0.14em;
             text-transform: uppercase;
+        }
+
+        .header-divider {
+            width: 18rem;
+            height: 1px;
+            margin: 0.6rem auto;
+            border: 0;
+            border-radius: 999px;
+            background: var(--accent-color);
         }
 
         h2,
@@ -770,12 +783,13 @@
     {% endmacro %}
 
     <header>
-        <h1>MHC Rankings</h1>
-        <p class="eyebrow">{% if division %}{{ division }}{% if season %} · {% endif %}{% endif %}{% if season %}{{ season }} {% endif %}season</p>
+        <h1>MHC {% if division %}{{ division }}{% endif %} Playoffs · {% if season %}{{
+            season }} {% endif %}</h1>
+        <!-- <p class="eyebrow">{% if season %} · {% endif %}season</p> -->
+        <hr class="header-divider">
         <nav class="site-nav" aria-label="MHC pages">
-            <a href="mhc_rankings_report.html">Rankings</a>
-            <a href="mhc_look_ahead_report.html">Look Ahead</a>
-            <a href="mhc_team_reports.html">Team reports</a>
+            <a href="mhc_look_ahead_report.html" style="color: var(--white);text-decoration: underline;">Rankings</a> |
+            <a href="mhc_rankings_reports.html" style="color: var(--white);text-decoration: underline;">Team Reports</a>
         </nav>
     </header>
 
@@ -921,18 +935,19 @@
                 <section class="round opening-round" aria-labelledby="opening-round">
                     <div class="round-heading">
                         <div class="round-heading-copy">
-                            <h3 id="opening-round">Opening round</h3>
+                            <h3 id="opening-round">Round 1</h3>
                             <span class="round-date"><span class="round-separator" aria-hidden="true">—</span>
                                 <time datetime="2027-01-29">January 29, 2027</time></span>
                         </div>
                     </div>
                     <div class="round-grid">
                         {% for game in opening_games %}
-                        <article class="match" aria-label="Opening game {{ game.number }}: seed {{ game.team_a.rank }} versus seed {{ game.team_b.rank }}">
-                            <div class="match-label"><span>Game {{ game.number }}</span><span>Play-in</span></div>
+                        <article class="match"
+                            aria-label="Opening game {{ game.number }}: seed {{ game.team_a.rank }} versus seed {{ game.team_b.rank }}">
+                            <div class="match-label"><span>Game {{ game.number }}</span><span></span></div>
                             {{ team_row(game.team_a) }}
                             {{ team_row(game.team_b) }}
-                            <div class="match-footer">Winner advances to reseeded quarterfinals</div>
+                            <div class="match-footer">Winner advances to quarterfinals</div>
                         </article>
                         {% endfor %}
                     </div>
@@ -950,13 +965,13 @@
                         {% for game in quarterfinals %}
                         <article class="match"
                             aria-label="Quarterfinal {{ game.number }} after reseeding: seed {{ game.team_a.rank }} versus {% if game.team_b %}seed {{ game.team_b.rank }}{% else %}{{ game.opponent }}{% endif %}">
-                            <div class="match-label"><span>Quarterfinal {{ game.number }}</span><span
-                                    class="bye-tag">Re-seeded</span></div>
+                            <div class="match-label"><span>Quarterfinal {{ game.number }}</span><span></span></div>
                             {{ team_row(game.team_a) }}
                             {% if game.team_b %}
                             {{ team_row(game.team_b) }}
                             {% else %}
-                            <div class="team-row winner-slot"><span class="seed">TBD</span><span>{{ game.opponent }}</span></div>
+                            <div class="team-row winner-slot"><span class="seed">TBD</span><span>{{ game.opponent
+                                    }}</span></div>
                             {% endif %}
                         </article>
                         {% endfor %}
@@ -975,17 +990,17 @@
                         <article class="match semifinal-top"
                             aria-label="Semifinal 1 after reseeding: highest versus lowest remaining seed">
                             <div class="match-label"><span>Semifinal 1</span><span>Final four</span></div>
-                            <div class="team-row winner-slot"><span class="seed">1st</span><span>Highest-ranked QF
+                            <div class="team-row winner-slot"><span class="seed">1st</span><span>1st-ranked QF
                                     winner</span></div>
-                            <div class="team-row winner-slot"><span class="seed">4th</span><span>Lowest-ranked QF
+                            <div class="team-row winner-slot"><span class="seed">4th</span><span>4th-ranked QF
                                     winner</span></div>
                         </article>
                         <article class="match semifinal-bottom"
                             aria-label="Semifinal 2 after reseeding: second-highest versus second-lowest remaining seed">
                             <div class="match-label"><span>Semifinal 2</span><span>Final four</span></div>
-                            <div class="team-row winner-slot"><span class="seed">2nd</span><span>2nd-highest-ranked QF
+                            <div class="team-row winner-slot"><span class="seed">2nd</span><span>2nd-ranked QF
                                     winner</span></div>
-                            <div class="team-row winner-slot"><span class="seed">3rd</span><span>2nd-lowest-ranked QF
+                            <div class="team-row winner-slot"><span class="seed">3rd</span><span>3rd-ranked QF
                                     winner</span></div>
                         </article>
                     </div>
@@ -1006,7 +1021,8 @@
                                     Semifinal 1</span></div>
                             <div class="team-row placeholder-team"><span class="seed">SF2</span><span>Winner of
                                     Semifinal 2</span></div>
-                            <div class="match-footer">Winner is the {% if season %}{{ season }} {% endif %}MHC{% if division %} {{ division }}{% endif %} champion</div>
+                            <div class="match-footer">Winner is the {% if season %}{{ season }} {% endif %}MHC{% if
+                                division %} {{ division }}{% endif %} champion</div>
                         </article>
                         <div class="champion-card slot-4" aria-label="Champion will be determined">
                             <span class="trophy" aria-hidden="true">🏆</span>
@@ -1041,8 +1057,8 @@
                         {% for team in teams %}
                         <tr>
                             <td class="standing-seed">{{ team.rank }}</td>
-                            <td class="standing-team">{{ team.name }}{% if team.rank <= 5 %} <span
-                                    class="bye-note">Bye</span>{% endif %}</td>
+                            <td class="standing-team">{{ team.name }}{% if team.rank <= 5 %} <span class="bye-note">
+                                    Bye</span>{% endif %}</td>
                             <td>{{ team.gp }}</td>
                             <td>{{ team.record }}</td>
                             <td class="rating">{{ team.rating }}</td>

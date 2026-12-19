@@ -35,6 +35,15 @@ def test_cli_writes_reports_and_uses_abbreviations(tmp_path: Path) -> None:
     assert "@ TA W 4-0" in report  # Team C's last game, with the opponent abbreviated
     assert (out / "mhc_team_reports.html").exists()
     assert (out / "mhc_look_ahead_report.html").exists()
+    end_of_season_report = out / "mhc_end_of_season_look_ahead_report.html"
+    assert end_of_season_report.exists()
+    existing_reports = [
+        report,
+        (out / "mhc_team_reports.html").read_text(encoding="utf-8"),
+        (out / "mhc_look_ahead_report.html").read_text(encoding="utf-8"),
+    ]
+    for existing_report in existing_reports:
+        assert end_of_season_report.name not in existing_report
     assert 'href="mhc_look_ahead_report.html"' in report
 
 
@@ -76,7 +85,7 @@ def test_cli_report_lists_things_to_look_out_for_after_the_plain_explanation(tmp
     assert "their rating can change even if they don't play a game" in report
 
 def test_cli_game_matrix_uses_abbreviations_and_game_counts(tmp_path: Path) -> None:
-    """The Game Matrix replaces Colley Details, labels rows and columns with abbreviations and counts meetings."""
+    """The Game Matrix uses rank order, abbreviations, and positive game counts."""
     games = tmp_path / "games.tsv"
     games.write_text(GAMES, encoding="utf-8")
     (tmp_path / "teams.toml").write_text(TEAMS, encoding="utf-8")
@@ -91,6 +100,11 @@ def test_cli_game_matrix_uses_abbreviations_and_game_counts(tmp_path: Path) -> N
     assert '<th scope="col" title="Team B">TB</th>' in report
     assert '<td class="g1" title="Team A vs Team B">1</td>' in report  # one meeting, shown as a positive count
     assert '<td class="self">' in report
+    matrix = report.split('<table class="matrix-table"', 1)[1].split("</table>", 1)[0]
+    assert matrix.index('scope="row" title="Team C"') < matrix.index('scope="row" title="Team A"')
+    assert matrix.index('scope="row" title="Team A"') < matrix.index('scope="row" title="Team B"')
+    assert matrix.index('scope="col" title="Team C"') < matrix.index('scope="col" title="Team A"')
+    assert matrix.index('scope="col" title="Team A"') < matrix.index('scope="col" title="Team B"')
 
 
 def test_cli_game_matrix_falls_back_to_full_names_without_roster(tmp_path: Path) -> None:

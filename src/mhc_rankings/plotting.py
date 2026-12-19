@@ -1,6 +1,6 @@
 """Interactive Plotly charts for the rankings page and the team reports."""
 
-from typing import Any, Dict, List, Mapping
+from typing import Any, Dict, List, Mapping, Sequence
 
 import plotly.graph_objects as go
 
@@ -37,9 +37,11 @@ def get_plotly_html(
     include_plotlyjs: bool = True,
     abbreviations: Mapping[str, str] | None = None,
     outlooks: Mapping[str, TeamLookingAhead] | None = None,
+    weekly_outlooks: Mapping[str, Mapping[str, tuple[float, float]]] | None = None,
+    weekly_projection_labels: Sequence[str] = (),
 ) -> str:
     """
-    Return an interactive line chart of `metric` for every team, one point per week, as an HTML div.
+    Return an interactive line chart of `metric` for every team, with optional projection bands, as an HTML div.
 
     `colors` maps team name to line color; teams without one get a palette color. Lines also differ
     in dash and marker so teams with similar colors stay distinguishable. The Plotly script is
@@ -47,6 +49,8 @@ def get_plotly_html(
     `abbreviations` maps team name to the short name shown in the legend (hovering still shows the full
     name), which lets the legend take less room. The legend lists the leading team first: the highest
     rating, or rank 1 for the "rank" metric.
+    `outlooks` draws a single next-week band. `weekly_outlooks` maps each team to ranges keyed by
+    `weekly_projection_labels`, allowing a band at every available future checkpoint.
     """
     sorted_weeks = sorted(weekly_records.keys())
     if not sorted_weeks:
@@ -60,8 +64,13 @@ def get_plotly_html(
         for team, outlook in (outlooks or {}).items()
         if range_attribute is not None and outlook.projection_date and getattr(outlook, range_attribute) is not None
     }
+    weekly_forecast_bounds = {
+        team: {label: bounds[label] for label in weekly_projection_labels if label in bounds}
+        for team, bounds in (weekly_outlooks or {}).items()
+    }
     all_vals = [getattr(rec, metric) for week_data in weekly_records.values() for rec in week_data]
     all_vals.extend(value for bounds in forecast_bounds.values() for value in bounds)
+    all_vals.extend(value for bounds in weekly_forecast_bounds.values() for pair in bounds.values() for value in pair)
     min_y = min(all_vals) if all_vals else 0
     max_y = max(all_vals) if all_vals else 1
     y_padding = (max_y - min_y) * 0.05 if max_y > min_y else 0.1
@@ -88,7 +97,62 @@ def get_plotly_html(
         if range_attribute is not None and outlook.projection_date and getattr(outlook, range_attribute) is not None
     }
     projected_label = None
-    if projection_dates and final_week in weekly_records:
+    forecast_labels = [
+        label for label in weekly_projection_labels
+        if any(label in bounds for bounds in weekly_forecast_bounds.values())
+    ]
+    has_weekly_forecast = bool(forecast_labels and final_week in weekly_records)
+    if has_weekly_forecast:
+        final_values = {rec.team: getattr(rec, metric) for rec in weekly_records[final_week]}
+        trace_teams = []
+        for team in sorted_teams:
+            bounds_by_week = weekly_forecast_bounds.get(team, {})
+            team_forecasts = [(label, bounds_by_week[label]) for label in forecast_labels if label in bounds_by_week]
+            baseline = final_values.get(team)
+            if not team_forecasts or baseline is None:
+                continue
+            color = colors.get(team, _FALLBACK_COLORS[alphabetical_teams.index(team) % len(_FALLBACK_COLORS)])
+            if (
+                len(color) != 7
+                or not color.startswith("#")
+                or any(character not in "0123456789abcdefABCDEF" for character in color[1:])
+            ):
+                color = _FALLBACK_COLORS[alphabetical_teams.index(team) % len(_FALLBACK_COLORS)]
+            red, green, blue = (int(color[index:index + 2], 16) for index in (1, 3, 5))
+            fill_color = f"rgba({red},{green},{blue},0.22)"
+            x_range = [final_week] + [label for label, _ in team_forecasts]
+            high_values = [baseline] + [bounds[1] for _, bounds in team_forecasts]
+            low_values = [baseline] + [bounds[0] for _, bounds in team_forecasts]
+            customdata = [[baseline, baseline]] + [[bounds[0], bounds[1]] for _, bounds in team_forecasts]
+            range_format = ".0f" if metric == "rank" else ".4f"
+            fig.add_trace(go.Scatter(
+                x=x_range,
+                y=high_values,
+                mode="lines",
+                line=dict(color=color, width=1),
+                hoverinfo="skip",
+                showlegend=False,
+                legendgroup=team,
+            ))
+            trace_teams.append(team)
+            fig.add_trace(go.Scatter(
+                x=x_range,
+                y=low_values,
+                customdata=customdata,
+                mode="lines+markers",
+                line=dict(color=color, width=1),
+                marker=dict(color=color, size=5),
+                fill="tonexty",
+                fillcolor=fill_color,
+                hovertemplate=(
+                    f"{labels[team]}: %{{x}}<br>Range %{{customdata[0]:{range_format}}}"
+                    f" - %{{customdata[1]:{range_format}}}<extra></extra>"
+                ),
+                showlegend=False,
+                legendgroup=team,
+            ))
+            trace_teams.append(team)
+    elif projection_dates and final_week in weekly_records:
         projected_label = f"Next Week ({sorted(projection_dates)[0]})"
         final_values = {rec.team: getattr(rec, metric) for rec in weekly_records[final_week]}
         trace_teams = []
@@ -199,7 +263,7 @@ def get_plotly_html(
         xaxis=dict(
             type="category",
             categoryorder="array",
-            categoryarray=sorted_weeks + ([projected_label] if projected_label else []),
+            categoryarray=sorted_weeks + (forecast_labels if has_weekly_forecast else ([projected_label] if projected_label else [])),
         ),  # Weeks are labels, not numbers
         margin=dict(r=min(LEGEND_MARGIN_MAX, 60 + 7 * max(map(len, labels.values()))), t=100),
         height=PLOT_HEIGHT,

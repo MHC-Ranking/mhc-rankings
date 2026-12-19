@@ -124,9 +124,9 @@ def _render_bracket(teams_file: Path, roster: Roster, ranked: list[RankedTeam]) 
         {"number": 3, "team_a": by_rank[7], "team_b": by_rank[10]},
     ]
     quarterfinals = [
-        {"number": 1, "team_a": by_rank[1], "team_b": None, "opponent": "Lowest-ranked survivor"},
-        {"number": 2, "team_a": by_rank[2], "team_b": None, "opponent": "2nd-lowest-ranked survivor"},
-        {"number": 3, "team_a": by_rank[3], "team_b": None, "opponent": "3rd-lowest-ranked survivor"},
+        {"number": 1, "team_a": by_rank[1], "team_b": None, "opponent": "3rd-ranked Round 1 Winner"},
+        {"number": 2, "team_a": by_rank[2], "team_b": None, "opponent": "2nd-ranked Round 1 Winner"},
+        {"number": 3, "team_a": by_rank[3], "team_b": None, "opponent": "Highest-ranked Round 1 Winner"},
         {"number": 4, "team_a": by_rank[4], "team_b": by_rank[5], "opponent": ""},
     ]
     if not roster.games_file:
