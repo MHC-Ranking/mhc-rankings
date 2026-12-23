@@ -20,6 +20,8 @@ dependencies = [
 mhc-rankings = "mhc_rankings:main"
 mhc-weekly = "mhc_rankings.weekly:main"
 mhc-playoffs = "mhc_rankings.playoffs:main"
+mhc-season-review = "mhc_rankings.season_review:main"
+mhc-scheduler = "mhc_rankings.scheduler:main"
 mkdoc = "mhc_rankings.mkdoc:main"
 
 [build-system]

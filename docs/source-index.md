@@ -15,6 +15,8 @@ command at the bottom. Maintenance rules are in [.github/copilot-instructions.md
 | `mhc-rankings` | `mhc_rankings:main` -> `app.main` | Rank a games TSV and write reports |
 | `mhc-weekly` | `mhc_rankings.weekly:main` | Read a `teams.toml`, scrape its configured games file, rank and write the index page |
 | `mhc-playoffs` | `mhc_rankings.playoffs:main` | Read current rankings and generate a self-contained playoff page |
+| `mhc-season-review` | `mhc_rankings.season_review:main` | Read a `teams.toml` and generate a standalone schedule/SOS review page |
+| `mhc-scheduler` | `mhc_rankings.scheduler:main` | Generate weekly first- and second-half schedules with byes and home/away assignments |
 | `mkdoc` | `mhc_rankings.mkdoc:main` | Convert a Markdown file to a styled HTML page with TOC |
 | (module) | `python -m mhc_rankings.scraper SOURCE OUTPUT` | Scrape only, write a games TSV |
 
@@ -34,17 +36,27 @@ games TSV + teams.toml configuration
    -> reporting.generate_looking_ahead_report (templates/looking_ahead.html; next-week schedule and outlook charts)
    -> reporting.generate_end_of_season_look_ahead_report (templates/end_of_season_look_ahead.html; final projection table, four-column schedule, weekly charts and matrix; standalone, unlinked)
    -> reporting.generate_team_reports        (plotting.get_team_*_plot_html + templates/team_reports.html)
+   -> season_review.generate_season_review_report (templates/season_review.html; SOS plots, Week 6 matrices, and full-season schedule matrix; standalone, unlinked)
    -> console.print_rankings_table
    -> weekly.write_index_page                (templates/index.html)  [weekly only]
 
 teams.toml + rankings/rankings_output.tsv
    -> playoffs.main -> templates/playoffs.html
    -> rankings/mhc_playoffs.html (team logos embedded as data URIs)
+
+current teams.toml + previous teams.toml
+   -> scheduler first-half (prior rankings, divisions, protected groups)
+   -> six game weeks of first-half games, byes, and home/away TSV
+current games through Week 06 + first-half TSV
+   -> scheduler second-half (midseason rankings, remaining game counts)
+   -> five game weeks of second-half games, byes, and home/away TSV
 ```
 
 Module dependency summary (arrow = imports): `app` -> `io`, `console`, `rankings_math`, `reporting`, `teams`;
 `app` -> `looking_ahead`, `scraper`; `playoffs` -> `io`, `reporting`, `teams`, `templates/playoffs.html`;
 `looking_ahead` -> `rankings_math`, `scraper`, `stats`, `models`;
+`season_review` -> `io`, `looking_ahead`, `models`, `rankings_math`, `reporting`, `scraper`, `teams`, `templates/season_review.html`;
+`scheduler` -> `io`, `rankings_math`, `scheduler_rules`, `teams`;
 `weekly` -> `app`, `io`, `scraper`, `teams`; `reporting` -> `plotting`, `rankings_math`, `models`, `teams`, `looking_ahead`, `scraper`;
 `rankings_math` -> `stats`, `engines`, `models`; `stats`/`io`/`console`/`plotting` -> `models`;
 `scraper` -> `teams`; `mkdoc` is standalone.
@@ -63,6 +75,8 @@ Conventions worth knowing:
   and top-level `division`, `schedule_url`, `games_url`, and `games_file`. Paths in `games_file` and `logo` are resolved
   relative to the TOML file. It is optional for `app.main`, required for `weekly.main`; the playoffs app requires local
   logos and 11 current rankings.
+- `mhc-scheduler` reads current/previous `teams.toml` files, seeds current-only teams at the prior-ranking midpoint,
+  writes weekly home/away TSVs, and evaluates byes, game counts, protections, and home balance.
 - `TeamRecord.rank_change` = previous rank - current rank (positive = moved up).
 
 ## `__init__.py` (3 lines)
@@ -88,17 +102,75 @@ Re-exports `main` from `app` (`__all__ = ["main"]`).
 | 97 | `write_index_page(output_dir, title, latest_date, game_count)` | Renders `templates/index.html` to `index.html`; returns path. |
 | 106 | `main(argv=None) -> int` | CLI `teams.toml`, `--source`, `--output-dir`, `--title`. Reads its configured `games_file` and `games_url`, scrapes and validates; prompts before updating changed results. On acceptance backs up and writes the TSV, calls `app.main` with the explicit teams file, then writes the index. Returns 0 on success or 1 on error/decline. |
 
-## `playoffs.py` (178 lines) - playoff page generation
+## `playoffs.py` (198 lines) - playoff page generation
 
 | Line | Item | Description |
 | --- | --- | --- |
 | 18-21 | Constants | Template directory, current rankings filename, output filename, and 11-team bracket size. |
-| 25 | `RankedTeam` | Current seed with the display fields needed by the bracket and standings table, including its team-report URL. |
-| 41 | `RankedTeam.record` | Compact W-OTW-T-OTL-L record used in the seeds table. |
-| 46 | `_read_rankings(path, roster)` | Validates current rankings against the 11-team roster, creates each team's report-anchor URL, and embeds its logo. |
-| 112 | `_season_label(teams_file)` | Reads the `YYYY-YY` season suffix from the division directory. |
-| 118 | `_render_bracket(teams_file, roster, ranked)` | Builds reseeded-round placeholders and renders `templates/playoffs.html`. |
-| 151 | `main(argv=None) -> int` | CLI `teams.toml`; reads `rankings/rankings_output.tsv` and writes `rankings/mhc_playoffs.html`. |
+| 25 | `RankedTeam` | Current seed with standings, SOS, rating, report URL, and embedded logo data. |
+| 42 | `RankedTeam.record` | Compact W-OTW-T-OTL-L record used in the seeds table. |
+| 47 | `RankedTeam.points` | Calculates standings points: two per win, one per tie or overtime loss. |
+| 52 | `RankedTeam.points_pct` | Formats points earned over the maximum two points per game. |
+| 57 | `_read_rankings(path, roster)` | Validates current rankings against the 11-team roster, including SOS, then builds each display record. |
+| 132 | `_season_label(teams_file)` | Reads the `YYYY-YY` season suffix from the division directory. |
+| 138 | `_render_bracket(teams_file, roster, ranked)` | Builds reseeded-round placeholders and renders `templates/playoffs.html`. |
+| 171 | `main(argv=None) -> int` | CLI `teams.toml`; reads `rankings/rankings_output.tsv` and writes `rankings/mhc_playoffs.html`. |
+
+## `season_review.py` (266 lines) - standalone season schedule review
+
+| Line | Item | Description |
+| --- | --- | --- |
+| 23-38 | Constants | Template/output paths, specified Game Week 6 team order, and Plotly interaction settings with pan/zoom controls disabled. |
+| 47 | `_sos_line_plot(records)` | Returns a Plotly line chart with teams ordered by SOS from lowest to highest. |
+| 72 | `_sos_rating_scatter(records)` | Returns a Plotly scatter chart of SOS against current rating. |
+| 94 | `_game_matrix_table(table_id, title, note, ordered_teams, played_games, upcoming_games, abbreviations)` | Builds a matrix of played and scheduled game counts, including scheduled-game cell state. |
+| 146 | `generate_season_review_report(df, roster, scheduled_games, output_path)` | Generates two Plotly charts and three matrices: Week 6 in specified and rank order, plus the full schedule in current-rank order. Requires the configured 11-team roster and completed results through Week 6. |
+| 219 | `main(argv=None) -> int` | CLI `teams.toml` and optional `--output-dir`; loads configured games and schedule, then writes `rankings/mhc_season_review.html` by default. |
+
+## `scheduler.py` (1226 lines) - two-phase weekly scheduling
+
+| Line | Item | Description |
+| --- | --- | --- |
+| 29 | `MATCHUP_COLUMNS` | TSV fields: half, game week, home team, and away team. |
+| 33 | `Matchup` | One game-week matchup with assigned home and away teams. |
+| 41 | `Matchup.key` | Direction-independent key for the pairing. |
+| 47 | `_MatchingObjective` | Lexicographic objective for middle-team coverage, coverage balance, unique matchups, and close-ranked returns. |
+| 56 | `_MatchingObjective.key()` | Flattens the configured objective order for score comparison. |
+| 67 | `_canonicalize_games(df, roster)` | Resolves completed-game names to canonical roster names. |
+| 81 | `_rank_current_teams_from_prior_season(current_roster, previous_teams_file)` | Ranks returning teams from the previous season and inserts current-only teams at the midpoint. |
+| 111 | `_division_assignments(ranked_teams)` | Assigns the first five prior-ranked current teams to Upper and the rest to Lower. |
+| 121 | `_round_robin_rounds(teams)` | Builds round-robin weeks with rotating byes. |
+| 138 | `_orient_matchups(scheduled_pairs, home_targets)` | Uses a flow assignment to meet exact home-game targets. |
+| 208 | `_balanced_first_half_orientation(...)` | Assigns two or three home games per first-half team. |
+| 230 | `_week_six_cross_matchings(...)` | Finds protected-group-safe cross-division pairings for Week 6. |
+| 268 | `generate_first_half_matchups(ranked_teams, protected_group_size=3)` | Schedules division round robins, Week 6 crossovers, byes, and home/away sides. |
+| 304 | `_best_b_matching(...)` | Finds an exact second-half pairing set maximizing configured objectives. |
+| 467 | `_schedule_second_half_pairs(...)` | Fallback weekly matching search with bye and home-balance constraints. |
+| 654 | `_color_second_half_pairs(...)` | Assigns a pairing set to five weeks without repeat appearances. |
+| 726 | `generate_second_half_matchups(teams, first_half, midseason_rankings, protected_group_size=3)` | Enforces weekly byes, midseason protections, 10 games, and five home games per team. |
+| 830 | `read_matchups(path, teams)` | Reads and validates weekly home/away matchup TSVs. |
+| 862 | `_validate_weekly_schedule(matchups, teams, expected_weeks=None)` | Checks weekly game totals, one-game limits, and distinct byes. |
+| 897 | `write_matchups(path, matchups, half)` | Writes game-week and home/away assignments to a TSV. |
+| 911 | `_first_half_policy_checks(matchups, ranked_teams, protected_group_size)` | Counts allowed cross-division games and prior-ranking protection violations. |
+| 930 | `summarize_first_half(matchups, ranked_teams, protected_group_size)` | Reports weekly byes, crossovers, home minimums, and matchup coverage. |
+| 979 | `summarize_full_schedule(...)` | Reports weekly compliance, game/home totals, opponent coverage, and close-ranked returns. |
+| 1119 | `_load_current_games_through_break(teams_file, roster)` | Ranks the current season through the configured Game Week 6 cutoff. |
+| 1143 | `_first_half_command(args)` | CLI workflow for first-half weekly schedule generation. |
+| 1156 | `_second_half_command(args)` | CLI workflow for second-half weekly schedule generation and summary. |
+| 1193 | `main(argv=None) -> int` | `first-half` and `second-half` CLI subcommands; writes weekly home/away TSVs. |
+
+## `scheduler_rules.py` (65 lines) - scheduling policy source of truth
+
+| Line | Item | Description |
+| --- | --- | --- |
+| 9 | `SchedulingRules` | Central rule values: upper division size, allowed protected-group sizes, 10-game target, per-half/season pair caps, rank-gap preference, and break week. |
+| 22 | `RULES` | Default MHC scheduling policy (`5` upper teams, protected group size `3`, 10 games/team, Week 6 break). |
+| 24 | `OPTIMIZATION_PRIORITIES` | Lexicographic soft-goal order shared by the solver. |
+| 33 | `validate_protected_group_size(size, team_count)` | Validates the configured top/bottom group size. |
+| 42 | `protected_groups(ranked_teams, size)` | Returns top and bottom groups from a rank-ordered team list. |
+| 51 | `is_protected_pair(team_a, team_b, top, bottom)` | Tests the top-versus-bottom restriction. |
+| 56 | `pair_key(team_a, team_b)` | Returns a stable, unordered matchup key. |
+| 63 | `unique_pairs(teams)` | Returns all unordered pairs once. |
 
 ## `scraper.py` (270 lines) - GameSheet scraping
 
@@ -291,18 +363,20 @@ Re-exports `main` from `app` (`__all__ = ["main"]`).
 | `report.html` | 983 | `reporting.generate_html_report` | Rankings page: week selector, rankings table with team logos, charts, matrix, games, explanation of Colley, and links to the Look Ahead and team reports. |
 | `team_reports.html` | 634 | `reporting.generate_team_reports` | Team reports page linking to the rankings and Look Ahead reports, with team logos in navigation and section headings, game rows, stats, and charts. |
 | `looking_ahead.html` | 379 | `reporting.generate_looking_ahead_report` | Look Ahead report: sortable current standings, next-week ranges, a four-column upcoming-game table with logos, and three shaded weekly charts. |
+| `season_review.html` | 221 | `season_review.generate_season_review_report` | Standalone, unlinked season review with non-interactive Plotly SOS charts and three game matrices; upcoming games are highlighted purple in the full-season matrix. |
 | `index.html` | 86 | `weekly.write_index_page` | Landing page linking the rankings, Look Ahead and team reports (`title`, `latest_date`, `game_count`). |
-| `playoffs.html` | 1074 | `playoffs.main` | Top-down 11-team bracket based on current rankings, with the 2027 schedule/rules, seed table, links to ranking pages and team-report sections, and embedded logos. |
+| `playoffs.html` | 1094 | `playoffs.main` | Top-down 11-team bracket with playoff schedule/rules, MSHL tie-breakers, current seeds with SOS/points/points percentage, and embedded logos. |
 | `doc.html` | 298 | `mkdoc.convert_markdown_to_html` | Document page with TOC sidebar and MathJax (`title`, `toc`, `html_content`). |
 
 ## Outside `src/`
 
 | Path | Description |
 | --- | --- |
-| `tests/test_<module>.py` | One pytest file per module (`app`, `engines`, `io`, `looking_ahead`, `mkdoc`, `playoffs`, `plotting`, `rankings_math`, `reporting`, `scraper`, `stats`, `teams`, `weekly`); `tests/fixtures/games_page.html` is a saved GameSheet page. |
+| `tests/test_<module>.py` | One pytest file per module (`app`, `engines`, `io`, `looking_ahead`, `mkdoc`, `playoffs`, `plotting`, `rankings_math`, `reporting`, `scheduler`, `scraper`, `season_review`, `stats`, `teams`, `weekly`); `tests/fixtures/games_page.html` is a saved GameSheet page. |
 | `generate_all.sh` | Reruns `mhc-rankings` (via `uv run`) for each division's games TSV. |
 | `colley_matrix.py` | Legacy standalone script (uses matplotlib, not a project dependency); not part of the package. |
 | `docs/algorithms.md` -> `docs/algorithms.html` | Algorithm write-up, built with `mkdoc`. |
+| `docs/scheduling.md` | Scheduling rules, two-phase workflow, objectives, CLI usage, and success-summary definitions. |
 | `mhc-results/<division><season>/` | Games TSV, `teams.toml`, and generated `rankings/` output. |
 
 ## Refreshing line numbers

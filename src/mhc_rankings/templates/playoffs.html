@@ -836,6 +836,20 @@
                             <li>State seed 4: lower initial seed of the losing semifinalists</li>
                         </ol>
                     </section>
+                    <section class="rules-block" aria-labelledby="mshl-tiebreak-rules">
+                        <h3 id="mshl-tiebreak-rules">Tie-breaking Rules (MSHL Playing Rules Section N.2)</h3>
+                        <ol type="a">
+                            <li>Total number of wins.</li>
+                            <li>Points awarded in a head-to-head competition.</li>
+                            <li>Subtracting goals scored against from goals scored in head-to-head games. The teams’
+                                positions shall be in order of the greatest surplus. The greatest differential for a
+                                single game is 10 goals (plus or minus).</li>
+                            <li>Least penalty minutes in head-to-head competition followed by least penalties per game
+                                during the regular season.</li>
+                        </ol>
+                        <p>If these tie-breaking techniques do not resolve the tie, the Conference Commissioner shall
+                            resolve the matter.</p>
+                    </section>
                 </div>
                 <div class="rules-schedule">
                     <h3>Scheduled games</h3>
@@ -1050,7 +1064,10 @@
                             <th scope="col">Team</th>
                             <th scope="col">GP</th>
                             <th scope="col">W-OTW-T-OTL-L</th>
+                            <th scope="col">Strength of Schedule</th>
                             <th scope="col">Rating</th>
+                            <th scope="col">Points</th>
+                            <th scope="col">Points %</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -1061,7 +1078,10 @@
                                     Bye</span>{% endif %}</td>
                             <td>{{ team.gp }}</td>
                             <td>{{ team.record }}</td>
+                            <td>{{ team.sos }}</td>
                             <td class="rating">{{ team.rating }}</td>
+                            <td>{{ team.points }}</td>
+                            <td>{{ team.points_pct }}</td>
                         </tr>
                         {% endfor %}
                     </tbody>

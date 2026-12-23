@@ -30,6 +30,7 @@ class RankedTeam:
     report_url: str
     logo_data: str
     rating: str
+    sos: str
     gp: int
     wins: int
     overtime_wins: int
@@ -42,10 +43,20 @@ class RankedTeam:
         """Return the compact W-OTW-T-OTL-L record used in the seeds table."""
         return f"{self.wins}-{self.overtime_wins}-{self.ties}-{self.overtime_losses}-{self.losses}"
 
+    @property
+    def points(self) -> int:
+        """Return standings points using two for a win and one for a tie or overtime loss."""
+        return 2 * (self.wins + self.overtime_wins) + self.ties + self.overtime_losses
+
+    @property
+    def points_pct(self) -> str:
+        """Return standings points as a fraction of the maximum two points per game."""
+        return f"{self.points / (2 * self.gp):.3f}" if self.gp else "0.000"
+
 
 def _read_rankings(path: Path, roster: Roster) -> list[RankedTeam]:
     """Read and validate the current 11-team rankings TSV."""
-    required = ("Rank", "Team", "Rating", "GP", "W", "OTW", "T", "OTL", "L")
+    required = ("Rank", "Team", "Rating", "SOS", "GP", "W", "OTW", "T", "OTL", "L")
     with path.open(encoding="utf-8", newline="") as file:
         reader = csv.DictReader(file, delimiter="\t")
         if reader.fieldnames is None or any(column not in reader.fieldnames for column in required):
@@ -73,6 +84,7 @@ def _read_rankings(path: Path, roster: Roster) -> list[RankedTeam]:
         try:
             rank = int(row["Rank"])
             rating = float(row["Rating"])
+            sos = float(row["SOS"])
             gp = int(row["GP"])
             wins = int(row["W"])
             overtime_wins = int(row["OTW"])
@@ -81,8 +93,15 @@ def _read_rankings(path: Path, roster: Roster) -> list[RankedTeam]:
             losses = int(row["L"])
         except (TypeError, ValueError) as exc:
             raise ValueError(f"{path} contains invalid ranking data for {team.name!r}.") from exc
-        if rank < 1 or rank > TEAM_COUNT or rank in seen_ranks or not math.isfinite(rating):
-            raise ValueError(f"{path} contains an invalid rank or rating for {team.name!r}.")
+        if (
+            rank < 1
+            or rank > TEAM_COUNT
+            or rank in seen_ranks
+            or not math.isfinite(rating)
+            or not math.isfinite(sos)
+            or gp < 0
+        ):
+            raise ValueError(f"{path} contains invalid ranking data for {team.name!r}.")
 
         ranked.append(
             RankedTeam(
@@ -91,6 +110,7 @@ def _read_rankings(path: Path, roster: Roster) -> list[RankedTeam]:
                 report_url=f"{TEAM_REPORTS_FILE}#{team_anchor(team.name)}",
                 logo_data=image_data_uri(team.logo_path),
                 rating=f"{rating:.4f}",
+                sos=f"{sos:.4f}",
                 gp=gp,
                 wins=wins,
                 overtime_wins=overtime_wins,

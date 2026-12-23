@@ -1,0 +1,2256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MHC Varsity Season Review - Dec 21, 2026</title>
+    <script src="https://cdn.plot.ly/plotly-3.5.0.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #0f204b;
+            --secondary-color: #a3aaaf;
+            --accent-color: #d11241;
+            --bg-color: #f4f6f8;
+            --text-color: #333;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 2rem 0;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-color);
+        }
+
+        header a {
+            color: var(--white);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+        }
+
+        .plot-container,
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .note {
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .matrix-table {
+            width: auto;
+            margin: 0 auto;
+            border-collapse: separate;
+            border-spacing: 3px;
+            font-size: 0.85rem;
+        }
+
+        .matrix-table th,
+        .matrix-table td {
+            min-width: 2.6rem;
+            padding: 6px 8px;
+            border: none;
+            border-radius: 6px;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .matrix-table thead th,
+        .matrix-table tbody th {
+            background-color: var(--primary-color);
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .matrix-table tbody th {
+            position: sticky;
+            left: 0;
+            text-align: left;
+        }
+
+        .matrix-table td.g0 {
+            background-color: #f4f6f8;
+            color: var(--secondary-color);
+        }
+
+        .matrix-table td.g1 {
+            background-color: #dbe3f3;
+        }
+
+        .matrix-table td.g2 {
+            background-color: #a9bde6;
+        }
+
+        .matrix-table td.g3 {
+            background-color: #6f8ccf;
+            color: var(--white);
+        }
+
+        .matrix-table td.upcoming {
+            background-color: #dfc9f2;
+            color: #4a2d68;
+            font-weight: 700;
+        }
+
+        .matrix-table td.upcoming.g2 {
+            background-color: #bd96df;
+        }
+
+        .matrix-table td.upcoming.g3 {
+            background-color: #8656ac;
+            color: var(--white);
+        }
+
+        .matrix-table td.self {
+            background-image: repeating-linear-gradient(135deg, #e9ecef, #e9ecef 4px, #f4f6f8 4px, #f4f6f8 8px);
+            color: var(--secondary-color);
+        }
+
+        @media (max-width: 700px) {
+            header {
+                padding: 1.25rem 0.75rem;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+                letter-spacing: 1px;
+            }
+
+            .container {
+                margin: 1rem auto;
+                padding: 0 10px;
+            }
+
+            .section {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>MHC Varsity Season Review - Dec 21, 2026</h1>
+        <p><a href="mhc_look_ahead_report.html">Look Ahead report</a> | <a href="mhc_team_reports.html">Team reports</a></p>
+    </header>
+    <main class="container">
+        <section class="section">
+            <h2>Strength of Schedule by Team</h2>
+            <div class="plot-container"><div>                            <div id="1a8f4029-91da-4de9-b4c1-56005a5b2796" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("1a8f4029-91da-4de9-b4c1-56005a5b2796")) {                    Plotly.newPlot(                        "1a8f4029-91da-4de9-b4c1-56005a5b2796",                        [{"customdata":["Walt Whitman","Winston Churchill","Bethesda-Chevy Chase","DC Stars","Richard Montgomery","Central MOCO","Upper Montgomery","Walter Johnson","Silver Spring","Sherwood","Rockville-Magruder"],"hovertemplate":"%{customdata}\u003cbr\u003eSOS: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#0f204b","width":2},"marker":{"color":"#d11241","size":9},"mode":"lines+markers","x":["Walt Whitman","Winston Churchill","Bethesda-Chevy Chase","DC Stars","Richard Montgomery","Central MOCO","Upper Montgomery","Walter Johnson","Silver Spring","Sherwood","Rockville-Magruder"],"y":[0.40250953666822253,0.4219616379719002,0.4224427105361268,0.42387156379047347,0.44105444236531877,0.47922321372288135,0.49859175660359784,0.5488621987422914,0.5865139704714877,0.6058235023678604,0.6438062393472082],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"margin":{"l":60,"r":20,"t":60,"b":110},"title":{"text":"Strength of Schedule by Team"},"xaxis":{"title":{"text":"Teams, lowest to highest SOS"},"tickangle":-35},"yaxis":{"title":{"text":"Strength of Schedule (SOS)"},"range":[0,1]},"dragmode":false},                        {"responsive": true, "displayModeBar": false, "displaylogo": false, "scrollZoom": false, "doubleClick": false}                    )                };            </script>        </div></div>
+        </section>
+
+        <section class="section">
+            <h2>Strength of Schedule vs Rating</h2>
+            <div class="plot-container"><div>                            <div id="08a4111a-4ae0-4a4d-a836-56a3ac9e1fdb" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("08a4111a-4ae0-4a4d-a836-56a3ac9e1fdb")) {                    Plotly.newPlot(                        "08a4111a-4ae0-4a4d-a836-56a3ac9e1fdb",                        [{"customdata":["Winston Churchill","Walter Johnson","Central MOCO","Walt Whitman","Silver Spring","Bethesda-Chevy Chase","DC Stars","Sherwood","Rockville-Magruder","Richard Montgomery","Upper Montgomery"],"hovertemplate":"%{customdata}\u003cbr\u003eSOS: %{x:.4f}\u003cbr\u003eRating: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#d11241","size":11},"mode":"markers","x":[0.4219616379719002,0.5488621987422914,0.47922321372288135,0.40250953666822253,0.5865139704714877,0.4224427105361268,0.42387156379047347,0.6058235023678604,0.6438062393472082,0.44105444236531877,0.49859175660359784],"y":[0.8042693103775201,0.7723897589938331,0.7500785709783051,0.622007629334578,0.5692111763771901,0.48795416842890144,0.4528949158285692,0.3179588018942883,0.3150449914777665,0.20931727102616993,0.19887340528287828],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"margin":{"l":60,"r":20,"t":60,"b":60},"title":{"text":"Strength of Schedule vs Rating"},"xaxis":{"title":{"text":"Strength of Schedule (SOS)"},"range":[0,1]},"yaxis":{"title":{"text":"Current Rating"},"range":[0,1]},"dragmode":false},                        {"responsive": true, "displayModeBar": false, "displaylogo": false, "scrollZoom": false, "doubleClick": false}                    )                };            </script>        </div></div>
+        </section>
+
+        
+        <section class="section">
+            <h2>Game Matrix After Game Week 6 - Specified Team Order</h2>
+            <p class="note">Completed results through Game Week 6, ending Nov 22, 2026.</p>
+            <div class="table-scroll">
+                <table id="game-week-6-fixed-order" class="matrix-table" aria-label="Game Matrix After Game Week 6 - Specified Team Order">
+                    <thead>
+                        <tr>
+                            <th scope="col">Team</th>
+                            
+                            <th scope="col" title="Winston Churchill">Church</th>
+                            
+                            <th scope="col" title="Walter Johnson">WJ</th>
+                            
+                            <th scope="col" title="Sherwood">Sher</th>
+                            
+                            <th scope="col" title="Silver Spring">SS</th>
+                            
+                            <th scope="col" title="Rockville-Magruder">RAM</th>
+                            
+                            <th scope="col" title="Central MOCO">CenMOCO</th>
+                            
+                            <th scope="col" title="Walt Whitman">Whit</th>
+                            
+                            <th scope="col" title="DC Stars">DC</th>
+                            
+                            <th scope="col" title="Bethesda-Chevy Chase">BCC</th>
+                            
+                            <th scope="col" title="Richard Montgomery">RM</th>
+                            
+                            <th scope="col" title="Upper Montgomery">UML</th>
+                            
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                        <tr>
+                            <th scope="row" title="Winston Churchill">Church</th>
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Winston Churchill vs Walter Johnson: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Winston Churchill vs Sherwood: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Winston Churchill vs Silver Spring: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Winston Churchill vs Rockville-Magruder: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Winston Churchill vs Central MOCO: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Winston Churchill vs Walt Whitman: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Winston Churchill vs DC Stars: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Winston Churchill vs Bethesda-Chevy Chase: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Winston Churchill vs Richard Montgomery: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Winston Churchill vs Upper Montgomery: 1 played, 0 upcoming">1</td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="Walter Johnson">WJ</th>
+                            
+                            
+                            <td class="g1"
+                                title="Walter Johnson vs Winston Churchill: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Walter Johnson vs Sherwood: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Walter Johnson vs Silver Spring: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Walter Johnson vs Rockville-Magruder: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Walter Johnson vs Central MOCO: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Walter Johnson vs Walt Whitman: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Walter Johnson vs DC Stars: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Walter Johnson vs Bethesda-Chevy Chase: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Walter Johnson vs Richard Montgomery: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Walter Johnson vs Upper Montgomery: 0 played, 0 upcoming"></td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="Sherwood">Sher</th>
+                            
+                            
+                            <td class="g1"
+                                title="Sherwood vs Winston Churchill: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Sherwood vs Walter Johnson: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Sherwood vs Silver Spring: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Sherwood vs Rockville-Magruder: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Sherwood vs Central MOCO: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Sherwood vs Walt Whitman: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Sherwood vs DC Stars: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Sherwood vs Bethesda-Chevy Chase: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Sherwood vs Richard Montgomery: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Sherwood vs Upper Montgomery: 0 played, 0 upcoming"></td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="Silver Spring">SS</th>
+                            
+                            
+                            <td class="g1"
+                                title="Silver Spring vs Winston Churchill: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Silver Spring vs Walter Johnson: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Silver Spring vs Sherwood: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Silver Spring vs Rockville-Magruder: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Silver Spring vs Central MOCO: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Silver Spring vs Walt Whitman: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Silver Spring vs DC Stars: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Silver Spring vs Bethesda-Chevy Chase: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Silver Spring vs Richard Montgomery: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Silver Spring vs Upper Montgomery: 0 played, 0 upcoming"></td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="Rockville-Magruder">RAM</th>
+                            
+                            
+                            <td class="g1"
+                                title="Rockville-Magruder vs Winston Churchill: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Rockville-Magruder vs Walter Johnson: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Rockville-Magruder vs Sherwood: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Rockville-Magruder vs Silver Spring: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Rockville-Magruder vs Central MOCO: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Rockville-Magruder vs Walt Whitman: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Rockville-Magruder vs DC Stars: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Rockville-Magruder vs Bethesda-Chevy Chase: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Rockville-Magruder vs Richard Montgomery: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Rockville-Magruder vs Upper Montgomery: 0 played, 0 upcoming"></td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="Central MOCO">CenMOCO</th>
+                            
+                            
+                            <td class="g0"
+                                title="Central MOCO vs Winston Churchill: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Central MOCO vs Walter Johnson: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Central MOCO vs Sherwood: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Central MOCO vs Silver Spring: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Central MOCO vs Rockville-Magruder: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Central MOCO vs Walt Whitman: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Central MOCO vs DC Stars: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Central MOCO vs Bethesda-Chevy Chase: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Central MOCO vs Richard Montgomery: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Central MOCO vs Upper Montgomery: 1 played, 0 upcoming">1</td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="Walt Whitman">Whit</th>
+                            
+                            
+                            <td class="g0"
+                                title="Walt Whitman vs Winston Churchill: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Walt Whitman vs Walter Johnson: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Walt Whitman vs Sherwood: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Walt Whitman vs Silver Spring: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Walt Whitman vs Rockville-Magruder: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Walt Whitman vs Central MOCO: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Walt Whitman vs DC Stars: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Walt Whitman vs Bethesda-Chevy Chase: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Walt Whitman vs Richard Montgomery: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Walt Whitman vs Upper Montgomery: 0 played, 0 upcoming"></td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="DC Stars">DC</th>
+                            
+                            
+                            <td class="g0"
+                                title="DC Stars vs Winston Churchill: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="DC Stars vs Walter Johnson: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="DC Stars vs Sherwood: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="DC Stars vs Silver Spring: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="DC Stars vs Rockville-Magruder: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="DC Stars vs Central MOCO: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="DC Stars vs Walt Whitman: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="DC Stars vs Bethesda-Chevy Chase: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="DC Stars vs Richard Montgomery: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="DC Stars vs Upper Montgomery: 1 played, 0 upcoming">1</td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="Bethesda-Chevy Chase">BCC</th>
+                            
+                            
+                            <td class="g0"
+                                title="Bethesda-Chevy Chase vs Winston Churchill: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Bethesda-Chevy Chase vs Walter Johnson: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Bethesda-Chevy Chase vs Sherwood: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Bethesda-Chevy Chase vs Silver Spring: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Bethesda-Chevy Chase vs Rockville-Magruder: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Bethesda-Chevy Chase vs Central MOCO: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Bethesda-Chevy Chase vs Walt Whitman: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Bethesda-Chevy Chase vs DC Stars: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Bethesda-Chevy Chase vs Richard Montgomery: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Bethesda-Chevy Chase vs Upper Montgomery: 1 played, 0 upcoming">1</td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="Richard Montgomery">RM</th>
+                            
+                            
+                            <td class="g0"
+                                title="Richard Montgomery vs Winston Churchill: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Richard Montgomery vs Walter Johnson: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Richard Montgomery vs Sherwood: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Richard Montgomery vs Silver Spring: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Richard Montgomery vs Rockville-Magruder: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Richard Montgomery vs Central MOCO: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Richard Montgomery vs Walt Whitman: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Richard Montgomery vs DC Stars: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Richard Montgomery vs Bethesda-Chevy Chase: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Richard Montgomery vs Upper Montgomery: 1 played, 0 upcoming">1</td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="Upper Montgomery">UML</th>
+                            
+                            
+                            <td class="g1"
+                                title="Upper Montgomery vs Winston Churchill: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Upper Montgomery vs Walter Johnson: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Upper Montgomery vs Sherwood: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Upper Montgomery vs Silver Spring: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Upper Montgomery vs Rockville-Magruder: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Upper Montgomery vs Central MOCO: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Upper Montgomery vs Walt Whitman: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Upper Montgomery vs DC Stars: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Upper Montgomery vs Bethesda-Chevy Chase: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Upper Montgomery vs Richard Montgomery: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                        </tr>
+                        
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2>Game Matrix After Game Week 6 - Sorted by Rank</h2>
+            <p class="note">Completed results through Game Week 6, ending Nov 22, 2026.</p>
+            <div class="table-scroll">
+                <table id="game-week-6-rank-order" class="matrix-table" aria-label="Game Matrix After Game Week 6 - Sorted by Rank">
+                    <thead>
+                        <tr>
+                            <th scope="col">Team</th>
+                            
+                            <th scope="col" title="Central MOCO">CenMOCO</th>
+                            
+                            <th scope="col" title="Winston Churchill">Church</th>
+                            
+                            <th scope="col" title="Walter Johnson">WJ</th>
+                            
+                            <th scope="col" title="Silver Spring">SS</th>
+                            
+                            <th scope="col" title="Walt Whitman">Whit</th>
+                            
+                            <th scope="col" title="DC Stars">DC</th>
+                            
+                            <th scope="col" title="Bethesda-Chevy Chase">BCC</th>
+                            
+                            <th scope="col" title="Rockville-Magruder">RAM</th>
+                            
+                            <th scope="col" title="Sherwood">Sher</th>
+                            
+                            <th scope="col" title="Upper Montgomery">UML</th>
+                            
+                            <th scope="col" title="Richard Montgomery">RM</th>
+                            
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                        <tr>
+                            <th scope="row" title="Central MOCO">CenMOCO</th>
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Central MOCO vs Winston Churchill: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Central MOCO vs Walter Johnson: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Central MOCO vs Silver Spring: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Central MOCO vs Walt Whitman: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Central MOCO vs DC Stars: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Central MOCO vs Bethesda-Chevy Chase: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Central MOCO vs Rockville-Magruder: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Central MOCO vs Sherwood: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Central MOCO vs Upper Montgomery: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Central MOCO vs Richard Montgomery: 1 played, 0 upcoming">1</td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="Winston Churchill">Church</th>
+                            
+                            
+                            <td class="g0"
+                                title="Winston Churchill vs Central MOCO: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Winston Churchill vs Walter Johnson: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Winston Churchill vs Silver Spring: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Winston Churchill vs Walt Whitman: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Winston Churchill vs DC Stars: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Winston Churchill vs Bethesda-Chevy Chase: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Winston Churchill vs Rockville-Magruder: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Winston Churchill vs Sherwood: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Winston Churchill vs Upper Montgomery: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Winston Churchill vs Richard Montgomery: 0 played, 0 upcoming"></td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="Walter Johnson">WJ</th>
+                            
+                            
+                            <td class="g1"
+                                title="Walter Johnson vs Central MOCO: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Walter Johnson vs Winston Churchill: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Walter Johnson vs Silver Spring: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Walter Johnson vs Walt Whitman: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Walter Johnson vs DC Stars: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Walter Johnson vs Bethesda-Chevy Chase: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Walter Johnson vs Rockville-Magruder: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Walter Johnson vs Sherwood: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Walter Johnson vs Upper Montgomery: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Walter Johnson vs Richard Montgomery: 0 played, 0 upcoming"></td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="Silver Spring">SS</th>
+                            
+                            
+                            <td class="g0"
+                                title="Silver Spring vs Central MOCO: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Silver Spring vs Winston Churchill: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Silver Spring vs Walter Johnson: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Silver Spring vs Walt Whitman: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Silver Spring vs DC Stars: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Silver Spring vs Bethesda-Chevy Chase: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Silver Spring vs Rockville-Magruder: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Silver Spring vs Sherwood: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Silver Spring vs Upper Montgomery: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Silver Spring vs Richard Montgomery: 0 played, 0 upcoming"></td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="Walt Whitman">Whit</th>
+                            
+                            
+                            <td class="g1"
+                                title="Walt Whitman vs Central MOCO: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Walt Whitman vs Winston Churchill: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Walt Whitman vs Walter Johnson: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Walt Whitman vs Silver Spring: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Walt Whitman vs DC Stars: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Walt Whitman vs Bethesda-Chevy Chase: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Walt Whitman vs Rockville-Magruder: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Walt Whitman vs Sherwood: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Walt Whitman vs Upper Montgomery: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Walt Whitman vs Richard Montgomery: 1 played, 0 upcoming">1</td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="DC Stars">DC</th>
+                            
+                            
+                            <td class="g1"
+                                title="DC Stars vs Central MOCO: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="DC Stars vs Winston Churchill: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="DC Stars vs Walter Johnson: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="DC Stars vs Silver Spring: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="DC Stars vs Walt Whitman: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="DC Stars vs Bethesda-Chevy Chase: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="DC Stars vs Rockville-Magruder: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="DC Stars vs Sherwood: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="DC Stars vs Upper Montgomery: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="DC Stars vs Richard Montgomery: 1 played, 0 upcoming">1</td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="Bethesda-Chevy Chase">BCC</th>
+                            
+                            
+                            <td class="g1"
+                                title="Bethesda-Chevy Chase vs Central MOCO: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Bethesda-Chevy Chase vs Winston Churchill: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Bethesda-Chevy Chase vs Walter Johnson: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Bethesda-Chevy Chase vs Silver Spring: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Bethesda-Chevy Chase vs Walt Whitman: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Bethesda-Chevy Chase vs DC Stars: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Bethesda-Chevy Chase vs Rockville-Magruder: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Bethesda-Chevy Chase vs Sherwood: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Bethesda-Chevy Chase vs Upper Montgomery: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Bethesda-Chevy Chase vs Richard Montgomery: 1 played, 0 upcoming">1</td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="Rockville-Magruder">RAM</th>
+                            
+                            
+                            <td class="g0"
+                                title="Rockville-Magruder vs Central MOCO: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Rockville-Magruder vs Winston Churchill: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Rockville-Magruder vs Walter Johnson: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Rockville-Magruder vs Silver Spring: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Rockville-Magruder vs Walt Whitman: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Rockville-Magruder vs DC Stars: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Rockville-Magruder vs Bethesda-Chevy Chase: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Rockville-Magruder vs Sherwood: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Rockville-Magruder vs Upper Montgomery: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Rockville-Magruder vs Richard Montgomery: 0 played, 0 upcoming"></td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="Sherwood">Sher</th>
+                            
+                            
+                            <td class="g0"
+                                title="Sherwood vs Central MOCO: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Sherwood vs Winston Churchill: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Sherwood vs Walter Johnson: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Sherwood vs Silver Spring: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Sherwood vs Walt Whitman: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Sherwood vs DC Stars: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Sherwood vs Bethesda-Chevy Chase: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Sherwood vs Rockville-Magruder: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Sherwood vs Upper Montgomery: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Sherwood vs Richard Montgomery: 1 played, 0 upcoming">1</td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="Upper Montgomery">UML</th>
+                            
+                            
+                            <td class="g1"
+                                title="Upper Montgomery vs Central MOCO: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Upper Montgomery vs Winston Churchill: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Upper Montgomery vs Walter Johnson: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Upper Montgomery vs Silver Spring: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Upper Montgomery vs Walt Whitman: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Upper Montgomery vs DC Stars: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Upper Montgomery vs Bethesda-Chevy Chase: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Upper Montgomery vs Rockville-Magruder: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Upper Montgomery vs Sherwood: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Upper Montgomery vs Richard Montgomery: 1 played, 0 upcoming">1</td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="Richard Montgomery">RM</th>
+                            
+                            
+                            <td class="g1"
+                                title="Richard Montgomery vs Central MOCO: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Richard Montgomery vs Winston Churchill: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Richard Montgomery vs Walter Johnson: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Richard Montgomery vs Silver Spring: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Richard Montgomery vs Walt Whitman: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Richard Montgomery vs DC Stars: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Richard Montgomery vs Bethesda-Chevy Chase: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Richard Montgomery vs Rockville-Magruder: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Richard Montgomery vs Sherwood: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Richard Montgomery vs Upper Montgomery: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                        </tr>
+                        
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2>Full Season Game Matrix - Current Ranking Order</h2>
+            <p class="note">Includes completed games and 10 scheduled games not yet played. Purple cells include scheduled games.</p>
+            <div class="table-scroll">
+                <table id="full-season-current-rank" class="matrix-table" aria-label="Full Season Game Matrix - Current Ranking Order">
+                    <thead>
+                        <tr>
+                            <th scope="col">Team</th>
+                            
+                            <th scope="col" title="Winston Churchill">Church</th>
+                            
+                            <th scope="col" title="Walter Johnson">WJ</th>
+                            
+                            <th scope="col" title="Central MOCO">CenMOCO</th>
+                            
+                            <th scope="col" title="Walt Whitman">Whit</th>
+                            
+                            <th scope="col" title="Silver Spring">SS</th>
+                            
+                            <th scope="col" title="Bethesda-Chevy Chase">BCC</th>
+                            
+                            <th scope="col" title="DC Stars">DC</th>
+                            
+                            <th scope="col" title="Sherwood">Sher</th>
+                            
+                            <th scope="col" title="Rockville-Magruder">RAM</th>
+                            
+                            <th scope="col" title="Richard Montgomery">RM</th>
+                            
+                            <th scope="col" title="Upper Montgomery">UML</th>
+                            
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                        <tr>
+                            <th scope="row" title="Winston Churchill">Church</th>
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g2 upcoming"
+                                title="Winston Churchill vs Walter Johnson: 1 played, 1 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g1 upcoming"
+                                title="Winston Churchill vs Central MOCO: 0 played, 1 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Winston Churchill vs Walt Whitman: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g2"
+                                title="Winston Churchill vs Silver Spring: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Winston Churchill vs Bethesda-Chevy Chase: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Winston Churchill vs DC Stars: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g2"
+                                title="Winston Churchill vs Sherwood: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g2"
+                                title="Winston Churchill vs Rockville-Magruder: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Winston Churchill vs Richard Montgomery: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Winston Churchill vs Upper Montgomery: 1 played, 0 upcoming">1</td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="Walter Johnson">WJ</th>
+                            
+                            
+                            <td class="g2 upcoming"
+                                title="Walter Johnson vs Winston Churchill: 1 played, 1 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g2"
+                                title="Walter Johnson vs Central MOCO: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Walter Johnson vs Walt Whitman: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g2"
+                                title="Walter Johnson vs Silver Spring: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g1 upcoming"
+                                title="Walter Johnson vs Bethesda-Chevy Chase: 0 played, 1 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Walter Johnson vs DC Stars: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Walter Johnson vs Sherwood: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g2"
+                                title="Walter Johnson vs Rockville-Magruder: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Walter Johnson vs Richard Montgomery: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Walter Johnson vs Upper Montgomery: 0 played, 0 upcoming"></td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="Central MOCO">CenMOCO</th>
+                            
+                            
+                            <td class="g1 upcoming"
+                                title="Central MOCO vs Winston Churchill: 0 played, 1 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g2"
+                                title="Central MOCO vs Walter Johnson: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Central MOCO vs Walt Whitman: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1 upcoming"
+                                title="Central MOCO vs Silver Spring: 0 played, 1 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Central MOCO vs Bethesda-Chevy Chase: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Central MOCO vs DC Stars: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Central MOCO vs Sherwood: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Central MOCO vs Rockville-Magruder: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Central MOCO vs Richard Montgomery: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Central MOCO vs Upper Montgomery: 1 played, 0 upcoming">1</td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="Walt Whitman">Whit</th>
+                            
+                            
+                            <td class="g0"
+                                title="Walt Whitman vs Winston Churchill: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Walt Whitman vs Walter Johnson: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Walt Whitman vs Central MOCO: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g1 upcoming"
+                                title="Walt Whitman vs Silver Spring: 0 played, 1 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g2"
+                                title="Walt Whitman vs Bethesda-Chevy Chase: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Walt Whitman vs DC Stars: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Walt Whitman vs Sherwood: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g2 upcoming"
+                                title="Walt Whitman vs Rockville-Magruder: 1 played, 1 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Walt Whitman vs Richard Montgomery: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Walt Whitman vs Upper Montgomery: 1 played, 0 upcoming">1</td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="Silver Spring">SS</th>
+                            
+                            
+                            <td class="g2"
+                                title="Silver Spring vs Winston Churchill: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g2"
+                                title="Silver Spring vs Walter Johnson: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g1 upcoming"
+                                title="Silver Spring vs Central MOCO: 0 played, 1 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1 upcoming"
+                                title="Silver Spring vs Walt Whitman: 0 played, 1 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Silver Spring vs Bethesda-Chevy Chase: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g2"
+                                title="Silver Spring vs DC Stars: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Silver Spring vs Sherwood: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Silver Spring vs Rockville-Magruder: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Silver Spring vs Richard Montgomery: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Silver Spring vs Upper Montgomery: 0 played, 0 upcoming"></td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="Bethesda-Chevy Chase">BCC</th>
+                            
+                            
+                            <td class="g0"
+                                title="Bethesda-Chevy Chase vs Winston Churchill: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1 upcoming"
+                                title="Bethesda-Chevy Chase vs Walter Johnson: 0 played, 1 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Bethesda-Chevy Chase vs Central MOCO: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g2"
+                                title="Bethesda-Chevy Chase vs Walt Whitman: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Bethesda-Chevy Chase vs Silver Spring: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Bethesda-Chevy Chase vs DC Stars: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Bethesda-Chevy Chase vs Sherwood: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Bethesda-Chevy Chase vs Rockville-Magruder: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g2"
+                                title="Bethesda-Chevy Chase vs Richard Montgomery: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g2 upcoming"
+                                title="Bethesda-Chevy Chase vs Upper Montgomery: 1 played, 1 upcoming">2</td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="DC Stars">DC</th>
+                            
+                            
+                            <td class="g0"
+                                title="DC Stars vs Winston Churchill: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="DC Stars vs Walter Johnson: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="DC Stars vs Central MOCO: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="DC Stars vs Walt Whitman: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g2"
+                                title="DC Stars vs Silver Spring: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="DC Stars vs Bethesda-Chevy Chase: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="DC Stars vs Sherwood: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1 upcoming"
+                                title="DC Stars vs Rockville-Magruder: 0 played, 1 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g2"
+                                title="DC Stars vs Richard Montgomery: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g2"
+                                title="DC Stars vs Upper Montgomery: 2 played, 0 upcoming">2</td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="Sherwood">Sher</th>
+                            
+                            
+                            <td class="g2"
+                                title="Sherwood vs Winston Churchill: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Sherwood vs Walter Johnson: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Sherwood vs Central MOCO: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Sherwood vs Walt Whitman: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Sherwood vs Silver Spring: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Sherwood vs Bethesda-Chevy Chase: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Sherwood vs DC Stars: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Sherwood vs Rockville-Magruder: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g2 upcoming"
+                                title="Sherwood vs Richard Montgomery: 1 played, 1 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g1 upcoming"
+                                title="Sherwood vs Upper Montgomery: 0 played, 1 upcoming">1</td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="Rockville-Magruder">RAM</th>
+                            
+                            
+                            <td class="g2"
+                                title="Rockville-Magruder vs Winston Churchill: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g2"
+                                title="Rockville-Magruder vs Walter Johnson: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Rockville-Magruder vs Central MOCO: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g2 upcoming"
+                                title="Rockville-Magruder vs Walt Whitman: 1 played, 1 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Rockville-Magruder vs Silver Spring: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Rockville-Magruder vs Bethesda-Chevy Chase: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1 upcoming"
+                                title="Rockville-Magruder vs DC Stars: 0 played, 1 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Rockville-Magruder vs Sherwood: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Rockville-Magruder vs Richard Montgomery: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Rockville-Magruder vs Upper Montgomery: 0 played, 0 upcoming"></td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="Richard Montgomery">RM</th>
+                            
+                            
+                            <td class="g0"
+                                title="Richard Montgomery vs Winston Churchill: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Richard Montgomery vs Walter Johnson: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Richard Montgomery vs Central MOCO: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Richard Montgomery vs Walt Whitman: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Richard Montgomery vs Silver Spring: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g2"
+                                title="Richard Montgomery vs Bethesda-Chevy Chase: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g2"
+                                title="Richard Montgomery vs DC Stars: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g2 upcoming"
+                                title="Richard Montgomery vs Sherwood: 1 played, 1 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Richard Montgomery vs Rockville-Magruder: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g2"
+                                title="Richard Montgomery vs Upper Montgomery: 2 played, 0 upcoming">2</td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="Upper Montgomery">UML</th>
+                            
+                            
+                            <td class="g1"
+                                title="Upper Montgomery vs Winston Churchill: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Upper Montgomery vs Walter Johnson: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Upper Montgomery vs Central MOCO: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1"
+                                title="Upper Montgomery vs Walt Whitman: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Upper Montgomery vs Silver Spring: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g2 upcoming"
+                                title="Upper Montgomery vs Bethesda-Chevy Chase: 1 played, 1 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g2"
+                                title="Upper Montgomery vs DC Stars: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g1 upcoming"
+                                title="Upper Montgomery vs Sherwood: 0 played, 1 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0"
+                                title="Upper Montgomery vs Rockville-Magruder: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g2"
+                                title="Upper Montgomery vs Richard Montgomery: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                        </tr>
+                        
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+    </main>
+</body>
+
+</html>

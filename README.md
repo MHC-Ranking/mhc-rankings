@@ -58,6 +58,33 @@ uv run mhc-playoffs mhc-results/varsity2026-27/teams.toml
 
 The app reads `rankings/rankings_output.tsv` and writes `rankings/mhc_playoffs.html`. Logo paths in `teams.toml` are resolved relative to that file and embedded in the generated page.
 
+### Season Review
+
+Generate the standalone schedule review for a division:
+
+```bash
+uv run mhc-season-review mhc-results/varsity2026-27/teams.toml
+```
+
+The command reads the configured `games_file` and `schedule_url`, then writes `rankings/mhc_season_review.html` beside `teams.toml`. The page is not linked from the other reports. Use `--output-dir` to choose another output directory.
+
+### MHC Scheduler
+
+Generate weekly schedules with byes and home/away assignments for both phases:
+
+```bash
+uv run mhc-scheduler first-half \
+  mhc-results/varsity2026-27/teams.toml \
+  --previous-teams mhc-results/varsity2025-26/teams.toml
+
+uv run mhc-scheduler second-half \
+  mhc-results/varsity2026-27/teams.toml \
+  --previous-teams mhc-results/varsity2025-26/teams.toml \
+  --first-half mhc-results/varsity2026-27/mhc_schedule_first_half.tsv
+```
+
+Both phases print a criteria summary and write a TSV beside the current `teams.toml` by default. See [the scheduling rules and workflow](docs/scheduling.md) for all constraints and optimization priorities.
+
 ### Command Line Arguments
 
 - `--input` (Required): Path to the games TSV file.
