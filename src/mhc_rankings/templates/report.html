@@ -38,6 +38,23 @@
             border-bottom: 5px solid var(--accent-color);
         }
 
+        .site-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.4rem 0.8rem;
+            margin-top: 0.55rem;
+        }
+
+        .site-nav a {
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .site-nav a:hover {
+            text-decoration: underline;
+        }
+
         h1 {
             margin: 0;
             font-size: 2.5rem;
@@ -533,9 +550,7 @@
 
     <header>
         <h1>{{ league }} Rankings - {{ date }}</h1>
-
-        <p><a href="mhc_look_ahead_report.html" style="color: var(--white);">Look Ahead report</a> | <a
-                href="mhc_team_reports.html" style="color: var(--white);">Team reports</a></p>
+        {% include "site_nav.html" %}
     </header>
 
     <div class="container">

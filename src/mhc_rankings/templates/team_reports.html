@@ -90,12 +90,36 @@
         }
 
         .main-content h1 {
-            margin: 0 0 0.25rem;
-            font-size: 1.6rem;
+            margin: 0;
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
         }
 
-        .main-content>p {
-            margin: 0 0 1rem;
+        .page-header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 2rem 1rem;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-color);
+            margin: -1.25rem -20px 1.25rem;
+        }
+
+        .site-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.4rem 0.8rem;
+            margin-top: 0.55rem;
+        }
+
+        .site-nav a {
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .site-nav a:hover {
+            text-decoration: underline;
         }
 
         .team-section {
@@ -368,6 +392,10 @@
                 padding: 1rem 10px;
             }
 
+            .page-header {
+                margin: -1rem -10px 1rem;
+            }
+
             .team-section {
                 padding: 0.75rem;
                 scroll-margin-top: 3.5rem;
@@ -450,10 +478,10 @@
     </div>
 
     <div class="main-content">
-        <h1>{{ league|e }} Team Reports - {{ date }}</h1>
-
-        <p><a href="mhc_rankings_report.html">Rankings</a> | <a href="mhc_look_ahead_report.html">Look Ahead report</a>
-        </p>
+        <header class="page-header">
+            <h1>{{ league|e }} Team Reports - {{ date }}</h1>
+            {% include "site_nav.html" %}
+        </header>
 
         {% for team_data in teams_data %}
         <div id="{{ team_data.anchor|e }}" class="team-section">

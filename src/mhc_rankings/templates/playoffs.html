@@ -786,11 +786,9 @@
         <h1>MHC {% if division %}{{ division }}{% endif %} Playoffs · {% if season %}{{
             season }} {% endif %}</h1>
         <!-- <p class="eyebrow">{% if season %} · {% endif %}season</p> -->
+        <p>Rankings as of {{ latest_date }}</p>
         <hr class="header-divider">
-        <nav class="site-nav" aria-label="MHC pages">
-            <a href="mhc_look_ahead_report.html" style="color: var(--white);text-decoration: underline;">Rankings</a> |
-            <a href="mhc_rankings_reports.html" style="color: var(--white);text-decoration: underline;">Team Reports</a>
-        </nav>
+        {% include "site_nav.html" %}
     </header>
 
     <main class="container">
@@ -941,8 +939,10 @@
                 <span class="reseed-icon" aria-hidden="true">↻</span>
                 <div>
                     <strong>Teams are re-seeded after every round.</strong>
-                    <p>The five bye teams and three opening-round winners are reseeded together, so no play-in winner
-                        has a fixed quarterfinal opponent.</p>
+                    <p>Re-seeding ensures that the highest-ranked teams face the lowest-ranked teams in the next round.
+                    </p>
+                    <p> The Round 1 winners will be reseeded to determine the quarterfinal matchups.</p>
+
                 </div>
             </aside>
             <div class="bracket">

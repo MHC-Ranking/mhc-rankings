@@ -45,13 +45,18 @@ class RankedTeam:
 
     @property
     def points(self) -> int:
-        """Return standings points using two for a win and one for a tie or overtime loss."""
-        return 2 * (self.wins + self.overtime_wins) + self.ties + self.overtime_losses
+        """Return standings points using the league's regulation/overtime result values."""
+        return (
+            6 * self.wins
+            + 4 * self.overtime_wins
+            + 3 * self.ties
+            + 2 * self.overtime_losses
+        )
 
     @property
     def points_pct(self) -> str:
-        """Return standings points as a fraction of the maximum two points per game."""
-        return f"{self.points / (2 * self.gp):.3f}" if self.gp else "0.000"
+        """Return standings points as a fraction of the maximum six points per game."""
+        return f"{self.points / (6 * self.gp):.3f}" if self.gp else "0.000"
 
 
 def _read_rankings(path: Path, roster: Roster) -> list[RankedTeam]:

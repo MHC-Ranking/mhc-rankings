@@ -65,12 +65,14 @@ def test_playoffs_renders_current_seeds_and_embeds_logos(tmp_path: Path) -> None
     assert 'href="mhc_team_reports.html#team-Team-A"' in page
     assert "example.com/team/" not in page
     assert 'href="mhc_rankings_report.html"' in page
+    assert 'href="mhc_team_reports.html"' in page
     assert 'href="mhc_look_ahead_report.html"' in page
+    assert 'href="mhc_playoffs.html"' in page
     assert "<th scope=\"col\">Strength of Schedule</th>" in page
     assert "<th scope=\"col\">Points</th>" in page
     assert "<th scope=\"col\">Points %</th>" in page
     assert "<td>0.4321</td>" in page
-    assert "<td>2</td>\n                            <td>1.000</td>" in page
+    assert "<td>6</td>\n                            <td>1.000</td>" in page
     assert "MSHL Playing Rules Section N.2" in page
     assert "Points awarded in a head-to-head competition." in page
     assert "greatest differential for a single game is 10 goals" in normalized_page
@@ -78,7 +80,7 @@ def test_playoffs_renders_current_seeds_and_embeds_logos(tmp_path: Path) -> None
 
 
 def test_current_seeds_points_and_points_percentage_use_hockey_points(tmp_path: Path) -> None:
-    """Points award two for wins and one for ties/OT losses, out of two per game."""
+    """Points use 6/4/3/2/0 for W/OTW/T/OTL/L and normalize against six per game."""
     teams_file, rankings_file = _playoff_inputs(tmp_path)
     rows = list(csv.reader(rankings_file.open(encoding="utf-8"), delimiter="\t"))
     rows[1] = ["1", "Team A", "0.9500", "0.6123", "5", "2", "1", "1", "1", "0"]
@@ -89,7 +91,7 @@ def test_current_seeds_points_and_points_percentage_use_hockey_points(tmp_path: 
 
     page = (rankings_file.parent / PLAYOFFS_FILE).read_text(encoding="utf-8")
     assert "<td>0.6123</td>" in page
-    assert "<td>8</td>\n                            <td>0.800</td>" in page
+    assert "<td>21</td>\n                            <td>0.700</td>" in page
 
 
 def test_playoffs_rejects_incomplete_current_rankings(tmp_path: Path, capsys) -> None:

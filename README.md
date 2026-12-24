@@ -66,7 +66,7 @@ Generate the standalone schedule review for a division:
 uv run mhc-season-review mhc-results/varsity2026-27/teams.toml
 ```
 
-The command reads the configured `games_file` and `schedule_url`, then writes `rankings/mhc_season_review.html` beside `teams.toml`. The page is not linked from the other reports. Use `--output-dir` to choose another output directory.
+The command reads the configured `games_file` and `schedule_url`, plus `default_team_order.txt` beside `teams.toml`, then writes `rankings/mhc_season_review.html`. The order file must list every roster team exactly once, one team per line; blank lines and lines beginning with `#` are ignored. This lets each season specify its approximate prior-season finish/division order. The page is not linked from the other reports. Use `--output-dir` to choose another output directory.
 
 ### MHC Scheduler
 

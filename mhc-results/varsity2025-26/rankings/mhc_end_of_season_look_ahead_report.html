@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MHC Varsity End of Season Look Ahead - Jan 23, 2026</title>
+    <style>
+        :root {
+            --primary-color: #0f204b;
+            --secondary-color: #a3aaaf;
+            --accent-color: #d11241;
+            --bg-color: #f4f6f8;
+            --text-color: #333;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 2rem 1rem;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-color);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header a {
+            color: var(--white);
+        }
+
+        .site-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.4rem 0.8rem;
+            margin-top: 0.55rem;
+        }
+
+        .site-nav a {
+            text-decoration: none;
+        }
+
+        .site-nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th,
+        td {
+            padding: 0.65rem 0.75rem;
+            text-align: center;
+            white-space: nowrap;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: var(--white);
+            position: sticky;
+            top: 0;
+        }
+
+        thead tr:nth-child(2) th {
+            top: 2.8rem;
+        }
+
+        th[tabindex="0"] {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        th:focus-visible {
+            outline: 3px solid var(--accent-color);
+            outline-offset: -3px;
+        }
+
+        th.sort-asc::after {
+            content: " \25B2";
+            font-size: 0.8em;
+        }
+
+        th.sort-desc::after {
+            content: " \25BC";
+            font-size: 0.8em;
+        }
+
+        tbody tr:nth-of-type(even) {
+            background-color: #f9f9f9;
+        }
+
+        tbody tr:hover td {
+            background-color: #f1f1f1;
+        }
+
+        .projection {
+            background-color: #e4f2ee;
+            color: #467c6b;
+            font-weight: 600;
+        }
+
+        .unavailable {
+            color: #666;
+            font-weight: 400;
+        }
+
+        .projection-caption {
+            caption-side: top;
+            padding: 0.5rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .upcoming-games-table {
+            min-width: 640px;
+        }
+
+        .upcoming-games-table td.team-col {
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .team-logo {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+            vertical-align: middle;
+            margin-right: 0.4rem;
+        }
+
+        .game-meta {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: #555;
+        }
+
+        .matrix-container {
+            overflow-x: auto;
+        }
+
+        .matrix-table {
+            width: auto;
+            margin: 0 auto;
+            border-collapse: separate;
+            border-spacing: 3px;
+            font-size: 0.85rem;
+        }
+
+        .matrix-table th,
+        .matrix-table td {
+            min-width: 2.6rem;
+            padding: 6px 8px;
+            border: none;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .matrix-table thead th,
+        .matrix-table tbody th {
+            background-color: var(--primary-color);
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .matrix-table tbody th {
+            position: sticky;
+            left: 0;
+            text-align: left;
+        }
+
+        .matrix-table td.g0 {
+            background-color: #f4f6f8;
+            color: var(--secondary-color);
+        }
+
+        .matrix-table td.g1 {
+            background-color: #dbe3f3;
+        }
+
+        .matrix-table td.g2 {
+            background-color: #a9bde6;
+        }
+
+        .matrix-table td.g3 {
+            background-color: #6f8ccf;
+            color: var(--white);
+        }
+
+        .matrix-table td.upcoming {
+            background-color: #dfc9f2;
+            color: #4a2d68;
+            font-weight: 700;
+        }
+
+        .matrix-table td.upcoming.g2 {
+            background-color: #bd96df;
+        }
+
+        .matrix-table td.upcoming.g3 {
+            background-color: #8656ac;
+            color: var(--white);
+        }
+
+        .matrix-table td.self {
+            background-image: repeating-linear-gradient(135deg, #e9ecef, #e9ecef 4px, #f4f6f8 4px, #f4f6f8 8px);
+            color: var(--secondary-color);
+        }
+
+        .note {
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        @media (max-width: 700px) {
+            header {
+                padding: 1.25rem 0.75rem;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+                letter-spacing: 1px;
+            }
+
+            .container {
+                margin: 1rem auto;
+                padding: 0 10px;
+            }
+
+            .section {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>MHC Varsity End of Season Look Ahead - Jan 23, 2026</h1>
+        <nav class="site-nav" aria-label="MHC pages">
+    <a href="mhc_rankings_report.html">Rankings</a>
+    <span aria-hidden="true">|</span>
+    <a href="mhc_team_reports.html">Team reports</a>
+    <span aria-hidden="true">|</span>
+    <a href="mhc_look_ahead_report.html">Look Ahead report</a>
+    <span aria-hidden="true">|</span>
+    <a href="mhc_playoffs.html">Playoffs</a>
+</nav>
+    </header>
+    <main class="container">
+        <section class="section">
+            <h2>Current Standings and End-of-Season Projection</h2>
+            
+            <p class="note">No remaining scheduled games were available for projection.</p>
+            
+        </section>
+
+        <section class="section">
+            <h2>Upcoming Games</h2>
+            
+            <p class="note">No remaining scheduled games are available.</p>
+            
+        </section>
+
+        <section class="section">
+            <h2>Projected Game Matrix</h2>
+            <p class="note">Cells show total played and scheduled games for each pair. Purple cells include one or
+                more upcoming games; hover for the played/upcoming breakdown.</p>
+            <div class="table-scroll matrix-container">
+                <table class="matrix-table" aria-label="Played and upcoming games between each pair of teams">
+                    <thead>
+                        <tr>
+                            <th scope="col">Team</th>
+                            
+                            <th scope="col" title="Winston Churchill">Church</th>
+                            
+                            <th scope="col" title="Walter Johnson">WJ</th>
+                            
+                            <th scope="col" title="Wootton">Woot</th>
+                            
+                            <th scope="col" title="Sherwood">Sher</th>
+                            
+                            <th scope="col" title="Silver Spring">SS</th>
+                            
+                            <th scope="col" title="Rockville-Magruder">RAM</th>
+                            
+                            <th scope="col" title="Walt Whitman">Whit</th>
+                            
+                            <th scope="col" title="DC Stars">DC</th>
+                            
+                            <th scope="col" title="Richard Montgomery">RM</th>
+                            
+                            <th scope="col" title="Bethesda-Chevy Chase">BCC</th>
+                            
+                            <th scope="col" title="NWQO">NWQO</th>
+                            
+                            <th scope="col" title="Upper Montgomery">UML</th>
+                            
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                        <tr>
+                            <th scope="row" title="Winston Churchill">Church</th>
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g2" title="Winston Churchill vs Walter Johnson: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g2" title="Winston Churchill vs Wootton: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g2" title="Winston Churchill vs Sherwood: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g1" title="Winston Churchill vs Silver Spring: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0" title="Winston Churchill vs Rockville-Magruder: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g2" title="Winston Churchill vs Walt Whitman: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g0" title="Winston Churchill vs DC Stars: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1" title="Winston Churchill vs Richard Montgomery: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g2" title="Winston Churchill vs Bethesda-Chevy Chase: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g0" title="Winston Churchill vs NWQO: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0" title="Winston Churchill vs Upper Montgomery: 0 played, 0 upcoming"></td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="Walter Johnson">WJ</th>
+                            
+                            
+                            <td class="g2" title="Walter Johnson vs Winston Churchill: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g2" title="Walter Johnson vs Wootton: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g2" title="Walter Johnson vs Sherwood: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g0" title="Walter Johnson vs Silver Spring: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1" title="Walter Johnson vs Rockville-Magruder: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1" title="Walter Johnson vs Walt Whitman: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1" title="Walter Johnson vs DC Stars: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0" title="Walter Johnson vs Richard Montgomery: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1" title="Walter Johnson vs Bethesda-Chevy Chase: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1" title="Walter Johnson vs NWQO: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1" title="Walter Johnson vs Upper Montgomery: 1 played, 0 upcoming">1</td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="Wootton">Woot</th>
+                            
+                            
+                            <td class="g2" title="Wootton vs Winston Churchill: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g2" title="Wootton vs Walter Johnson: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g2" title="Wootton vs Sherwood: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g0" title="Wootton vs Silver Spring: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1" title="Wootton vs Rockville-Magruder: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g2" title="Wootton vs Walt Whitman: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g0" title="Wootton vs DC Stars: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1" title="Wootton vs Richard Montgomery: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g2" title="Wootton vs Bethesda-Chevy Chase: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g0" title="Wootton vs NWQO: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0" title="Wootton vs Upper Montgomery: 0 played, 0 upcoming"></td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="Sherwood">Sher</th>
+                            
+                            
+                            <td class="g2" title="Sherwood vs Winston Churchill: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g2" title="Sherwood vs Walter Johnson: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g2" title="Sherwood vs Wootton: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g1" title="Sherwood vs Silver Spring: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0" title="Sherwood vs Rockville-Magruder: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g2" title="Sherwood vs Walt Whitman: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g1" title="Sherwood vs DC Stars: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0" title="Sherwood vs Richard Montgomery: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g2" title="Sherwood vs Bethesda-Chevy Chase: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g0" title="Sherwood vs NWQO: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0" title="Sherwood vs Upper Montgomery: 0 played, 0 upcoming"></td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="Silver Spring">SS</th>
+                            
+                            
+                            <td class="g1" title="Silver Spring vs Winston Churchill: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0" title="Silver Spring vs Walter Johnson: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0" title="Silver Spring vs Wootton: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1" title="Silver Spring vs Sherwood: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g2" title="Silver Spring vs Rockville-Magruder: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g1" title="Silver Spring vs Walt Whitman: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g2" title="Silver Spring vs DC Stars: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g1" title="Silver Spring vs Richard Montgomery: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0" title="Silver Spring vs Bethesda-Chevy Chase: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g2" title="Silver Spring vs NWQO: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g2" title="Silver Spring vs Upper Montgomery: 2 played, 0 upcoming">2</td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="Rockville-Magruder">RAM</th>
+                            
+                            
+                            <td class="g0" title="Rockville-Magruder vs Winston Churchill: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1" title="Rockville-Magruder vs Walter Johnson: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1" title="Rockville-Magruder vs Wootton: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0" title="Rockville-Magruder vs Sherwood: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g2" title="Rockville-Magruder vs Silver Spring: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g0" title="Rockville-Magruder vs Walt Whitman: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g2" title="Rockville-Magruder vs DC Stars: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g2" title="Rockville-Magruder vs Richard Montgomery: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g0" title="Rockville-Magruder vs Bethesda-Chevy Chase: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g2" title="Rockville-Magruder vs NWQO: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g2" title="Rockville-Magruder vs Upper Montgomery: 2 played, 0 upcoming">2</td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="Walt Whitman">Whit</th>
+                            
+                            
+                            <td class="g2" title="Walt Whitman vs Winston Churchill: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g1" title="Walt Whitman vs Walter Johnson: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g2" title="Walt Whitman vs Wootton: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g2" title="Walt Whitman vs Sherwood: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g1" title="Walt Whitman vs Silver Spring: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0" title="Walt Whitman vs Rockville-Magruder: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g1" title="Walt Whitman vs DC Stars: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1" title="Walt Whitman vs Richard Montgomery: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g2" title="Walt Whitman vs Bethesda-Chevy Chase: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g0" title="Walt Whitman vs NWQO: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0" title="Walt Whitman vs Upper Montgomery: 0 played, 0 upcoming"></td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="DC Stars">DC</th>
+                            
+                            
+                            <td class="g0" title="DC Stars vs Winston Churchill: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1" title="DC Stars vs Walter Johnson: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0" title="DC Stars vs Wootton: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1" title="DC Stars vs Sherwood: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g2" title="DC Stars vs Silver Spring: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g2" title="DC Stars vs Rockville-Magruder: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g1" title="DC Stars vs Walt Whitman: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g1" title="DC Stars vs Richard Montgomery: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0" title="DC Stars vs Bethesda-Chevy Chase: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g2" title="DC Stars vs NWQO: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g2" title="DC Stars vs Upper Montgomery: 2 played, 0 upcoming">2</td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="Richard Montgomery">RM</th>
+                            
+                            
+                            <td class="g1" title="Richard Montgomery vs Winston Churchill: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0" title="Richard Montgomery vs Walter Johnson: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1" title="Richard Montgomery vs Wootton: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0" title="Richard Montgomery vs Sherwood: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1" title="Richard Montgomery vs Silver Spring: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g2" title="Richard Montgomery vs Rockville-Magruder: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g1" title="Richard Montgomery vs Walt Whitman: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1" title="Richard Montgomery vs DC Stars: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g1" title="Richard Montgomery vs Bethesda-Chevy Chase: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g2" title="Richard Montgomery vs NWQO: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g2" title="Richard Montgomery vs Upper Montgomery: 2 played, 0 upcoming">2</td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="Bethesda-Chevy Chase">BCC</th>
+                            
+                            
+                            <td class="g2" title="Bethesda-Chevy Chase vs Winston Churchill: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g1" title="Bethesda-Chevy Chase vs Walter Johnson: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g2" title="Bethesda-Chevy Chase vs Wootton: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g2" title="Bethesda-Chevy Chase vs Sherwood: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g0" title="Bethesda-Chevy Chase vs Silver Spring: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0" title="Bethesda-Chevy Chase vs Rockville-Magruder: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g2" title="Bethesda-Chevy Chase vs Walt Whitman: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g0" title="Bethesda-Chevy Chase vs DC Stars: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1" title="Bethesda-Chevy Chase vs Richard Montgomery: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g1" title="Bethesda-Chevy Chase vs NWQO: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g1" title="Bethesda-Chevy Chase vs Upper Montgomery: 1 played, 0 upcoming">1</td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="NWQO">NWQO</th>
+                            
+                            
+                            <td class="g0" title="NWQO vs Winston Churchill: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1" title="NWQO vs Walter Johnson: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0" title="NWQO vs Wootton: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0" title="NWQO vs Sherwood: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g2" title="NWQO vs Silver Spring: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g2" title="NWQO vs Rockville-Magruder: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g0" title="NWQO vs Walt Whitman: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g2" title="NWQO vs DC Stars: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g2" title="NWQO vs Richard Montgomery: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g1" title="NWQO vs Bethesda-Chevy Chase: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                            
+                            <td class="g2" title="NWQO vs Upper Montgomery: 2 played, 0 upcoming">2</td>
+                            
+                            
+                        </tr>
+                        
+                        <tr>
+                            <th scope="row" title="Upper Montgomery">UML</th>
+                            
+                            
+                            <td class="g0" title="Upper Montgomery vs Winston Churchill: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g1" title="Upper Montgomery vs Walter Johnson: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g0" title="Upper Montgomery vs Wootton: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g0" title="Upper Montgomery vs Sherwood: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g2" title="Upper Montgomery vs Silver Spring: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g2" title="Upper Montgomery vs Rockville-Magruder: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g0" title="Upper Montgomery vs Walt Whitman: 0 played, 0 upcoming"></td>
+                            
+                            
+                            
+                            <td class="g2" title="Upper Montgomery vs DC Stars: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g2" title="Upper Montgomery vs Richard Montgomery: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="g1" title="Upper Montgomery vs Bethesda-Chevy Chase: 1 played, 0 upcoming">1</td>
+                            
+                            
+                            
+                            <td class="g2" title="Upper Montgomery vs NWQO: 2 played, 0 upcoming">2</td>
+                            
+                            
+                            
+                            <td class="self">&ndash;</td>
+                            
+                            
+                        </tr>
+                        
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Ratings</h2>
+            <div><div>                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.5.0.min.js" integrity="sha256-fHbNLP+GlIXN+efbQec78UkemUz3NJp7UmfGxC1tNxs=" crossorigin="anonymous"></script>                <div id="9245299a-28be-4f63-9297-4828f8a545df" class="plotly-graph-div" style="height:623px; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("9245299a-28be-4f63-9297-4828f8a545df")) {                    Plotly.newPlot(                        "9245299a-28be-4f63-9297-4828f8a545df",                        [{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#133e7e","dash":"longdashdot","width":2},"marker":{"size":7,"symbol":"hexagon2"},"meta":"Winston Churchill","mode":"lines+markers","name":"Church","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.375,0.4333333333333333,0.5875,0.628042328042328,0.6874999999999999,0.7374999999999999,0.7833476986179309,0.8199245655027342,0.8231520888161946,0.8655348431905683,0.8661145932176977,0.8206301291592776],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#111111","dash":"longdash","width":2},"marker":{"size":7,"symbol":"hexagon"},"meta":"Walter Johnson","mode":"lines+markers","name":"WJ","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.6250000000000001,0.5,0.38750000000000007,0.34232804232804226,0.3511424731182795,0.395875,0.49930460482998684,0.5611779153532493,0.6278634056844299,0.6402063576970384,0.6779699372481204,0.7173791963071798],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#e4572e","dash":"dot","width":2},"marker":{"size":7,"symbol":"cross"},"meta":"Wootton","mode":"lines+markers","name":"Woot","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.6250000000000001,0.7666666666666666,0.6125,0.6862433862433861,0.6874999999999998,0.6375,0.7277315506675299,0.7728300380276887,0.6546769768364171,0.6956872143247077,0.6972888227219269,0.6947681442406148],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#5b4fcf","dash":"dot","width":2},"marker":{"size":7,"symbol":"triangle-left"},"meta":"Sherwood","mode":"lines+markers","name":"Sher","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.625,0.5,0.6125,0.5433862433862434,0.5446908602150536,0.5625,0.5481179835267116,0.530198418547716,0.5959743224591009,0.6491751377798282,0.6135333291703186,0.5737503124266154],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#7a0f1f","dash":"solid","width":2},"marker":{"size":7,"symbol":"triangle-right"},"meta":"Silver Spring","mode":"lines+markers","name":"SS","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.6250000000000001,0.7777777777777778,0.6968253968253969,0.5937500000000001,0.625,0.6166624999999999,0.5162494170315944,0.5278864531646092,0.5137437927200837,0.5332288843333229,0.5134182601237718,0.5519496283997376],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#c80f2e","dash":"longdashdot","width":2},"marker":{"size":7,"symbol":"triangle-down"},"meta":"Rockville-Magruder","mode":"lines+markers","name":"RAM","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.6250000000000001,0.4444444444444444,0.5253968253968254,0.5634191176470589,0.541625,0.5499624999999999,0.44686806426574444,0.46271953355806805,0.5027980609331519,0.4595328289626591,0.5003505881610177,0.5381578697011355],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#02a7e2","dash":"dashdot","width":2},"marker":{"size":7,"symbol":"star"},"meta":"Walt Whitman","mode":"lines+markers","name":"Whit","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.375,0.5666666666666667,0.5875,0.6037037037037039,0.5420026881720429,0.49996250000000003,0.5954994852543373,0.5772598413769973,0.5146069644510917,0.5063675692900248,0.49142988402869536,0.5149460509586088],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#ff6b6b","dash":"dash","width":2},"marker":{"size":7,"symbol":"square"},"meta":"DC Stars","mode":"lines+markers","name":"DC","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.375,0.4444444444444444,0.4444444444444445,0.5560661764705882,0.5764374999999999,0.5500375,0.5531884725362679,0.493293348592896,0.5604328300778652,0.5046011192228219,0.5195541324597533,0.49343394509648153],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#c77700","dash":"longdash","width":2},"marker":{"size":7,"symbol":"diamond"},"meta":"Richard Montgomery","mode":"lines+markers","name":"RM","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.375,0.5555555555555556,0.5555555555555556,0.6001838235294118,0.6319375,0.7,0.6140944288532313,0.6151797400433154,0.534352051449623,0.5067756799298855,0.4728247702947884,0.44351101281907335],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#001f5b","dash":"solid","width":2},"marker":{"size":7,"symbol":"circle"},"meta":"Bethesda-Chevy Chase","mode":"lines+markers","name":"BCC","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.375,0.23333333333333334,0.2125,0.19629629629629633,0.18716397849462357,0.1666625,0.2258720563076405,0.2273754925731432,0.1985781077657495,0.2550574614137375,0.24538633616075395,0.2458368795725175],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#0e7490","dash":"dashdot","width":2},"marker":{"size":7,"symbol":"triangle-up"},"meta":"NWQO","mode":"lines+markers","name":"NWQO","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.375,0.2222222222222222,0.37460317460317466,0.34375,0.31250000000000006,0.28333749999999996,0.19664012104010511,0.15661677200241828,0.2346011343527413,0.17586518449237612,0.20249440426961543,0.2080371656593794],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#f2c200","dash":"dash","width":2},"marker":{"size":7,"symbol":"pentagon"},"meta":"Upper Montgomery","mode":"lines+markers","name":"UML","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.6250000000000001,0.5555555555555555,0.4031746031746033,0.3428308823529412,0.3125,0.29999999999999993,0.29308611706891996,0.25553788125716503,0.23922026445355132,0.207967719363029,0.19963494214353947,0.19759966565937945],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"font":{"family":"'Segoe UI', Tahoma, Geneva, Verdana, sans-serif"},"yaxis":{"title":{"text":"Rating"},"range":[0.1211418809416543,0.9015894842784616]},"legend":{"title":{"text":"Teams"},"yanchor":"top","y":0.99,"xanchor":"left","x":1.01,"traceorder":"normal","itemclick":"toggleothers","itemdoubleclick":"toggle"},"xaxis":{"title":{"text":"Week"},"type":"category","categoryorder":"array","categoryarray":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"]},"margin":{"r":102,"t":100},"hovermode":"x unified","updatemenus":[{"bgcolor":"#f4f6f8","bordercolor":"#a3aaaf","buttons":[{"args":[{"visible":[true,true,true,true,true,true,true,true,true,true,true,true]}],"label":"All Teams","method":"update"},{"args":[{"visible":[true,true,true,true,true,true,false,false,false,false,false,false]}],"label":"Top 6 Teams","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,true,true,true,true,true,true]}],"label":"Bottom 6 Teams","method":"update"},{"args":[{"visible":[true,false,false,false,false,false,false,false,false,false,false,false]}],"label":"Winston Churchill","method":"update"},{"args":[{"visible":[false,true,false,false,false,false,false,false,false,false,false,false]}],"label":"Walter Johnson","method":"update"},{"args":[{"visible":[false,false,true,false,false,false,false,false,false,false,false,false]}],"label":"Wootton","method":"update"},{"args":[{"visible":[false,false,false,true,false,false,false,false,false,false,false,false]}],"label":"Sherwood","method":"update"},{"args":[{"visible":[false,false,false,false,true,false,false,false,false,false,false,false]}],"label":"Silver Spring","method":"update"},{"args":[{"visible":[false,false,false,false,false,true,false,false,false,false,false,false]}],"label":"Rockville-Magruder","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,true,false,false,false,false,false]}],"label":"Walt Whitman","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,true,false,false,false,false]}],"label":"DC Stars","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,true,false,false,false]}],"label":"Richard Montgomery","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,false,true,false,false]}],"label":"Bethesda-Chevy Chase","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,false,false,true,false]}],"label":"NWQO","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,false,false,false,true]}],"label":"Upper Montgomery","method":"update"}],"direction":"down","type":"dropdown","x":0.0,"xanchor":"left","y":1.15,"yanchor":"top"}],"height":623},                        {"responsive": true, "toImageButtonOptions": {"format": "png", "filename": "mhc_plot", "height": 800, "width": 1200, "scale": 2}, "displaylogo": false}                    )                };            </script>        </div></div>
+        </section>
+
+        <section class="section">
+            <h2>Rankings Progress</h2>
+            <div><div>                            <div id="200e2281-c2d8-4501-8855-7ab049ab7492" class="plotly-graph-div" style="height:623px; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("200e2281-c2d8-4501-8855-7ab049ab7492")) {                    Plotly.newPlot(                        "200e2281-c2d8-4501-8855-7ab049ab7492",                        [{"hovertemplate":"%{meta}: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#133e7e","dash":"longdashdot","width":2},"marker":{"size":7,"symbol":"hexagon2"},"meta":"Winston Churchill","mode":"lines+markers","name":"Church","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[11,8,10,4,2,1,1,1,1,1,1,1,1],"type":"scatter"},{"hovertemplate":"%{meta}: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#111111","dash":"longdash","width":2},"marker":{"size":7,"symbol":"hexagon"},"meta":"Walter Johnson","mode":"lines+markers","name":"WJ","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[10,3,6,10,11,9,9,8,5,3,4,3,2],"type":"scatter"},{"hovertemplate":"%{meta}: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#e4572e","dash":"dot","width":2},"marker":{"size":7,"symbol":"cross"},"meta":"Wootton","mode":"lines+markers","name":"Woot","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[12,4,2,3,1,2,3,2,2,2,2,2,3],"type":"scatter"},{"hovertemplate":"%{meta}: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#5b4fcf","dash":"dot","width":2},"marker":{"size":7,"symbol":"triangle-left"},"meta":"Sherwood","mode":"lines+markers","name":"Sher","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[6,6,7,2,8,6,5,6,6,4,3,4,4],"type":"scatter"},{"hovertemplate":"%{meta}: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#7a0f1f","dash":"solid","width":2},"marker":{"size":7,"symbol":"triangle-right"},"meta":"Silver Spring","mode":"lines+markers","name":"SS","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[7,2,1,1,5,4,4,7,7,8,5,6,5],"type":"scatter"},{"hovertemplate":"%{meta}: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#c80f2e","dash":"longdashdot","width":2},"marker":{"size":7,"symbol":"triangle-down"},"meta":"Rockville-Magruder","mode":"lines+markers","name":"RAM","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[5,5,8,7,6,8,6,9,9,9,9,7,6],"type":"scatter"},{"hovertemplate":"%{meta}: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#02a7e2","dash":"dashdot","width":2},"marker":{"size":7,"symbol":"star"},"meta":"Walt Whitman","mode":"lines+markers","name":"Whit","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[9,9,3,5,3,7,8,4,4,7,7,8,7],"type":"scatter"},{"hovertemplate":"%{meta}: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#ff6b6b","dash":"dash","width":2},"marker":{"size":7,"symbol":"square"},"meta":"DC Stars","mode":"lines+markers","name":"DC","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[2,12,9,8,7,5,7,5,8,5,8,5,8],"type":"scatter"},{"hovertemplate":"%{meta}: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#c77700","dash":"longdash","width":2},"marker":{"size":7,"symbol":"diamond"},"meta":"Richard Montgomery","mode":"lines+markers","name":"RM","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[4,11,5,6,4,3,2,3,3,6,6,9,9],"type":"scatter"},{"hovertemplate":"%{meta}: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#001f5b","dash":"solid","width":2},"marker":{"size":7,"symbol":"circle"},"meta":"Bethesda-Chevy Chase","mode":"lines+markers","name":"BCC","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[1,10,11,12,12,12,12,11,11,12,10,10,10],"type":"scatter"},{"hovertemplate":"%{meta}: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#0e7490","dash":"dashdot","width":2},"marker":{"size":7,"symbol":"triangle-up"},"meta":"NWQO","mode":"lines+markers","name":"NWQO","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[3,7,12,11,9,10,11,12,12,11,12,11,11],"type":"scatter"},{"hovertemplate":"%{meta}: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#f2c200","dash":"dash","width":2},"marker":{"size":7,"symbol":"pentagon"},"meta":"Upper Montgomery","mode":"lines+markers","name":"UML","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[8,1,4,9,10,11,10,10,10,10,11,12,12],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"font":{"family":"'Segoe UI', Tahoma, Geneva, Verdana, sans-serif"},"yaxis":{"title":{"text":"Rank"},"range":[12.5,0.5],"dtick":1},"legend":{"title":{"text":"Teams"},"yanchor":"top","y":0.99,"xanchor":"left","x":1.01,"traceorder":"normal","itemclick":"toggleothers","itemdoubleclick":"toggle"},"xaxis":{"title":{"text":"Week"},"type":"category","categoryorder":"array","categoryarray":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"]},"margin":{"r":102,"t":100},"hovermode":"x unified","updatemenus":[{"bgcolor":"#f4f6f8","bordercolor":"#a3aaaf","buttons":[{"args":[{"visible":[true,true,true,true,true,true,true,true,true,true,true,true]}],"label":"All Teams","method":"update"},{"args":[{"visible":[true,true,true,true,true,true,false,false,false,false,false,false]}],"label":"Top 6 Teams","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,true,true,true,true,true,true]}],"label":"Bottom 6 Teams","method":"update"},{"args":[{"visible":[true,false,false,false,false,false,false,false,false,false,false,false]}],"label":"Winston Churchill","method":"update"},{"args":[{"visible":[false,true,false,false,false,false,false,false,false,false,false,false]}],"label":"Walter Johnson","method":"update"},{"args":[{"visible":[false,false,true,false,false,false,false,false,false,false,false,false]}],"label":"Wootton","method":"update"},{"args":[{"visible":[false,false,false,true,false,false,false,false,false,false,false,false]}],"label":"Sherwood","method":"update"},{"args":[{"visible":[false,false,false,false,true,false,false,false,false,false,false,false]}],"label":"Silver Spring","method":"update"},{"args":[{"visible":[false,false,false,false,false,true,false,false,false,false,false,false]}],"label":"Rockville-Magruder","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,true,false,false,false,false,false]}],"label":"Walt Whitman","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,true,false,false,false,false]}],"label":"DC Stars","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,true,false,false,false]}],"label":"Richard Montgomery","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,false,true,false,false]}],"label":"Bethesda-Chevy Chase","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,false,false,true,false]}],"label":"NWQO","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,false,false,false,true]}],"label":"Upper Montgomery","method":"update"}],"direction":"down","type":"dropdown","x":0.0,"xanchor":"left","y":1.15,"yanchor":"top"}],"height":623},                        {"responsive": true, "toImageButtonOptions": {"format": "png", "filename": "mhc_plot", "height": 800, "width": 1200, "scale": 2}, "displaylogo": false}                    )                };            </script>        </div></div>
+        </section>
+
+        <section class="section">
+            <h2>Strength of Schedule</h2>
+            <div><div>                            <div id="88ce8f44-e307-4279-8ca0-f4ee36d486e0" class="plotly-graph-div" style="height:623px; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("88ce8f44-e307-4279-8ca0-f4ee36d486e0")) {                    Plotly.newPlot(                        "88ce8f44-e307-4279-8ca0-f4ee36d486e0",                        [{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#133e7e","dash":"longdashdot","width":2},"marker":{"size":7,"symbol":"hexagon2"},"meta":"Winston Churchill","mode":"lines+markers","name":"Church","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.625,0.3666666666666666,0.4791666666666667,0.44206349206349194,0.4624999999999998,0.4833333333333332,0.5071613267944824,0.5249057068784178,0.5060747752197935,0.538641811828682,0.5235899738027338,0.5407351506858239],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#111111","dash":"longdash","width":2},"marker":{"size":7,"symbol":"hexagon"},"meta":"Walter Johnson","mode":"lines+markers","name":"WJ","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.37500000000000044,0.5,0.4791666666666668,0.5134920634920634,0.5267137096774193,0.520825,0.5545728064399825,0.5548001768827492,0.5266108291698588,0.5015476292364461,0.5133281076568695,0.5313590623583765],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#e4572e","dash":"dot","width":2},"marker":{"size":7,"symbol":"cross"},"meta":"Wootton","mode":"lines+markers","name":"Woot","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.37500000000000044,0.5333333333333332,0.5208333333333334,0.5293650793650793,0.46249999999999963,0.5166666666666666,0.5785119937153956,0.5910375475346108,0.5856123722037005,0.5949030714746545,0.5635036265089148,0.560562834947384],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#5b4fcf","dash":"dot","width":2},"marker":{"size":7,"symbol":"triangle-left"},"meta":"Sherwood","mode":"lines+markers","name":"Sher","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.375,0.5,0.5208333333333334,0.5650793650793651,0.5670362903225805,0.4875,0.5641573113689488,0.6102551095613491,0.5617463941166788,0.5790101653357939,0.5887212072012855,0.5860420311643847],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#7a0f1f","dash":"solid","width":2},"marker":{"size":7,"symbol":"triangle-right"},"meta":"Silver Spring","mode":"lines+markers","name":"SS","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.37500000000000044,0.5555555555555556,0.4947089947089949,0.5156250000000002,0.475,0.48888333333333317,0.44946353618347856,0.4098580664557616,0.4612424133245468,0.4398746611999876,0.4249488528735485,0.4356078997996939],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#c80f2e","dash":"longdashdot","width":2},"marker":{"size":7,"symbol":"triangle-down"},"meta":"Rockville-Magruder","mode":"lines+markers","name":"RAM","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.37500000000000044,0.38888888888888884,0.5423280423280423,0.4701286764705883,0.49167500000000003,0.5111166666666666,0.45554465405595707,0.411774416947585,0.41086429669607455,0.4181393947551909,0.42468705873574825,0.43343418131799144],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#02a7e2","dash":"dashdot","width":2},"marker":{"size":7,"symbol":"star"},"meta":"Walt Whitman","mode":"lines+markers","name":"Whit","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.625,0.6333333333333333,0.4791666666666667,0.4055555555555558,0.45880376344086005,0.44445000000000007,0.5037850524698622,0.5549498017212465,0.5364085121068898,0.5743410831480297,0.5959625902157308,0.5730203927850436],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#ff6b6b","dash":"dash","width":2},"marker":{"size":7,"symbol":"square"},"meta":"DC Stars","mode":"lines+markers","name":"DC","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.625,0.38888888888888884,0.38888888888888895,0.4267769607843137,0.4479062499999999,0.45554999999999995,0.401670893260916,0.40824168574111996,0.4441956812062797,0.4388213430673863,0.41701852017970853,0.43675626927922845],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#c77700","dash":"longdash","width":2},"marker":{"size":7,"symbol":"diamond"},"meta":"Richard Montgomery","mode":"lines+markers","name":"RM","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.625,0.6111111111111112,0.6111111111111112,0.5003063725490197,0.44790625000000006,0.4333333333333333,0.43240712281129745,0.3939746750541443,0.37531917399398357,0.4081308159158626,0.42242927398474994,0.4340961816222522],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#001f5b","dash":"solid","width":2},"marker":{"size":7,"symbol":"circle"},"meta":"Bethesda-Chevy Chase","mode":"lines+markers","name":"BCC","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.625,0.4666666666666667,0.5208333333333334,0.5444444444444445,0.562029569892473,0.55555,0.6475497866812522,0.659219365716429,0.6315954650470271,0.606068953696485,0.6081838518263456,0.5645596928346038],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#0e7490","dash":"dashdot","width":2},"marker":{"size":7,"symbol":"triangle-up"},"meta":"NWQO","mode":"lines+markers","name":"NWQO","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.625,0.4444444444444444,0.45767195767195773,0.515625,0.5375000000000001,0.54445,0.46710872705156375,0.4457709650030228,0.48152136122328953,0.4351133998546263,0.444576804981218,0.4510433599359427],"type":"scatter"},{"hovertemplate":"%{meta}: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#f2c200","dash":"dash","width":2},"marker":{"size":7,"symbol":"pentagon"},"meta":"Upper Montgomery","mode":"lines+markers","name":"UML","x":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"],"y":[0.5,0.37500000000000044,0.6111111111111109,0.5052910052910056,0.5142463235294118,0.5375,0.5666666666666665,0.4482535790886114,0.44442235157145626,0.4590469898876738,0.44956126323563483,0.46320493162418297,0.45278294326927604],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"font":{"family":"'Segoe UI', Tahoma, Geneva, Verdana, sans-serif"},"yaxis":{"title":{"text":"SOS"},"range":[0.35203903171417844,0.6738470006689171]},"legend":{"title":{"text":"Teams"},"yanchor":"top","y":0.99,"xanchor":"left","x":1.01,"traceorder":"normal","itemclick":"toggleothers","itemdoubleclick":"toggle"},"xaxis":{"title":{"text":"Week"},"type":"category","categoryorder":"array","categoryarray":["Week 00","Week 01","Week 02","Week 03","Week 04","Week 05","Week 06","Week 07","Week 08","Week 09","Week 10","Week 11","Week 12"]},"margin":{"r":102,"t":100},"hovermode":"x unified","updatemenus":[{"bgcolor":"#f4f6f8","bordercolor":"#a3aaaf","buttons":[{"args":[{"visible":[true,true,true,true,true,true,true,true,true,true,true,true]}],"label":"All Teams","method":"update"},{"args":[{"visible":[true,true,true,true,true,true,false,false,false,false,false,false]}],"label":"Top 6 Teams","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,true,true,true,true,true,true]}],"label":"Bottom 6 Teams","method":"update"},{"args":[{"visible":[true,false,false,false,false,false,false,false,false,false,false,false]}],"label":"Winston Churchill","method":"update"},{"args":[{"visible":[false,true,false,false,false,false,false,false,false,false,false,false]}],"label":"Walter Johnson","method":"update"},{"args":[{"visible":[false,false,true,false,false,false,false,false,false,false,false,false]}],"label":"Wootton","method":"update"},{"args":[{"visible":[false,false,false,true,false,false,false,false,false,false,false,false]}],"label":"Sherwood","method":"update"},{"args":[{"visible":[false,false,false,false,true,false,false,false,false,false,false,false]}],"label":"Silver Spring","method":"update"},{"args":[{"visible":[false,false,false,false,false,true,false,false,false,false,false,false]}],"label":"Rockville-Magruder","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,true,false,false,false,false,false]}],"label":"Walt Whitman","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,true,false,false,false,false]}],"label":"DC Stars","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,true,false,false,false]}],"label":"Richard Montgomery","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,false,true,false,false]}],"label":"Bethesda-Chevy Chase","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,false,false,true,false]}],"label":"NWQO","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,false,false,false,true]}],"label":"Upper Montgomery","method":"update"}],"direction":"down","type":"dropdown","x":0.0,"xanchor":"left","y":1.15,"yanchor":"top"}],"height":623},                        {"responsive": true, "toImageButtonOptions": {"format": "png", "filename": "mhc_plot", "height": 800, "width": 1200, "scale": 2}, "displaylogo": false}                    )                };            </script>        </div></div>
+        </section>
+    </main>
+    <script>
+        const table = document.querySelector('.look-ahead-table');
+        const body = document.getElementById('lookAheadBody');
+
+        if (table && body) {
+            const sortableHeaders = Array.from(table.tHead.rows[0].cells)
+                .map((header, columnIndex) => ({ header, columnIndex }))
+                .filter(item => item.header.hasAttribute('tabindex'));
+            let sortColumn = -1;
+            let sortDirection = 1;
+
+            function sortTable(columnIndex, header) {
+                const rows = Array.from(body.rows);
+                if (sortColumn === columnIndex) {
+                    sortDirection *= -1;
+                } else {
+                    sortColumn = columnIndex;
+                    sortDirection = 1;
+                }
+
+                sortableHeaders.forEach(({ header: item }) => {
+                    item.classList.remove('sort-asc', 'sort-desc');
+                    item.setAttribute('aria-sort', 'none');
+                });
+                header.classList.add(sortDirection === 1 ? 'sort-asc' : 'sort-desc');
+                header.setAttribute('aria-sort', sortDirection === 1 ? 'ascending' : 'descending');
+
+                const sortType = header.dataset.sortType;
+                rows.sort((a, b) => {
+                    const textA = a.cells[columnIndex].innerText.trim();
+                    const textB = b.cells[columnIndex].innerText.trim();
+                    const numberA = textA.match(/-?\d+(?:\.\d+)?/);
+                    const numberB = textB.match(/-?\d+(?:\.\d+)?/);
+                    if (sortType === 'text') {
+                        return textA.localeCompare(textB) * sortDirection;
+                    }
+                    if (!numberA) return numberB ? 1 : 0;
+                    if (!numberB) return -1;
+                    return (Number(numberA[0]) - Number(numberB[0])) * sortDirection;
+                });
+                rows.forEach(row => body.appendChild(row));
+            }
+
+            sortableHeaders.forEach(({ header, columnIndex }) => {
+                const sort = () => sortTable(columnIndex, header);
+                header.addEventListener('click', sort);
+                header.addEventListener('keydown', event => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        sort();
+                    }
+                });
+            });
+        }
+    </script>
+</body>
+
+</html>

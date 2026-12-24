@@ -42,6 +42,22 @@
             color: var(--white);
         }
 
+        .site-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.4rem 0.8rem;
+            margin-top: 0.55rem;
+        }
+
+        .site-nav a {
+            text-decoration: none;
+        }
+
+        .site-nav a:hover {
+            text-decoration: underline;
+        }
+
         .container {
             max-width: 1200px;
             margin: 2rem auto;
@@ -203,7 +219,7 @@
 <body>
     <header>
         <h1>{{ league }} Look Ahead - {{ date }}</h1>
-        <p><a href="mhc_rankings_report.html">Rankings</a> | <a href="mhc_team_reports.html">Team reports</a></p>
+        {% include "site_nav.html" %}
     </header>
     <main class="container">
         <section class="section">

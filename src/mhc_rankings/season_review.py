@@ -22,19 +22,7 @@ from .teams import Roster, UnknownTeamError, load_roster
 
 TEMPLATE_DIR = Path(__file__).parent / "templates"
 SEASON_REVIEW_FILE = "mhc_season_review.html"
-GAME_WEEK_SIX_ORDER = (
-    "Winston Churchill",
-    "Walter Johnson",
-    "Sherwood",
-    "Silver Spring",
-    "Rockville-Magruder",
-    "Central MOCO",
-    "Walt Whitman",
-    "DC Stars",
-    "Bethesda-Chevy Chase",
-    "Richard Montgomery",
-    "Upper Montgomery",
-)
+GAME_WEEK_SIX_ORDER_FILE = "default_team_order.txt"
 _PLOT_CONFIG = {
     "responsive": True,
     "displayModeBar": False,
@@ -143,16 +131,40 @@ def _game_matrix_table(
     }
 
 
+def _read_game_week_six_order(path: Path, team_names: Sequence[str]) -> list[str]:
+    """Read a complete season-specific team ordering from a one-team-per-line text file."""
+    if not path.is_file():
+        raise ValueError(f"Game Week 6 order file not found: {path}")
+    order = [
+        line.strip()
+        for line in path.read_text(encoding="utf-8").splitlines()
+        if line.strip() and not line.lstrip().startswith("#")
+    ]
+    if len(order) != len(set(order)):
+        raise ValueError(f"{path} contains duplicate team names.")
+    unknown = set(order) - set(team_names)
+    missing = set(team_names) - set(order)
+    if unknown or missing:
+        details = []
+        if missing:
+            details.append(f"missing: {', '.join(sorted(missing))}")
+        if unknown:
+            details.append(f"not in teams.toml: {', '.join(sorted(unknown))}")
+        raise ValueError(f"{path} must list every team exactly once ({'; '.join(details)}).")
+    return order
+
+
 def generate_season_review_report(
     df: pd.DataFrame,
     roster: Roster,
     scheduled_games: Sequence[ScheduledGame],
     output_path: str | Path,
+    game_week_six_order: Sequence[str],
 ) -> None:
     """Write the SOS plots and historical/current game matrices to a standalone HTML page."""
     team_names = [team.name for team in roster.teams]
-    if set(team_names) != set(GAME_WEEK_SIX_ORDER):
-        raise ValueError("The Game Week 6 team ordering does not match the teams in teams.toml.")
+    if len(game_week_six_order) != len(set(game_week_six_order)) or set(game_week_six_order) != set(team_names):
+        raise ValueError("The Game Week 6 order must list every roster team exactly once.")
 
     completed = df.dropna(subset=["Away Score", "Home Score", "Date"]).copy()
     week_ends = game_week_ends(completed)
@@ -177,9 +189,9 @@ def generate_season_review_report(
     matrix_tables = [
         _game_matrix_table(
             "game-week-6-fixed-order",
-            "Game Matrix After Game Week 6 - Specified Team Order",
+            "Game Matrix After Game Week 6 - Configured Team Order",
             week_six_note,
-            GAME_WEEK_SIX_ORDER,
+            game_week_six_order,
             through_week_six,
             (),
             abbreviations,
@@ -250,10 +262,20 @@ def main(argv: list[str] | None = None) -> int:
             load_scheduled_games(roster.schedule_url),
             roster,
         )
+        game_week_six_order = _read_game_week_six_order(
+            args.teams.parent / GAME_WEEK_SIX_ORDER_FILE,
+            [team.name for team in roster.teams],
+        )
         output_dir = args.output_dir or args.teams.parent / "rankings"
         output_dir.mkdir(parents=True, exist_ok=True)
         output_path = output_dir / SEASON_REVIEW_FILE
-        generate_season_review_report(df, roster, scheduled_games, output_path)
+        generate_season_review_report(
+            df,
+            roster,
+            scheduled_games,
+            output_path,
+            game_week_six_order,
+        )
     except (OSError, RuntimeError, ValueError, KeyError, TypeError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

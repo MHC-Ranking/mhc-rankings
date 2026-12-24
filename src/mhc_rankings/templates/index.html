@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -46,7 +47,7 @@
         .section {
             background-color: var(--white);
             border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
             padding: 2rem;
         }
 
@@ -61,13 +62,27 @@
 
         /* Phones: tighter spacing; wider screens are unchanged. */
         @media (max-width: 700px) {
-            header { padding: 1.25rem 0.75rem; }
-            h1 { font-size: 1.5rem; letter-spacing: 1px; }
-            .container { margin: 1rem auto; padding: 0 10px; }
-            .section { padding: 1rem; }
+            header {
+                padding: 1.25rem 0.75rem;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+                letter-spacing: 1px;
+            }
+
+            .container {
+                margin: 1rem auto;
+                padding: 0 10px;
+            }
+
+            .section {
+                padding: 1rem;
+            }
         }
     </style>
 </head>
+
 <body>
     <header>
         <h1>{{ title }}</h1>
@@ -76,12 +91,15 @@
         <div class="section">
             <p>Based on {{ game_count }} completed games through {{ latest_date }}.</p>
             <ul>
-                <li><a href="mhc_rankings_report.html">Rankings</a> - the table, charts and a plain-language explanation of the method.</li>
-                <li><a href="mhc_look_ahead_report.html">Look ahead</a> - current standings, schedule metrics and next-week ranges.</li>
+                <li><a href="mhc_rankings_report.html">Rankings</a> - the table, charts and a plain-language explanation
+                    of the method.</li>
                 <li><a href="mhc_team_reports.html">Team reports</a> - every team's game-by-game results.</li>
+                <li><a href="mhc_look_ahead_report.html">Look ahead</a> - current standings, schedule metrics and
+                    next-week ranges.</li>
                 <li><a href="mhc_playoffs.html">Playoffs</a> - the varsity playoff bracket.</li>
             </ul>
         </div>
     </div>
 </body>
+
 </html>

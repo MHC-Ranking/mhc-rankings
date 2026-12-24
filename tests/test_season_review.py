@@ -4,24 +4,41 @@ import re
 from pathlib import Path
 
 import pandas as pd
+import pytest
 
 from mhc_rankings.models import TeamRecord
 from mhc_rankings.rankings_math import compute_final_rankings
 from mhc_rankings.scraper import ScheduledGame
 from mhc_rankings.season_review import (
-    GAME_WEEK_SIX_ORDER,
+    _read_game_week_six_order,
     _sos_line_plot,
     _sos_rating_scatter,
     generate_season_review_report,
 )
 from mhc_rankings.teams import Roster, Team
 
+TEAM_ORDER = (
+    "Winston Churchill",
+    "Walter Johnson",
+    "Sherwood",
+    "Silver Spring",
+    "Rockville-Magruder",
+    "Central MOCO",
+    "Walt Whitman",
+    "DC Stars",
+    "Bethesda-Chevy Chase",
+    "Richard Montgomery",
+    "Upper Montgomery",
+)
 
-def _review_inputs() -> tuple[pd.DataFrame, Roster, list[ScheduledGame]]:
+
+def _review_inputs(
+    team_names: tuple[str, ...] = TEAM_ORDER,
+) -> tuple[pd.DataFrame, Roster, list[ScheduledGame]]:
     roster = Roster(
         [
             Team(name=name, abbreviation=f"T{index}", url="", colors=("#123456",))
-            for index, name in enumerate(GAME_WEEK_SIX_ORDER, start=1)
+            for index, name in enumerate(team_names, start=1)
         ],
         division="Varsity",
     )
@@ -29,8 +46,8 @@ def _review_inputs() -> tuple[pd.DataFrame, Roster, list[ScheduledGame]]:
         [
             {
                 "Date": date,
-                "Away Team": GAME_WEEK_SIX_ORDER[index],
-                "Home Team": GAME_WEEK_SIX_ORDER[index + 1],
+                "Away Team": team_names[index],
+                "Home Team": team_names[index + 1],
                 "Away Score": 3,
                 "Home Score": 1,
                 "Overtime": "No",
@@ -40,13 +57,13 @@ def _review_inputs() -> tuple[pd.DataFrame, Roster, list[ScheduledGame]]:
         ]
     )
     games.loc[6, ["Away Team", "Home Team"]] = [
-        GAME_WEEK_SIX_ORDER[10],
-        GAME_WEEK_SIX_ORDER[0],
+        team_names[10],
+        team_names[0],
     ]
     scheduled = ScheduledGame(
         "Nov 16, 2026",
-        GAME_WEEK_SIX_ORDER[0],
-        GAME_WEEK_SIX_ORDER[1],
+        team_names[0],
+        team_names[1],
         "Rink",
         "upcoming-1",
     )
@@ -92,7 +109,7 @@ def test_season_review_has_week_six_snapshots_and_deduplicated_future_matrix(tmp
     games, roster, scheduled = _review_inputs()
     output = tmp_path / "season_review.html"
 
-    generate_season_review_report(games, roster, scheduled, output)
+    generate_season_review_report(games, roster, scheduled, output, TEAM_ORDER)
 
     html = output.read_text(encoding="utf-8")
     through_week_six = games[games["Date"] <= pd.Timestamp("2026-11-15")]
@@ -118,8 +135,8 @@ def test_season_review_has_week_six_snapshots_and_deduplicated_future_matrix(tmp
         )[0]
     ]
 
-    assert _table_rows(html, "game-week-6-fixed-order") == list(GAME_WEEK_SIX_ORDER)
-    assert len(week_six_rankings) == len(GAME_WEEK_SIX_ORDER)
+    assert _table_rows(html, "game-week-6-fixed-order") == list(TEAM_ORDER)
+    assert len(week_six_rankings) == len(TEAM_ORDER)
     assert _table_rows(html, "game-week-6-rank-order") == expected_week_six_order
     assert _table_rows(html, "full-season-current-rank") == expected_current_order
 
@@ -134,6 +151,66 @@ def test_season_review_has_week_six_snapshots_and_deduplicated_future_matrix(tmp
 
     assert "Game Week 6, ending Nov 15, 2026" in html
     assert "mhc_season_review.html" not in html
+    assert 'href="mhc_rankings_report.html"' in html
+    assert 'href="mhc_team_reports.html"' in html
+    assert 'href="mhc_look_ahead_report.html"' in html
+    assert 'href="mhc_playoffs.html"' in html
     assert '"dragmode":false' in html
     assert '"displayModeBar": false' in html
     assert '"doubleClick": false' in html
+
+
+def test_game_week_six_order_supports_legacy_rosters_with_additional_teams(
+    tmp_path: Path,
+) -> None:
+    """A season-specific order can include teams absent from the current roster."""
+    team_names = tuple(
+        team for team in TEAM_ORDER if team != "Central MOCO"
+    ) + ("Wootton", "NWQO")
+    games, roster, scheduled = _review_inputs(team_names)
+    output = tmp_path / "legacy_season_review.html"
+
+    order = [
+        team for team in TEAM_ORDER if team in team_names
+    ] + ["Wootton", "NWQO"]
+    generate_season_review_report(games, roster, scheduled, output, order)
+
+    html = output.read_text(encoding="utf-8")
+    assert _table_rows(html, "game-week-6-fixed-order") == order
+    assert len(_table_rows(html, "game-week-6-fixed-order")) == len(team_names)
+
+
+def test_read_game_week_six_order_ignores_blank_and_comment_lines(tmp_path: Path) -> None:
+    path = tmp_path / "default_team_order.txt"
+    path.write_text(
+        "# Approximate prior-season finish\n\n" + "\n".join(TEAM_ORDER) + "\n",
+        encoding="utf-8",
+    )
+
+    assert _read_game_week_six_order(path, TEAM_ORDER) == list(TEAM_ORDER)
+
+
+def test_read_game_week_six_order_rejects_duplicates_and_incomplete_rosters(
+    tmp_path: Path,
+) -> None:
+    path = tmp_path / "default_team_order.txt"
+    path.write_text("\n".join((*TEAM_ORDER, TEAM_ORDER[0])), encoding="utf-8")
+    with pytest.raises(ValueError, match="duplicate"):
+        _read_game_week_six_order(path, TEAM_ORDER)
+
+    path.write_text("\n".join(TEAM_ORDER[:-1]), encoding="utf-8")
+    with pytest.raises(ValueError, match="missing"):
+        _read_game_week_six_order(path, TEAM_ORDER)
+
+
+def test_read_game_week_six_order_rejects_unknown_teams_and_missing_file(
+    tmp_path: Path,
+) -> None:
+    path = tmp_path / "default_team_order.txt"
+    path.write_text("\n".join((*TEAM_ORDER[:-1], "Unknown Team")), encoding="utf-8")
+    with pytest.raises(ValueError, match="not in teams.toml"):
+        _read_game_week_six_order(path, TEAM_ORDER)
+
+    path.unlink()
+    with pytest.raises(ValueError, match="not found"):
+        _read_game_week_six_order(path, TEAM_ORDER)

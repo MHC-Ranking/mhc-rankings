@@ -37,14 +37,25 @@ def test_cli_writes_reports_and_uses_abbreviations(tmp_path: Path) -> None:
     assert (out / "mhc_look_ahead_report.html").exists()
     end_of_season_report = out / "mhc_end_of_season_look_ahead_report.html"
     assert end_of_season_report.exists()
+    team_report = (out / "mhc_team_reports.html").read_text(encoding="utf-8")
+    assert '<header class="page-header">' in team_report
+    assert '<h1>MHC Team Reports - Oct 16, 2026</h1>' in team_report
     existing_reports = [
         report,
-        (out / "mhc_team_reports.html").read_text(encoding="utf-8"),
+        team_report,
         (out / "mhc_look_ahead_report.html").read_text(encoding="utf-8"),
+        end_of_season_report.read_text(encoding="utf-8"),
     ]
+    standard_links = (
+        'href="mhc_rankings_report.html"',
+        'href="mhc_team_reports.html"',
+        'href="mhc_look_ahead_report.html"',
+        'href="mhc_playoffs.html"',
+    )
     for existing_report in existing_reports:
         assert end_of_season_report.name not in existing_report
-    assert 'href="mhc_look_ahead_report.html"' in report
+        for link in standard_links:
+            assert link in existing_report
 
 
 def test_cli_report_explains_colley_in_plain_language_first(tmp_path: Path) -> None:

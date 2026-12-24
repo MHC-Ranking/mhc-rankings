@@ -36,6 +36,22 @@
             color: var(--white);
         }
 
+        .site-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.4rem 0.8rem;
+            margin-top: 0.55rem;
+        }
+
+        .site-nav a {
+            text-decoration: none;
+        }
+
+        .site-nav a:hover {
+            text-decoration: underline;
+        }
+
         h1 {
             margin: 0;
             font-size: 2.5rem;
@@ -169,7 +185,7 @@
 <body>
     <header>
         <h1>{{ league }} Season Review - {{ date }}</h1>
-        <p><a href="mhc_look_ahead_report.html">Look Ahead report</a> | <a href="mhc_team_reports.html">Team reports</a></p>
+        {% include "site_nav.html" %}
     </header>
     <main class="container">
         <section class="section">
