@@ -364,7 +364,7 @@ Re-exports `main` from `app` (`__all__ = ["main"]`).
 | `team_reports.html` | 634 | `reporting.generate_team_reports` | Team reports page linking to the rankings and Look Ahead reports, with team logos in navigation and section headings, game rows, stats, and charts. |
 | `looking_ahead.html` | 379 | `reporting.generate_looking_ahead_report` | Look Ahead report: sortable current standings, next-week ranges, a four-column upcoming-game table with logos, and three shaded weekly charts. |
 | `season_review.html` | 221 | `season_review.generate_season_review_report` | Standalone, unlinked season review with non-interactive Plotly SOS charts and three game matrices; upcoming games are highlighted purple in the full-season matrix. |
-| `index.html` | 86 | `weekly.write_index_page` | Landing page linking the rankings, Look Ahead and team reports (`title`, `latest_date`, `game_count`). |
+| `index.html` | 87 | `weekly.write_index_page` | Landing page linking the rankings, Look Ahead, team reports and Playoffs (`title`, `latest_date`, `game_count`). |
 | `playoffs.html` | 1094 | `playoffs.main` | Top-down 11-team bracket with playoff schedule/rules, MSHL tie-breakers, current seeds with SOS/points/points percentage, and embedded logos. |
 | `doc.html` | 298 | `mkdoc.convert_markdown_to_html` | Document page with TOC sidebar and MathJax (`title`, `toc`, `html_content`). |
 

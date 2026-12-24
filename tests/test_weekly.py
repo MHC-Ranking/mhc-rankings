@@ -46,6 +46,7 @@ def test_weekly_scrapes_ranks_and_writes_index(division: Path) -> None:
     assert 'href="mhc_rankings_report.html"' in index
     assert 'href="mhc_look_ahead_report.html"' in index
     assert 'href="mhc_team_reports.html"' in index
+    assert 'href="mhc_playoffs.html"' in index
     assert "mhc_end_of_season_look_ahead_report.html" not in index
     assert (out / "mhc_rankings_report.html").exists()
     assert (out / "mhc_look_ahead_report.html").exists()
