@@ -36,7 +36,7 @@ games TSV + teams.toml configuration
    -> reporting.generate_looking_ahead_report (templates/looking_ahead.html; next-week schedule and outlook charts)
    -> reporting.generate_end_of_season_look_ahead_report (templates/end_of_season_look_ahead.html; final projection table, four-column schedule, weekly charts and matrix; standalone, unlinked)
    -> reporting.generate_team_reports        (plotting.get_team_*_plot_html + templates/team_reports.html)
-   -> season_review.generate_season_review_report (templates/season_review.html; SOS plots, Week 6 matrices, and full-season schedule matrix; standalone, unlinked)
+   -> season_review.generate_season_review_report (templates/season_review.html; SOS plots, Week 6 matrices, and full-season matrices ordered by post-Week 6 and current rankings; standalone, unlinked)
    -> console.print_rankings_table
    -> weekly.write_index_page                (templates/index.html)  [weekly only]
 
@@ -116,17 +116,17 @@ Re-exports `main` from `app` (`__all__ = ["main"]`).
 | 138 | `_render_bracket(teams_file, roster, ranked)` | Builds reseeded-round placeholders and renders `templates/playoffs.html`. |
 | 171 | `main(argv=None) -> int` | CLI `teams.toml`; reads `rankings/rankings_output.tsv` and writes `rankings/mhc_playoffs.html`. |
 
-## `season_review.py` (288 lines) - standalone season schedule review
+## `season_review.py` (315 lines) - standalone season schedule review
 
 | Line | Item | Description |
 | --- | --- | --- |
 | 23-32 | Constants | Template/output paths, per-season Game Week 6 order filename, and Plotly interaction settings with pan/zoom controls disabled. |
 | 35 | `_sos_line_plot(records)` | Returns a Plotly line chart with teams ordered by SOS from lowest to highest. |
 | 60 | `_sos_rating_scatter(records)` | Returns a Plotly scatter chart of SOS against current rating. |
-| 82 | `_game_matrix_table(table_id, title, note, ordered_teams, played_games, upcoming_games, abbreviations)` | Builds a matrix of played and scheduled game counts, including scheduled-game cell state. |
-| 134 | `_read_game_week_six_order(path, team_names)` | Reads and validates the season-specific order file, requiring every roster team exactly once. |
-| 157 | `generate_season_review_report(df, roster, scheduled_games, output_path, game_week_six_order)` | Generates two Plotly charts and three matrices; supports any roster size with completed results through Week 6. |
-| 231 | `main(argv=None) -> int` | CLI `teams.toml` and optional `--output-dir`; loads configured games, schedule, and the adjacent order file, then writes the standalone report. |
+| 82 | `_game_matrix_table(table_id, title, note, ordered_teams, played_games, upcoming_games, after_week_six_pairs, abbreviations)` | Builds a matrix of played and scheduled game counts, highlighting any team pairing with a game after Week 6. |
+| 135 | `_read_game_week_six_order(path, team_names)` | Reads and validates the season-specific order file, requiring every roster team exactly once. |
+| 158 | `generate_season_review_report(df, roster, scheduled_games, output_path, game_week_six_order)` | Generates two Plotly charts and four matrices, including full-season matrices ordered by post-Week 6 and current rankings. |
+| 258 | `main(argv=None) -> int` | CLI `teams.toml` and optional `--output-dir`; loads configured games, schedule, and the adjacent order file, then writes the standalone report. |
 
 ## `scheduler.py` (1226 lines) - two-phase weekly scheduling
 
@@ -364,7 +364,7 @@ Re-exports `main` from `app` (`__all__ = ["main"]`).
 | `report.html` | 998 | `reporting.generate_html_report` | Rankings page: standard page navigation, week selector, rankings table with team logos, charts, matrix, games, and explanation of Colley. |
 | `team_reports.html` | 662 | `reporting.generate_team_reports` | Team reports page with a Rankings-style header and standard page navigation, team-logo navigation and section headings, game rows, stats, and charts. |
 | `looking_ahead.html` | 395 | `reporting.generate_looking_ahead_report` | Look Ahead report: standard page navigation, sortable current standings, next-week ranges, a four-column upcoming-game table with logos, and three shaded weekly charts. |
-| `season_review.html` | 237 | `season_review.generate_season_review_report` | Standalone, unlinked season review with standard page navigation, non-interactive Plotly SOS charts and three game matrices; upcoming games are highlighted purple in the full-season matrix. |
+| `season_review.html` | 237 | `season_review.generate_season_review_report` | Standalone, unlinked season review with standard page navigation, non-interactive Plotly SOS charts and four game matrices; games after Game Week 6 are highlighted purple in both full-season matrices. |
 | `index.html` | 87 | `weekly.write_index_page` | Landing page linking the rankings, Look Ahead, team reports and Playoffs (`title`, `latest_date`, `game_count`). |
 | `playoffs.html` | 1091 | `playoffs.main` | Top-down 11-team bracket with standard page navigation, playoff schedule/rules, MSHL tie-breakers, current seeds with SOS/points/points percentage, and embedded logos. |
 | `site_nav.html` | 9 | Included by report-page templates | Shared header navigation linking Rankings, Team reports, Look Ahead report, and Playoffs. |

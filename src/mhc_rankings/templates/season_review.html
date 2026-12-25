@@ -140,17 +140,17 @@
             color: var(--white);
         }
 
-        .matrix-table td.upcoming {
+        .matrix-table td.after-week-six {
             background-color: #dfc9f2;
             color: #4a2d68;
             font-weight: 700;
         }
 
-        .matrix-table td.upcoming.g2 {
+        .matrix-table td.after-week-six.g2 {
             background-color: #bd96df;
         }
 
-        .matrix-table td.upcoming.g3 {
+        .matrix-table td.after-week-six.g3 {
             background-color: #8656ac;
             color: var(--white);
         }
@@ -220,7 +220,7 @@
                             {% if cell.self %}
                             <td class="self">&ndash;</td>
                             {% else %}
-                            <td class="g{{ cell.level }}{% if cell.upcoming %} upcoming{% endif %}"
+                            <td class="g{{ cell.level }}{% if cell.after_week_six %} after-week-six{% endif %}"
                                 title="{{ cell.title }}">{{ cell.games }}</td>
                             {% endif %}
                             {% endfor %}

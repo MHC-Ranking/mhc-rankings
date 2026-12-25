@@ -138,7 +138,12 @@ def test_season_review_has_week_six_snapshots_and_deduplicated_future_matrix(tmp
     assert _table_rows(html, "game-week-6-fixed-order") == list(TEAM_ORDER)
     assert len(week_six_rankings) == len(TEAM_ORDER)
     assert _table_rows(html, "game-week-6-rank-order") == expected_week_six_order
+    assert _table_rows(html, "full-season-post-week-6-rank") == expected_week_six_order
     assert _table_rows(html, "full-season-current-rank") == expected_current_order
+    assert html.index('id="full-season-post-week-6-rank"') < html.index(
+        'id="full-season-current-rank"'
+    )
+    assert "Full Season Game Matrix - Post Game Week 6 Ranking" in html
 
     full_matrix = re.search(
         r'<table id="full-season-current-rank".*?</table>',
@@ -146,8 +151,14 @@ def test_season_review_has_week_six_snapshots_and_deduplicated_future_matrix(tmp
         flags=re.DOTALL,
     )
     assert full_matrix is not None
-    assert full_matrix.group().count('class="g2 upcoming"') == 2
+    assert full_matrix.group().count('class="g2 after-week-six"') == 2
+    assert full_matrix.group().count('class="g1 after-week-six"') == 2
+    assert re.search(
+        r'class="g2 after-week-six"\s+title="[^"]+: 1 played, 1 upcoming">2</td>',
+        full_matrix.group(),
+    )
     assert "1 played, 1 upcoming" in full_matrix.group()
+    assert "Purple cells include games after Game Week 6." in html
 
     assert "Game Week 6, ending Nov 15, 2026" in html
     assert "mhc_season_review.html" not in html

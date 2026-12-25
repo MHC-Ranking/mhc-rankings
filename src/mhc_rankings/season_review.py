@@ -86,6 +86,7 @@ def _game_matrix_table(
     ordered_teams: Sequence[str],
     played_games: pd.DataFrame,
     upcoming_games: Sequence[ScheduledGame],
+    after_week_six_pairs: set[frozenset[str]],
     abbreviations: Mapping[str, str],
 ) -> dict[str, Any]:
     played_counts: Counter[frozenset[str]] = Counter()
@@ -114,7 +115,7 @@ def _game_matrix_table(
                 "self": False,
                 "games": str(total) if total else "",
                 "level": min(total, 3),
-                "upcoming": upcoming > 0,
+                "after_week_six": pair in after_week_six_pairs,
                 "title": f"{team} vs {opponent}: {played} played, {upcoming} upcoming",
             })
         rows.append({
@@ -185,7 +186,20 @@ def generate_season_review_report(
     )
     abbreviations = roster.abbreviations
     upcoming_games = get_upcoming_games(completed, scheduled_games)
+    after_week_six_pairs = {
+        frozenset((game["Away Team"], game["Home Team"]))
+        for _, game in completed[pd.to_datetime(completed["Date"]) > pd.Timestamp(week_six_end)].iterrows()
+    }
+    after_week_six_pairs.update(
+        frozenset((game.away, game.home))
+        for game in upcoming_games
+        if pd.Timestamp(game.date) > pd.Timestamp(week_six_end)
+    )
     week_six_note = f"Completed results through Game Week 6, ending {week_six_end:%b} {week_six_end.day}, {week_six_end.year}."
+    full_season_note = (
+        f"Includes completed games and {len(upcoming_games)} scheduled games not yet played. "
+        "Purple cells include games after Game Week 6."
+    )
     matrix_tables = [
         _game_matrix_table(
             "game-week-6-fixed-order",
@@ -194,6 +208,7 @@ def generate_season_review_report(
             game_week_six_order,
             through_week_six,
             (),
+            set(),
             abbreviations,
         ),
         _game_matrix_table(
@@ -203,15 +218,27 @@ def generate_season_review_report(
             [record.team for record in week_six_rankings],
             through_week_six,
             (),
+            set(),
+            abbreviations,
+        ),
+        _game_matrix_table(
+            "full-season-post-week-6-rank",
+            "Full Season Game Matrix - Post Game Week 6 Ranking",
+            full_season_note,
+            [record.team for record in week_six_rankings],
+            completed,
+            upcoming_games,
+            after_week_six_pairs,
             abbreviations,
         ),
         _game_matrix_table(
             "full-season-current-rank",
             "Full Season Game Matrix - Current Ranking Order",
-            f"Includes completed games and {len(upcoming_games)} scheduled games not yet played. Purple cells include scheduled games.",
+            full_season_note,
             [record.team for record in current_rankings],
             completed,
             upcoming_games,
+            after_week_six_pairs,
             abbreviations,
         ),
     ]
